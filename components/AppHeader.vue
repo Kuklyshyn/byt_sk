@@ -1,0 +1,473 @@
+<template>
+  <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-40">
+    <div class="container mx-auto px-4">
+      <!-- Main header -->
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <NuxtLink to="/" class="flex items-center space-x-2">
+          <div
+            class="w-8 h-8 bg-primary-orange rounded-lg flex items-center justify-center"
+          >
+            <svg
+              class="w-5 h-5 text-white"
+              fill="currentColor"
+              viewBox="0 0 20 20"
+            >
+              <path
+                d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
+              />
+            </svg>
+          </div>
+          <span class="text-xl font-bold text-primary-teal hidden sm:block">
+            Tralo
+          </span>
+          <span class="text-xl font-bold text-primary-teal sm:hidden">
+            SM
+          </span>
+        </NuxtLink>
+
+        <!-- Search bar (desktop) -->
+        <div class="hidden md:flex flex-1 max-w-2xl mx-8">
+          <div class="relative w-full">
+            <input
+              v-model="searchQuery"
+              type="text"
+              :placeholder="searchPlaceholder"
+              class="w-full pl-4 pr-12 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+              @keyup.enter="handleSearch"
+            />
+            <button
+              type="button"
+              class="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 text-gray-400 hover:text-orange-500 transition-colors"
+              @click="handleSearch"
+            >
+              <svg
+                class="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right side actions -->
+        <div class="flex items-center space-x-4">
+          <!-- Mobile search button -->
+          <button
+            type="button"
+            class="md:hidden p-2 text-gray-600 hover:text-orange-500 transition-colors"
+            @click="showMobileSearch = !showMobileSearch"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </button>
+
+          <!-- Add listing button -->
+          <NuxtLink
+            v-if="isAuthenticated"
+            to="/create-ad"
+            class="hidden sm:flex items-center space-x-2 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+          >
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+              />
+            </svg>
+            <span>Pridať inzerát</span>
+          </NuxtLink>
+
+          <!-- Mobile add button -->
+          <NuxtLink
+            v-if="isAuthenticated"
+            to="/create-ad"
+            class="sm:hidden p-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg transition-colors"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 6v6m0 0v6m0-6h6m-6 0H6"
+              />
+            </svg>
+          </NuxtLink>
+
+          <!-- Messages button -->
+          <NuxtLink
+            v-if="isAuthenticated"
+            to="/messages"
+            class="hidden sm:flex items-center space-x-2 text-gray-700 hover:text-orange-500 px-3 py-2 rounded-lg font-medium transition-colors relative"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-3.582 8-8 8a8.959 8.959 0 01-4.906-1.471L3 21l2.471-5.094A8.959 8.959 0 013 12c0-4.418 3.582-8 8-8s8 3.582 8 8z"
+              />
+            </svg>
+            <span>Správy</span>
+            <!-- Unread messages badge -->
+            <span
+              v-if="unreadCount > 0"
+              class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center animate-pulse"
+            >
+              {{ unreadCount > 9 ? "9+" : unreadCount }}
+            </span>
+          </NuxtLink>
+
+          <!-- Mobile messages button -->
+          <NuxtLink
+            v-if="isAuthenticated"
+            to="/messages"
+            class="sm:hidden p-2 text-gray-700 hover:text-orange-500 rounded-lg transition-colors relative"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-3.582 8-8 8a8.959 8.959 0 01-4.906-1.471L3 21l2.471-5.094A8.959 8.959 0 013 12c0-4.418 3.582-8 8-8s8 3.582 8 8z"
+              />
+            </svg>
+            <!-- Unread messages badge -->
+            <span
+              v-if="unreadCount > 0"
+              class="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center animate-pulse"
+            >
+              {{ unreadCount > 9 ? "9+" : unreadCount }}
+            </span>
+          </NuxtLink>
+
+          <!-- User menu or login button -->
+          <UserMenu v-if="isAuthenticated" />
+          <button
+            v-else
+            type="button"
+            class="btn-primary text-sm"
+            @click="$emit('show-auth')"
+          >
+            Prihlásiť sa
+          </button>
+
+          <!-- Mobile menu button -->
+          <button
+            type="button"
+            class="md:hidden p-2 text-gray-600 hover:text-orange-500 transition-colors"
+            @click="showMobileMenu = !showMobileMenu"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile search bar -->
+      <div v-if="showMobileSearch" class="md:hidden pb-4">
+        <div class="relative">
+          <input
+            v-model="searchQuery"
+            type="text"
+            :placeholder="searchPlaceholder"
+            class="w-full pl-4 pr-12 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+            @keyup.enter="handleSearch"
+          />
+          <button
+            type="button"
+            class="absolute right-2 top-1/2 transform -translate-y-1/2 p-2 text-gray-400 hover:text-orange-500 transition-colors"
+            @click="handleSearch"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile navigation menu -->
+      <div
+        v-if="showMobileMenu"
+        class="md:hidden border-t border-gray-200 py-4"
+      >
+        <nav class="space-y-2">
+          <NuxtLink
+            to="/ads"
+            class="block px-4 py-2 text-gray-700 hover:text-orange-500 hover:bg-gray-50 rounded-lg transition-colors"
+            @click="showMobileMenu = false"
+          >
+            Všetky inzeráty
+          </NuxtLink>
+
+          <template v-if="isAuthenticated">
+            <NuxtLink
+              to="/my-ads"
+              class="block px-4 py-2 text-gray-700 hover:text-orange-500 hover:bg-gray-50 rounded-lg transition-colors"
+              @click="showMobileMenu = false"
+            >
+              Moje inzeráty
+            </NuxtLink>
+            <NuxtLink
+              to="/messages"
+              class="block px-4 py-2 text-gray-700 hover:text-orange-500 hover:bg-gray-50 rounded-lg transition-colors"
+              @click="showMobileMenu = false"
+            >
+              Správy
+            </NuxtLink>
+            <NuxtLink
+              to="/create-ad"
+              class="block px-4 py-2 text-orange-500 font-medium hover:bg-orange-50 rounded-lg transition-colors"
+              @click="showMobileMenu = false"
+            >
+              Pridať inzerát
+            </NuxtLink>
+          </template>
+
+          <template v-else>
+            <button
+              type="button"
+              class="block w-full text-left px-4 py-2 text-orange-500 font-medium hover:bg-orange-50 rounded-lg transition-colors"
+              @click="
+                $emit('show-auth');
+                showMobileMenu = false;
+              "
+            >
+              Prihlásiť sa
+            </button>
+          </template>
+        </nav>
+      </div>
+    </div>
+  </header>
+</template>
+
+<script setup lang="ts">
+// App header component with OLX-style navigation and search
+
+interface Emits {
+  (e: "show-auth"): void;
+}
+
+const emit = defineEmits<Emits>();
+const { isAuthenticated } = useAuth();
+const { unreadCount, initializeNotifications, updateUnreadCount } =
+  useNotifications();
+const user = useSupabaseUser();
+const supabase = useSupabaseClient();
+const router = useRouter();
+// Computed placeholder with fallback
+const searchPlaceholder = computed(() => {
+  return "Hľadajte inzeráty... (napr. iPhone, auto, byt)";
+});
+
+// Alternative way to get user
+const getCurrentUser = async () => {
+  const {
+    data: { user: authUser },
+  } = await supabase.auth.getUser();
+  return authUser;
+};
+
+// Watch unread count changes
+watch(unreadCount, (newCount) => {
+  // Unread count updated
+});
+
+// Debug function to manually check unread count
+const debugUnreadCount = async () => {
+  if (!user.value?.id) {
+    return;
+  }
+
+  const supabase = useSupabaseClient();
+
+  // Get conversations
+  const { data: conversations, error: convError } = await supabase
+    .from("conversations")
+    .select("id")
+    .or(`buyer_id.eq.${user.value.id},seller_id.eq.${user.value.id}`);
+
+  if (conversations && conversations.length > 0) {
+    const conversationIds = conversations.map((c) => c.id);
+
+    // Get unread messages
+    const { data: messages, error: msgError } = await supabase
+      .from("messages")
+      .select("*")
+      .in("conversation_id", conversationIds)
+      .eq("is_read", false)
+      .neq("sender_id", user.value.id);
+  }
+};
+
+// Expose debug function to window for testing
+if (process.client) {
+  (window as any).debugUnreadCount = debugUnreadCount;
+  (window as any).forceUpdateUnreadCount = updateUnreadCount;
+
+  // Listen for global unread count update events
+  window.addEventListener("force-update-unread-count", () => {
+    updateUnreadCount();
+  });
+}
+
+// Component state
+const searchQuery = ref("");
+const showMobileSearch = ref(false);
+const showMobileMenu = ref(false);
+
+// Handle search
+const handleSearch = () => {
+  if (searchQuery.value.trim()) {
+    router.push({
+      path: "/ads",
+      query: { q: searchQuery.value.trim() },
+    });
+    showMobileSearch.value = false;
+  }
+};
+
+// Close mobile menus when route changes
+const route = useRoute();
+watch(
+  () => route.path,
+  () => {
+    showMobileSearch.value = false;
+    showMobileMenu.value = false;
+  }
+);
+
+// Notifications subscription
+let notificationSubscription: any = null;
+
+// Close mobile menus when clicking outside
+onMounted(async () => {
+  const handleClickOutside = (event: Event) => {
+    const target = event.target as Element;
+    if (!target.closest("header")) {
+      showMobileSearch.value = false;
+      showMobileMenu.value = false;
+    }
+  };
+
+  document.addEventListener("click", handleClickOutside);
+
+  // Initialize notifications for authenticated users
+  const authUser = await getCurrentUser();
+  if (isAuthenticated.value && (user.value?.id || authUser?.id)) {
+    notificationSubscription = await initializeNotifications();
+  }
+
+  onUnmounted(() => {
+    document.removeEventListener("click", handleClickOutside);
+    if (notificationSubscription) {
+      notificationSubscription.unsubscribe();
+    }
+  });
+});
+
+// Watch for authentication changes
+watch(isAuthenticated, async (newValue) => {
+  if (newValue) {
+    let userId = user.value?.id;
+    if (!userId) {
+      const authUser = await getCurrentUser();
+      userId = authUser?.id;
+    }
+
+    if (userId) {
+      // User logged in, initialize notifications
+      notificationSubscription = await initializeNotifications();
+    }
+  } else {
+    // User logged out, cleanup
+    if (notificationSubscription) {
+      notificationSubscription.unsubscribe();
+      notificationSubscription = null;
+    }
+  }
+});
+
+// Watch for user data loading
+watch(
+  user,
+  async (newUser) => {
+    if (newUser?.id && isAuthenticated.value && !notificationSubscription) {
+      notificationSubscription = await initializeNotifications();
+    } else if (
+      !newUser?.id &&
+      isAuthenticated.value &&
+      !notificationSubscription
+    ) {
+      // Try alternative method if useSupabaseUser doesn't work
+      const authUser = await getCurrentUser();
+      if (authUser?.id) {
+        notificationSubscription = await initializeNotifications();
+      }
+    }
+  },
+  { immediate: true }
+);
+</script>

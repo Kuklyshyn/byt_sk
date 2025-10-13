@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="sk">
+ <head>
+  <title>
+   Byty na predaj  - Bratislava 1 inzercia - Reality | Bazoš.sk
+  </title>
+  <meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+  <meta content="Kategória Byty na predaj  - Bratislava 1 inzercia. Vyberajte z 1 329 inzerátov. Predaj ľahko a rýchlo na Bazoš.sk. Cez 400 tisíc užívateľov za deň." name="description"/>
+  <meta content="Byty na predaj  - Bratislava 1 inzercia - Reality" property="og:title"/>
+  <meta content="website" property="og:type"/>
+  <meta content="Bazos.sk" property="og:site_name"/>
+  <meta content="Kategória Byty na predaj  - Bratislava 1 inzercia. Vyberajte z 1 329 inzerátov. Predaj ľahko a rýchlo na Bazoš.sk. Cez 400 tisíc užívateľov za deň." property="og:description"/>
+  <link href="https://reality.bazos.sk/predam/byt/?hledat=&amp;rubriky=reality&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=&amp;crp=&amp;kitx=ano" rel="canonical"/>
+  <meta content="1055875657" property="fb:admins"/>
+  <meta content="NOINDEX" name="ROBOTS"/>
+  <link href="https://www.bazos.sk/bazos66s.css" rel="stylesheet" type="text/css"/>
+  <link as="image" href="https://www.bazos.sk/obrazky/bazos.svg" rel="preload"/>
+  <link href="https://www.bazos.sk/bazosprint.css" media="print" rel="stylesheet" type="text/css"/>
+  <link href="https://www.bazos.sk/favicon.svg" rel="icon" type="image/svg+xml"/>
+  <link href="https://www.bazos.sk/favicon.ico" rel="icon" sizes="32x32"/>
+  <link href="https://www.bazos.sk/apple-touch-icon.png" rel="apple-touch-icon"/>
+  <script async="async" src="https://www.google.com/adsense/search/ads.js">
+  </script>
+  <script charset="utf-8" type="text/javascript">
+   (function(g,o){g[o]=g[o]||function(){(g[o]['q']=g[o]['q']||[]).push(
+  arguments)},g[o]['t']=1*new Date})(window,'_googCsa');
+  </script>
+  <script>
+   var xhr = new XMLHttpRequest();
+var naseptavac_value = '';
+function naseptavac(value) {
+  if (value=='')  {
+  	naseptavac_value = '';
+  	document.getElementById('vysledek').innerHTML='';
+  	}
+else {
+	if (naseptavac_value == value) {
+		return false;
+	}
+	naseptavac_value = value;
+	setTimeout(function () {
+		if (naseptavac_value != value) {
+			return false;
+		}
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4 && naseptavac_value == value){
+				document.getElementById('vysledek').innerHTML = this.responseText;
+			}
+ 		 };
+		xhr.open("POST", '/suggest.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('rubnas=RE&catnas=152&qnas='+encodeURIComponent(naseptavac_value));
+	}, 250);
+}
+}
+
+var naseptavacpsc_value = '';
+function naseptavacpsc(value) {
+  if (value=='')  {
+  	naseptavacpsc_value = '';
+  	document.getElementById('vysledekpsc').innerHTML='<table cellpadding=\"3\" cellspacing=\"0\" class=\"tablenaspsc\"><tr><td class=\"act\" onclick=\"getLocation();\"><b>Inzeráty v okolí</b></td></tr></table>';
+  	}
+else {
+	if (naseptavacpsc_value == value) {
+		return false;
+	}
+	naseptavacpsc_value = value;
+	setTimeout(function () {
+		if (naseptavacpsc_value != value) {
+			return false;
+		}
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4 && naseptavacpsc_value == value){
+				document.getElementById('vysledekpsc').innerHTML = this.responseText;
+			}
+ 		 };
+		xhr.open("POST", '/suggestpsc.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('qnaspsc='+encodeURIComponent(naseptavacpsc_value));
+	}, 250);
+}
+}
+
+function getLocation() {
+if (navigator.geolocation) {navigator.geolocation.getCurrentPosition(showPosition);}
+else {document.getElementById('hlokalita').value = '';}
+}
+function showPosition(position) {
+		xhr.onreadystatechange = function() {
+ 		 if (this.readyState == 4){
+				document.getElementById('hlokalita').value = this.responseText;
+				document.forms['formt'].submit();
+			}
+ 		 };
+		xhr.open("POST", '/zip.php');
+		xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+		xhr.send('latitude='+encodeURIComponent(position.coords.latitude)+'&longitude='+encodeURIComponent(position.coords.longitude));
+}
+
+var agent_value = '';
+function agentclick() {
+  if (document.getElementById('agentmail').value=='')  {
+  	document.getElementById("agentmail").focus();
+    return false;
+  	}
+else {
+agent_value = document.getElementById('agentmail').value;
+xhr.onreadystatechange = function() {
+  if (this.readyState == 4){
+				document.getElementById('overlay').innerHTML = this.responseText;
+			}
+  };
+xhr.open("POST", '/agent.php');
+xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+xhr.send('hledat=&rubrikav=RE&hlokalita=81101&humkreis=10&cenaod=&cenado=&cat=152&typ=1&agentmail='+encodeURIComponent(agent_value));
+}
+}
+
+function odeslatrequest(value,params) {
+xhr.onreadystatechange = function() {
+  if (this.readyState == 4){
+				document.getElementById('overlay').innerHTML = this.responseText;
+			}
+  };
+xhr.open("POST", value);
+xhr.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+xhr.send(params);
+}
+function overlay() {
+	el = document.getElementById("overlay");
+	el.style.display = (el.style.display == "inline") ? "none" : "inline";
+}
+function odeslatakci(postaction,value1,value2,value3) {
+document.getElementById('postaction').value = postaction;
+document.getElementById("postv1").value = value1;
+document.getElementById("postv2").value = value2;
+document.getElementById("postv3").value = value3;
+document.formaction.submit();
+}
+  </script>
+ </head>
+ <body>
+  <div class="sirka">
+   <div class="listalogor">
+    <div class="listalogol">
+     <a href="https://www.bazos.sk/" title="Bazos.sk - Inzercia, inzeráty">
+      <img alt="Bazos.sk - Inzercia, inzeráty" height="34" src="https://www.bazos.sk/obrazky/bazos.svg" width="199"/>
+     </a>
+    </div>
+    <div class="listalogom">
+     <b>
+      ... inzercia pre každého
+     </b>
+    </div>
+    <div class="listalogop">
+     <a href="https://www.bazos.sk/oblubene.php">
+      <b>
+       Obľúbené inzeráty
+      </b>
+     </a>
+     <a href="https://www.bazos.sk/moje-inzeraty.php">
+      <b>
+       Moje inzeráty
+      </b>
+     </a>
+     <a href="/pridat-inzerat.php">
+      <b>
+       <span class="pridati">
+        Pridať inzerát
+       </span>
+      </b>
+     </a>
+    </div>
+   </div>
+   <form id="formt" method="get" name="formt">
+    <div class="listah">
+     <div class="rubriky">
+      <b>
+       Čo:
+       <span class="vysokoli">
+        <span id="vysledek">
+        </span>
+        <input autocomplete="off" id="hledat" maxlength="256" name="hledat" onkeyup="naseptavac(this.value);" size="17" title="Čo? Hľadaný výraz" type="search" value=""/>
+       </span>
+       <select name="rubriky" onchange="this.form.submit();" title="Vyber rubriku">
+        <option value="www">
+         Všetky rubriky
+        </option>
+        <option value="auto">
+         Auto
+        </option>
+        <option value="deti">
+         Deti
+        </option>
+        <option value="dom">
+         Dom a záhrada
+        </option>
+        <option value="elektro">
+         Elektro
+        </option>
+        <option value="foto">
+         Foto
+        </option>
+        <option value="hudba">
+         Hudba
+        </option>
+        <option value="knihy">
+         Knihy
+        </option>
+        <option value="mobil">
+         Mobily
+        </option>
+        <option value="motocykle">
+         Motocykle
+        </option>
+        <option value="nabytok">
+         Nábytok
+        </option>
+        <option value="oblecenie">
+         Oblečenie
+        </option>
+        <option value="pc">
+         PC
+        </option>
+        <option value="praca">
+         Práca
+        </option>
+        <option selected="" value="reality">
+         Reality
+        </option>
+        <option value="sluzby">
+         Služby
+        </option>
+        <option value="stroje">
+         Stroje
+        </option>
+        <option value="sport">
+         Šport
+        </option>
+        <option value="vstupenky">
+         Vstupenky
+        </option>
+        <option value="zvierata">
+         Zvieratá
+        </option>
+        <option value="ostatne">
+         Ostatné
+        </option>
+       </select>
+       PSČ (miesto):
+       <span class="vysokolipsc">
+        <span id="vysledekpsc">
+        </span>
+        <input autocomplete="off" id="hlokalita" maxlength="25" name="hlokalita" onclick="naseptavacpsc(this.value);" onkeyup="naseptavacpsc(this.value);" size="5" style="-webkit-appearance: none;" title="Kde? PSČ (miesto)" type="search" value="81101"/>
+       </span>
+       Okolie:
+       <input name="humkreis" size="3" style="width: 25px;" title="Okolie v km" value="10"/>
+       km
+Cena od:
+       <input maxlength="12" name="cenaod" size="4" title="Cena od €" value=""/>
+       - do:
+       <input maxlength="12" name="cenado" size="4" title="Cena do €" value=""/>
+       €
+       <input name="Submit" type="submit" value="Hľadať"/>
+       <input id="order" name="order" type="hidden"/>
+       <input id="crp" name="crp" type="hidden"/>
+       <input id="kitx" name="kitx" type="hidden" value="ano"/>
+      </b>
+     </div>
+    </div>
+   </form>
+   <div class="drobky">
+    <a href="https://www.bazos.sk/">
+     Hlavná stránka
+    </a>
+    &gt;
+    <a href="https://reality.bazos.sk">
+     Reality
+    </a>
+    &gt;
+    <a href="https://reality.bazos.sk/predam/">
+     Predaj
+    </a>
+    &gt;
+    <h1 class="nadpiskategorie">
+     Byty
+    </h1>
+    &gt;
+    <b>
+     Bratislava - Bratislava 1
+    </b>
+   </div>
+   <br/>
+   <div class="flexmain">
+    <div class="menuleft">
+     <div class="nadpismenu">
+      <a href="/predam/" onclick="document.getElementById('formt').action = '/predam/';document.forms['formt'].submit();return false;">
+       Predaj
+      </a>
+     </div>
+     <div class="barvalmenu">
+      <div class="barvaleva">
+       <a href="/predam/byt/" id="zvyraznenikat" onclick="document.getElementById('formt').action = '/predam/byt/';document.forms['formt'].submit();return false;">
+        Byty
+       </a>
+       <a href="/predam/dom/" onclick="document.getElementById('formt').action = '/predam/dom/';document.forms['formt'].submit();return false;">
+        Domy
+       </a>
+       <a href="/predam/projekty/" onclick="document.getElementById('formt').action = '/predam/projekty/';document.forms['formt'].submit();return false;">
+        Nové projekty
+       </a>
+       <a href="/predam/garaz/" onclick="document.getElementById('formt').action = '/predam/garaz/';document.forms['formt'].submit();return false;">
+        Garáže
+       </a>
+       <a href="/predam/restauracie/" onclick="document.getElementById('formt').action = '/predam/restauracie/';document.forms['formt'].submit();return false;">
+        Hotely, reštaurácie
+       </a>
+       <a href="/predam/chata/" onclick="document.getElementById('formt').action = '/predam/chata/';document.forms['formt'].submit();return false;">
+        Chalupy, Chaty
+       </a>
+       <a href="/predam/kancelar/" onclick="document.getElementById('formt').action = '/predam/kancelar/';document.forms['formt'].submit();return false;">
+        Kancelárie
+       </a>
+       <a href="/predam/priestory/" onclick="document.getElementById('formt').action = '/predam/priestory/';document.forms['formt'].submit();return false;">
+        Obchodné priestory
+       </a>
+       <a href="/predam/pozemok/" onclick="document.getElementById('formt').action = '/predam/pozemok/';document.forms['formt'].submit();return false;">
+        Pozemky
+       </a>
+       <a href="/predam/sklad/" onclick="document.getElementById('formt').action = '/predam/sklad/';document.forms['formt'].submit();return false;">
+        Sklady
+       </a>
+       <a href="/predam/zahrada/" onclick="document.getElementById('formt').action = '/predam/zahrada/';document.forms['formt'].submit();return false;">
+        Záhrady
+       </a>
+       <a href="/predam/ostatni/" onclick="document.getElementById('formt').action = '/predam/ostatni/';document.forms['formt'].submit();return false;">
+        Ostatné
+       </a>
+      </div>
+     </div>
+     <br/>
+     <div class="nadpismenu">
+      <a href="/prenajmu/" onclick="document.getElementById('formt').action = '/prenajmu/';document.forms['formt'].submit();return false;">
+       Prenájom
+      </a>
+     </div>
+     <div class="barvalmenu">
+      <div class="barvaleva">
+       <a href="/prenajmu/byt/" onclick="document.getElementById('formt').action = '/prenajmu/byt/';document.forms['formt'].submit();return false;">
+        Byty
+       </a>
+       <a href="/prenajmu/dom/" onclick="document.getElementById('formt').action = '/prenajmu/dom/';document.forms['formt'].submit();return false;">
+        Domy
+       </a>
+       <a href="/prenajmu/projekty/" onclick="document.getElementById('formt').action = '/prenajmu/projekty/';document.forms['formt'].submit();return false;">
+        Nové projekty
+       </a>
+       <a href="/prenajmu/podnajom/" onclick="document.getElementById('formt').action = '/prenajmu/podnajom/';document.forms['formt'].submit();return false;">
+        Podnájom, spolubývajúci
+       </a>
+       <a href="/prenajmu/garaz/" onclick="document.getElementById('formt').action = '/prenajmu/garaz/';document.forms['formt'].submit();return false;">
+        Garáže
+       </a>
+       <a href="/prenajmu/restauracie/" onclick="document.getElementById('formt').action = '/prenajmu/restauracie/';document.forms['formt'].submit();return false;">
+        Hotely, reštaurácie
+       </a>
+       <a href="https://sluzby.bazos.sk/ubytovanie/">
+        Ubytovanie
+       </a>
+       <a href="/prenajmu/kancelar/" onclick="document.getElementById('formt').action = '/prenajmu/kancelar/';document.forms['formt'].submit();return false;">
+        Kancelárie
+       </a>
+       <a href="/prenajmu/priestory/" onclick="document.getElementById('formt').action = '/prenajmu/priestory/';document.forms['formt'].submit();return false;">
+        Obchodné priestory
+       </a>
+       <a href="/prenajmu/pozemok/" onclick="document.getElementById('formt').action = '/prenajmu/pozemok/';document.forms['formt'].submit();return false;">
+        Pozemky
+       </a>
+       <a href="/prenajmu/sklad/" onclick="document.getElementById('formt').action = '/prenajmu/sklad/';document.forms['formt'].submit();return false;">
+        Sklady
+       </a>
+       <a href="/prenajmu/zahrada/" onclick="document.getElementById('formt').action = '/prenajmu/zahrada/';document.forms['formt'].submit();return false;">
+        Záhrady
+       </a>
+       <a href="/prenajmu/ostatni/" onclick="document.getElementById('formt').action = '/prenajmu/ostatni/';document.forms['formt'].submit();return false;">
+        Ostatné
+       </a>
+      </div>
+     </div>
+    </div>
+    <div class="maincontent">
+     <div class="listainzerat inzeratyflex">
+      <div class="inzeratynadpis">
+       <img alt="List inzerátov" class="gallerylista" height="16" src="https://www.bazos.sk/obrazky/list.gif" width="18"/>
+       <form id="formgal" method="post" name="formgal" style="display: inline;">
+        <input name="gal" type="hidden" value="g"/>
+        <input alt="Submit" class="gallerylist inputgal" height="16" src="https://www.bazos.sk/obrazky/gallery.gif" type="image" width="18"/>
+       </form>
+       Zobrazených 1-20 inzerátov z 1 329
+      </div>
+      <div class="inzeratycena">
+       <b>
+        <span class="paction" onclick="document.getElementById('order').value=1;document.forms['formt'].submit();">
+         Cena
+        </span>
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Lokalita
+      </div>
+      <div class="inzeratyview">
+       <span class="paction" onclick="document.getElementById('order').value=3;document.forms['formt'].submit();">
+        Zobrazenie
+       </span>
+      </div>
+     </div>
+     <form method="post" name="formaction" style="display: inline;">
+      <input id="postaction" name="postaction" type="hidden" value=""/>
+      <input id="postv1" name="postv1" type="hidden" value=""/>
+      <input id="postv2" name="postv2" type="hidden" value=""/>
+      <input id="postv3" name="postv3" type="hidden" value=""/>
+     </form>
+     <button onclick="odeslatrequest('/agent.php','teloverit=');overlay();" type="button">
+      Nové inzeráty e-mailom
+     </button>
+     <div id="overlay">
+      <div>
+      </div>
+     </div>
+     <div id="container_one">
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/181921867/2i-byt-eurovea-tower.php">
+        <img alt="2i byt - Eurovea Tower" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/867/181921867.jpg?t=1759747421" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/181921867/2i-byt-eurovea-tower.php">
+         2i byt - Eurovea Tower
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 5x Platí do 31.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Ikonická stavba na brehu Dunaja spája luxus, eleganciu a mestský životný štýl na najvyššej možnej úrovni.
+Prémiovú lokalitu a inovatívny dizajn v symbióze s vysokým štandardom cítiť v každom detaile.
+Dynamickosť hlavného mesta priamo dotvára jedinečnosť tohto miesta.
+Prvý mrakodrap v Bratislave a ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        Dohodou
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       811 09
+      </div>
+      <div class="inzeratyview">
+       781 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','181921867');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','181921867');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','4647100','2720579','J%C3%A1n');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','181921867');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183863517/kompletne-zrekonstruovany-byt-v-bratislavskom-starom-meste.php">
+        <img alt="Kompletne zrekonštruovaný byt v bratislavskom Starom meste" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/517/183863517.jpg?t=1759743025" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183863517/kompletne-zrekonstruovany-byt-v-bratislavskom-starom-meste.php">
+         Kompletne zrekonštruovaný byt v bratislavskom Starom meste
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 5x Platí do 31.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Ponúkame na predaj 2,5 izbový byt, nachádzajúci sa v širšom centre bratislavského Starého mesta. Byt s rozlohou 51 m2 sa nachádza v udržiavanom bytovom dome z roku 2000 s výťahom a pavlačovým prístupom, na 3. nadzemnom podlaží. Na uzamykateľnej presklenej chodbe / pavlači sa nachádzajú len tri byty. ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        275 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       811 07
+      </div>
+      <div class="inzeratyview">
+       261 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183863517');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183863517');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5980644','4877205','D%C3%A1vid');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183863517');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183804715/predam-55m-byt-ul-na-krizovatkach-ba-ii.php">
+        <img alt="Predám 55m byt, ul. Na križovatkách, BA II." class="obrazek" height="128" src="https://www.bazos.sk/img/1t/715/183804715.jpg?t=1759644514" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183804715/predam-55m-byt-ul-na-krizovatkach-ba-ii.php">
+         Predám 55m byt, ul. Na križovatkách, BA II.
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 5x Platí do 30.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Predám priestranný, kompletne zariadený 1 izb. byt o výmere 55 m2, ktorý sa nachádza na 2/6 poschodí. K bytu prislúcha pivnica a balkón (4,5 m2). K dispozícií je umývačka riadu, nová práčka, TV, manželská posteľ, gauč, komoda, rolldor. Bytovka je obklopená parkmi v blízkosti Trnávky s rodinnými doma ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        206 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       821 04
+      </div>
+      <div class="inzeratyview">
+       578 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183804715');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183804715');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5978340','4874112','Nadia');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183804715');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183391039/velky-byt-v-starsej-novostavbe-za-vybornu-cenu.php">
+        <img alt="Veľký byt v staršej novostavbe za výbornú cenu na Estónskej" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/039/183391039.jpg?t=1759089275" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183391039/velky-byt-v-starsej-novostavbe-za-vybornu-cenu.php">
+         Veľký byt v staršej novostavbe za výbornú cenu na Estónskej
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 10x Platí do 29.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Na predaj moderný veľký 3-izbový byt v osobnom vlastníctve za zaujímavú cenu 244 900 € 
+
+Ponúkam Vám jedinečnú príležitosť získať priestranný 3-izbový byt s rozlohou 82 m² priamo od majiteľa! Tento nadštandardný byt sa nachádza na Estónskej ulici na 3. poschodí zo 4 v novostavbe tehlového bytového ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        249 900 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       821 07
+      </div>
+      <div class="inzeratyview">
+       1830 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183391039');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183391039');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5854442','4709314','Milan+Rovder');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183391039');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183882292/moderny-2-izbovy-byt-v-projekte-jarabinky-s-garazovym-statim.php">
+        <img alt="Moderný 2-izbový byt v projekte Jarabinky s garážovým státím" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/292/183882292.jpg?t=1759773678" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183882292/moderny-2-izbovy-byt-v-projekte-jarabinky-s-garazovym-statim.php">
+         Moderný 2-izbový byt v projekte Jarabinky s garážovým státím
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 2x Platí do 19.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Ponúkame na predaj priestranný a svetlý 2-izbový byt s celkovou plochou 65,27 m2, nachádzajúci sa v obľúbenom projekte Jarabinky v Ružinove (kolaudácia 2020). Projekt je navrhnutý ako átriové bývanie v uzavretých blokoch. Byt je z obývačky aj spálne orientovaný smerom n avýchod do tichého vnútroblok ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        299 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       821 01
+      </div>
+      <div class="inzeratyview">
+       40 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183882292');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183882292');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5823017','4667686','Barbora+Hennelov%C3%A1+-+GRAVITAS+a.+s.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183882292');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183857731/investicny-1-izbovy-byt-bratislava-dubravka-terasa-10-m2.php">
+        <img alt="INVESTIČNÝ 1 izbový byt Bratislava - Dúbravka, terasa 10 m2" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/731/183857731.jpg?t=1759736216" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183857731/investicny-1-izbovy-byt-bratislava-dubravka-terasa-10-m2.php">
+         INVESTIČNÝ 1 izbový byt Bratislava - Dúbravka, terasa 10 m2
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 2x Platí do 19.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        R12 reality ponúka na predaj
+
+investičný byt v tichej lokalite
+
+
+LOKALITA
+
+mesto - Bratislava
+
+časť - Dúbravka
+
+ulica - Kristy Bendovej
+
+
+O NEHNUTEĽNOSTI
+
+1 izbový byt s kuchynským kútom
+
+výmera je 33,8 m2 + 10 m2 terasa
+
+samostatné WC
+
+náklady na bývanie 130,-€/mes.
+
+veľmi d ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        159 990 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       841 01
+      </div>
+      <div class="inzeratyview">
+       230 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183857731');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183857731');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5980433','4876927','Juraj+Horn%C3%ADk');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183857731');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183842753/assenzio-exkluzivne-3-izbovy-byt-8448m2-s-loggiou-jana-st.php">
+        <img alt="ASSENZIO-EXKLUZÍVNE- 3 IZBOVÝ BYT 84,48m2 s LOGGIOU -JANA ST" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/753/183842753.jpg?t=1759764685" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183842753/assenzio-exkluzivne-3-izbovy-byt-8448m2-s-loggiou-jana-st.php">
+         ASSENZIO-EXKLUZÍVNE- 3 IZBOVÝ BYT 84,48m2 s LOGGIOU -JANA ST
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 2x Platí do 18.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        ASSENZIO PROPERTY ponúka na predaj priestranný 3-izbový byt s loggiou vo vyhľadávanej lokalite Bratislava – Karlova Ves, ulica Jana Stanislava
+
+Dispozícia a výmera:
+•podlahová plocha: 80,77 m²(bez loggie)
+•loggia: 3,71 m²
+•pivnica: 5 m²
+•priestranná obývacia izba spojená s kuchyňou a •jedálens ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        339 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       841 04
+      </div>
+      <div class="inzeratyview">
+       97 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183842753');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183842753');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5625138','4463897','Fatima+Caroline+Abbado+-+Assenzio+s.+r.+o.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183842753');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183826317/predaj-3i-bytu-78m2-na-babuskovej-v-ba-ruzinov.php">
+        <img alt="Predaj 3i bytu 78m2 na Babuškovej v BA - Ružinov" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/317/183826317.jpg?t=1759664711" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183826317/predaj-3i-bytu-78m2-na-babuskovej-v-ba-ruzinov.php">
+         Predaj 3i bytu 78m2 na Babuškovej v BA - Ružinov
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 2x Platí do 18.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        POPIS :
+
+Byt sa nachádza v krásnom prostredí Ružinova. Byt bol kompletne zrekonštruovaný v roku 2016 a nachádza sa na 4. poschodí. Byt sa predáva kompletne zariadený a úžitková plocha predstavuje 78,34 m2. Obytný dom má 7 poschodí a prešiel kompletnou rekonštrukciou v roku 2008 (zateplenie B certi ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        289 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       821 03
+      </div>
+      <div class="inzeratyview">
+       293 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183826317');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183826317');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5817733','4660558','Martin+Mikula');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183826317');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183711278/babony-tre-na-predaj-2-izbovy-byt-v-starom-meste-bratisla.php">
+        <img alt="Babony TRE - Na predaj 2 izbový byt v Starom Meste, Bratisla" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/278/183711278.jpg?t=1759389794" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183711278/babony-tre-na-predaj-2-izbovy-byt-v-starom-meste-bratisla.php">
+         Babony TRE - Na predaj 2 izbový byt v Starom Meste, Bratisla
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 2x Platí do 15.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Babony TRE Vám ponúka na predaj 2-izbový byt s veľkou pivnicou a možnosťou prerobenia na 3-izbový – Staré Mesto, Cintorínska ulica
+
+Priestranný 2-izbový byt o výmere 52,27 m², ktorý sa nachádza na 2. poschodí tehlového bytového domu v atraktívnej lokalite bratislavského Starého Mesta. K bytu prisl ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        353 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       811 01
+      </div>
+      <div class="inzeratyview">
+       484 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183711278');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183711278');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','3140488','1992846','Dalibor+Farenzena++%2F+Director+COO+-+Babony+TRE+s.r');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183711278');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183693892/predaj-stvorizbovy-byt-fedakova-ulica-bratislava.php">
+        <img alt="Predaj štvorizbový byt Fedákova ulica Bratislava." class="obrazek" height="128" src="https://www.bazos.sk/img/1t/892/183693892.jpg?t=1759398917" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183693892/predaj-stvorizbovy-byt-fedakova-ulica-bratislava.php">
+         Predaj štvorizbový byt Fedákova ulica Bratislava.
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 2x Platí do 14.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Predaj priestranný slnečný 4 izbový byt s pivničnou kobkou, loggiou a samostatným priestorom pre bicykle nachádzajúci sa na 8/8. poschodí na Fedákovej ulici v Bratislave - Dúbravke pri OD Saratov.
+Byt s výmerou 73,05 m² pozostáva zo 4 samostatných izieb z čoho 3 sú nepriechodné, samostatného WC, kúp ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        260 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       840 02
+      </div>
+      <div class="inzeratyview">
+       713 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183693892');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183693892');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','4527177','1321845','Gabriela');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183693892');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/182135724/2-izb-zariadeny-apartman-sustekova-ul.php">
+        <img alt="2 izb. zariadený apartmán, ŠUSTEKOVA ul." class="obrazek" height="128" src="https://www.bazos.sk/img/1t/724/182135724.jpg?t=1759787773" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/182135724/2-izb-zariadeny-apartman-sustekova-ul.php">
+         2 izb. zariadený apartmán, ŠUSTEKOVA ul.
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Realitná kancelária NIKO-REAL, s.r.o. ponúka na predaj 2 izbový, ZARIADENÝ apartmán s priestrannou loggiou na začiatku Petržalky, ŠUSTEKOVA ul.
+
+Apartmán má výmeru 46,22 m2 + 8,46 m2 má zasklená LOGGIA pozdĺž bytu.
+Umiestnený je na 2. poschodí 7 poschodového bytového domu, ktorý je zateplený, má  ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        199 990 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       851 01
+      </div>
+      <div class="inzeratyview">
+       483 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','182135724');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','182135724');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','349922','49905','Katar%C3%ADna+Baj%C4%8Deva');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','182135724');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/182630900/mezonetovy-3-izb-byt-v-novostavbe-slnecnice.php">
+        <img alt="mezonetový 3 izb. byt v novostavbe Slnečnice" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/900/182630900.jpg?t=1759787639" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/182630900/mezonetovy-3-izb-byt-v-novostavbe-slnecnice.php">
+         mezonetový 3 izb. byt v novostavbe Slnečnice
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Realitná kancelária NIKO-REAL, s.r.o. ponúka na predaj 3 izbový, mezonetový byt v novostavbe SLNEČNICE, Labutia ul.
+
+Byt má výmeru 76,71 m2 + 10,15 m2 terasa a 3,10 m2 balkón.
+Byt sa rozprestiera na 2 podlažiach (8. a 9.)
+
+K bytu je možné dokúpiť pivničnú kobku a dve parkovacie státia.
+
+Dispo ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        354 990 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       851 01
+      </div>
+      <div class="inzeratyview">
+       576 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','182630900');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','182630900');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','349922','49905','Katar%C3%ADna+Baj%C4%8Deva');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','182630900');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183887302/3-izbovy-zariadeny-byt-70-m2-zasklena-loggia-klimatizaci.php">
+        <img alt="3-izbový, zariadený byt, 70 m2, zasklena loggia, klimatizáci" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/302/183887302.jpg?t=1759785874" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183887302/3-izbovy-zariadeny-byt-70-m2-zasklena-loggia-klimatizaci.php">
+         3-izbový, zariadený byt, 70 m2, zasklena loggia, klimatizáci
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Typ: 3-izbový byt
+Ulica: Belinského
+Mestská časť: Lúky
+Obec: Bratislava-Petržalka
+
+Ponúkame na predaj priestranný 3-izbový byt o výmere 70 m² na 7/ 8 poschodí v zateplenom bytovom dome na obľúbenej Belinského ulici v Petržalke.
+Byt je čiastočne zrekonštruovaný (murované jadro, plastové okn ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        259 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       850 00
+      </div>
+      <div class="inzeratyview">
+       69 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183887302');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183887302');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','2437481','31833','Mgr.+Milan+Bre%C5%BEn%C3%BD%2C+Brefinreal');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183887302');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183878883/the-home-i-predaj-svetly-1-izb-byt-na-jungmannovej-ulici.php">
+        <img alt="THE HOME I PREDAJ - Svetlý 1 izb. byt na Jungmannovej ulici," class="obrazek" height="128" src="https://www.bazos.sk/img/1t/883/183878883.jpg?t=1759767604" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183878883/the-home-i-predaj-svetly-1-izb-byt-na-jungmannovej-ulici.php">
+         THE HOME I PREDAJ - Svetlý 1 izb. byt na Jungmannovej ulici,
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Realitná kancelária The Home Vám ponúka na predaj útulný a kompletne zariadený 1-izbový byt nachádzajúci sa na Jungmannovej ulici v bratislavskej mestskej časti Petržalka. Byt sa nachádza na 1. poschodí bytového domu, ktorý bol skolaudovaný v roku 1985. Celková výmera bytu je 35,47 m², k bytu patrí  ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        155 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       851 01
+      </div>
+      <div class="inzeratyview">
+       148 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183878883');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183878883');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','3936449','2147424','Kamila+Holl%C3%A1+-+The+Home+s.r.o.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183878883');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/182050949/city-gate-3-iizbovy-byt-s-balkonom-v-uplnom-centre-mesta.php">
+        <img alt="VÝNIMOČNÝ 3- IZBOVÝ BYT S BALKÓNOM(91M2) - GORKÉHO" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/949/182050949.jpg?t=1759767267" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/182050949/city-gate-3-iizbovy-byt-s-balkonom-v-uplnom-centre-mesta.php">
+         VÝNIMOČNÝ 3- IZBOVÝ BYT S BALKÓNOM(91M2) - GORKÉHO
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Ponúkame na predaj 3- izbový byt s balkónom na exkluzívnej adrese v úplnom centre mesta - v projekte City Gate situovanim medzi ulicami Gorkého, Námestie SNP a Laurinská.
+Byt bol realizovaný ako novostvba vsadená do historickej polyfunkčnej  budovy,disponuje kompletne novými rozvoďmi elektriny aj v ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        409 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       811 01
+      </div>
+      <div class="inzeratyview">
+       322 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','182050949');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','182050949');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5784513','4616343','Accent+real');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','182050949');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183876332/the-home-i-predaj-moderny-4-izb-byt-v-petrzalke-pri-jazer.php">
+        <img alt="THE HOME I PREDAJ - Moderný 4-izb. byt v Petržalke pri jazer" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/332/183876332.jpg?t=1759776614" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183876332/the-home-i-predaj-moderny-4-izb-byt-v-petrzalke-pri-jazer.php">
+         THE HOME I PREDAJ - Moderný 4-izb. byt v Petržalke pri jazer
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Realitná kancelária The Home Vám ponúka na predaj moderný a priestranný 4-izbový byt nachádzajúci sa v obľúbenej lokalite Bratislava – Petržalka, v tesnej blízkosti jazera Draždiak. 
+Byt sa nachádza na 1. poschodí zatepleného bytového domu s novým vstupom aj výťahmi, je orientovaný na východnú stra ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        279 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       851 01
+      </div>
+      <div class="inzeratyview">
+       47 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183876332');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183876332');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','3936449','2147424','Kamila+Holl%C3%A1+-+The+Home+s.r.o.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183876332');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183875325/predaj-liget-novy-2-izbovy-apartman-pri-sade-janka-krala.php">
+        <img alt="PREDAJ - LIGET Nový 2 izbový apartmán pri Sade Janka Kráľa, " class="obrazek" height="128" src="https://www.bazos.sk/img/1t/325/183875325.jpg?t=1759761062" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183875325/predaj-liget-novy-2-izbovy-apartman-pri-sade-janka-krala.php">
+         PREDAJ - LIGET Nový 2 izbový apartmán pri Sade Janka Kráľa,
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Realitná kancelária The Home ponúka na predaj úplne nový, moderný 2-izbový apartmán v prémiovom projekte LIGET, situovanom v jednej z najžiadanejších lokalít Bratislavy – na začiatku Petržalky, v bezprostrednej blízkosti Sadu Janka Kráľa a obchodného centra Aupark.
+
+Poloha a dispozícia
+Apartmán s ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        290 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       851 01
+      </div>
+      <div class="inzeratyview">
+       155 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183875325');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183875325');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','3936449','2147424','Kamila+Holl%C3%A1+-+The+Home+s.r.o.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183875325');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183875012/top-prijemny-3i-byt-s-loggiou-v-petrzalke.php">
+        <img alt="TOP PRÍJEMNÝ 3I BYT S LOGGIOU V PETRŽALKE" class="obrazek" height="128" src="https://www.bazos.sk/img/1t/012/183875012.jpg?t=1759760495" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183875012/top-prijemny-3i-byt-s-loggiou-v-petrzalke.php">
+         TOP PRÍJEMNÝ 3I BYT S LOGGIOU V PETRŽALKE
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Typ: 3-izbový byt
+Ulica: Furdekova
+Obec: Bratislava-Petržalka
+
+Ponúkame Vám na predaj, príjemný, dispozične veľmi dobre riešený 3izbový byt s loggiou, v lokalite s kompletnou občianskou vybavenosťou, na Furdekovej ulici v Petržalke.
+
+Celková výmera bytu je 63m2, k bytu prislúcha aj loggia. Nachá ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        228 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       850 00
+      </div>
+      <div class="inzeratyview">
+       161 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183875012');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183875012');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5855517','4710748','Mgr.+Klaudia+Villemov%C3%A1%2C+MIRACLE+REAL+s.+r.+o.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183875012');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183773788/svetly-3-izbovy-byt-s-velkou-loggiou-v-zelenej-a-tichej.php">
+        <img alt="Svetlý 3-izbový byt s veľkou loggiou v zelenej a tichej..." class="obrazek" height="128" src="https://www.bazos.sk/img/1t/788/183773788.jpg?t=1759746881" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183773788/svetly-3-izbovy-byt-s-velkou-loggiou-v-zelenej-a-tichej.php">
+         Svetlý 3-izbový byt s veľkou loggiou v zelenej a tichej...
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        TUreality ponúka na predaj trojizbový byt v jednej z najpokojnejších častí Ružinova – na Mesačnej ulici, priamo pri obľúbenom parku Ostredky. Byt s výmerou 65 m2 dopĺňa priestranná loggia o rozlohe 11 m2, ktorá poskytuje dostatok priestoru na relax aj zeleň v kvetináčoch. Nachádza sa na 1. poschodí  ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        231 990 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       821 01
+      </div>
+      <div class="inzeratyview">
+       639 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183773788');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183773788');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','5583714','1454826','Andrej+Krbyla+TUreality+s.r.o.');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183773788');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div class="inzeraty inzeratyflex">
+      <div class="inzeratynadpis">
+       <a href="/inzerat/183795298/tureality-ponuka-krasny-a-atraktivny-4i-mezonet-na.php">
+        <img alt="TUreality ponúka krásny a atraktívny 4i mezonet na..." class="obrazek" height="128" src="https://www.bazos.sk/img/1t/298/183795298.jpg?t=1759746540" width="170"/>
+       </a>
+       <h2 class="nadpis">
+        <a href="/inzerat/183795298/tureality-ponuka-krasny-a-atraktivny-4i-mezonet-na.php">
+         TUreality ponúka krásny a atraktívny 4i mezonet na...
+        </a>
+       </h2>
+       <span class="velikost10">
+        -
+        <span class="ztop" title="TOP 1x Platí do 13.10. 2025">
+         TOP
+        </span>
+        - [7.10. 2025]
+       </span>
+       <br/>
+       <div class="popis">
+        Skôr ako si prečítaš inzerát, skopíruj nasledujúci link do nového okna a pozri si video:
+https://youtu.be/eT2J8pj2Vis
+
+a 3D obhliadku: 
+https://my.matterport.com/show/?m=9qKE5XjPijR
+
+TUreality exkluzívne ponúka na predaj krásny a priestranný 4-izbový mezonet s terasou na Devínskej ceste v tich ...
+       </div>
+       <br/>
+       <br/>
+      </div>
+      <div class="inzeratycena">
+       <b>
+        419 000 €
+       </b>
+      </div>
+      <div class="inzeratylok">
+       Bratislava
+       <br/>
+       841 04
+      </div>
+      <div class="inzeratyview">
+       465 x
+      </div>
+      <div class="inzeratyakce">
+       <span class="akce paction" onclick="odeslatakci('spam','183795298');return false;">
+        Označiť zlý inzerát
+       </span>
+       <span class="akce paction" onclick="odeslatakci('category','183795298');return false;">
+        Chybnú kategóriu
+       </span>
+       <span class="akce paction" onclick="odeslatakci('rating','4670618','1454826','Slavom%C3%ADr+Koll%C3%A1r+TUreality...');return false;">
+        Ohodnotiť užívateľa
+       </span>
+       <span class="akce paction" onclick="odeslatakci('edit','183795298');return false;">
+        Zmazať/Upraviť/Topovať
+       </span>
+      </div>
+     </div>
+     <div id="container_two">
+     </div>
+     <script charset="utf-8" type="text/javascript">
+      var pageOptions = {
+  'pubId': 'pub-3645948300403337',
+  'query' : 'Byty',
+  "channel": "4622775456",  'linkTarget' : '_blank',
+  'personalizedAds' : 'false',
+  'ivt': false,
+'styleId' : '6171314811',  'hl': 'sk'
+};
+
+var adblock1 = {
+  'container': 'container_one',
+  'width': 'auto',
+  'maxTop' : 2
+};
+
+var adblock2 = {
+  'container': 'container_two',
+  'width': 'auto',
+  'number' : 2
+};
+
+_googCsa('ads', pageOptions, adblock2);
+     </script>
+     <br/>
+     <div class="strankovani">
+      Stránka:
+      <b>
+       <span class="cisla">
+        1
+       </span>
+      </b>
+      <a href="/predam/byt/20/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       2
+      </a>
+      <a href="/predam/byt/40/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       3
+      </a>
+      <a href="/predam/byt/60/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       4
+      </a>
+      <a href="/predam/byt/80/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       5
+      </a>
+      <a href="/predam/byt/100/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       6
+      </a>
+      <a href="/predam/byt/120/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       7
+      </a>
+      <a href="/predam/byt/140/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       8
+      </a>
+      <a href="/predam/byt/20/?hledat=&amp;hlokalita=81101&amp;humkreis=10&amp;cenaod=&amp;cenado=&amp;order=">
+       <b>
+        Ďalšia
+       </b>
+      </a>
+     </div>
+     <br/>
+     <br/>
+     <br/>
+    </div>
+   </div>
+   <br/>
+   ©2025 Bazoš -
+   <b>
+    Inzercia, bazár Byty
+   </b>
+   <br/>
+   <a href="https://www.bazos.sk/pomoc.php">
+    Pomoc
+   </a>
+   ,
+   <a href="https://www.bazos.sk/otazky.php">
+    Otázky
+   </a>
+   ,
+   <a href="https://www.bazos.sk/hodnotenie.php">
+    Hodnotenie
+   </a>
+   ,
+   <a href="https://www.bazos.sk/kontakt.php">
+    Kontakt
+   </a>
+   ,
+   <a href="https://www.bazos.sk/reklama.php">
+    Reklama
+   </a>
+   ,
+   <a href="https://www.bazos.sk/podmienky.php">
+    Podmienky
+   </a>
+   ,
+   <a href="https://www.bazos.sk/ochrana-udajov.php">
+    Ochrana údajov
+   </a>
+   ,
+   <span class="paction" onclick="odeslatakci('rss','&amp;cat=152&amp;typ=1&amp;hlokalita=81101&amp;humkreis=10');return false;">
+    RSS
+   </span>
+   ,
+   <form id="formvkm" method="post" name="formvkm" style="display: inline;">
+    <input name="vkm" type="hidden" value="m"/>
+    <input class="vkm" type="submit" value="Mobilná verzia"/>
+   </form>
+   <br/>
+   Inzeráty Reality celkom:
+   <b>
+    63991
+   </b>
+   , za 24 hodín:
+   <b>
+    5943
+   </b>
+   <br/>
+   <br/>
+   <a href="https://www.bazos.sk/mapa-kategorie.php">
+    Mapa kategórií
+   </a>
+   ,
+   <a href="https://reality.bazos.sk/mapa-search.php">
+    Najvyhľadávanejšie výrazy
+   </a>
+   <br/>
+   Krajiny:
+   <a href="https://reality.bazos.sk">
+    Slovensko
+   </a>
+   ,
+   <a href="https://reality.bazos.cz">
+    Česká republika
+   </a>
+   ,
+   <a href="https://nieruchomosci.bazos.pl">
+    Poľsko
+   </a>
+   ,
+   <a href="https://immobilien.bazos.at">
+    Rakúsko
+   </a>
+   <br/>
+   <br/>
+  </div>
+  <script src="https://www.bazos.sk/cookie-consent.js">
+  </script>
+  <script>
+   document.addEventListener('DOMContentLoaded', function () {
+cookieconsent.run({"notice_banner_type":"simple","consent_type":"express","palette":"light","language":"sk","page_load_consent_levels":["strictly-necessary"],"notice_banner_reject_button_hide":false,"preferences_center_close_button_hide":false,"page_refresh_confirmation_buttons":false,"cookie_domain": "bazos.sk"});
+});
+  </script>
+  <a href="#" id="open_preferences_center">
+  </a>
+  <!-- Google tag (gtag.js) -->
+  <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-HLZSNE9Z0C">
+  </script>
+  <script>
+   window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-HLZSNE9Z0C');
+  </script>
+ </body>
+</html>

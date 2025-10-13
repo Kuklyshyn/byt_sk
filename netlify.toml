@@ -1,0 +1,41 @@
+[build]
+  command = "npm run build"
+  publish = ".output/public"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NPM_FLAGS = "--prefix=/dev/null"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Content-Type = "application/xml"
+    Cache-Control = "public, max-age=3600, s-maxage=3600"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/dashboard"
+  status = 302
+
+[[redirects]]
+  from = "/sitemap.xml"
+  to = "/.netlify/functions/sitemap"
+  status = 200
+
+# Function configuration
+[functions]
+  directory = ".output/server"
+
+# Environment variables (set in Netlify dashboard)
+# SUPABASE_URL
+# SUPABASE_ANON_KEY
+# RESEND_API_KEY
+# BASE_URL

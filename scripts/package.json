@@ -1,0 +1,25 @@
+{
+  "name": "tralo-scrapers",
+  "version": "1.0.0",
+  "description": "Web scrapers for generating test data for Tralo.sk",
+  "type": "module",
+  "scripts": {
+    "scrape-reality": "node scrape-to-sql.js",
+    "scrape-all": "node scrape-bazos-reality.js",
+    "install-deps": "npm install"
+  },
+  "dependencies": {
+    "puppeteer": "^21.6.1",
+    "@supabase/supabase-js": "^2.38.5",
+    "dotenv": "^16.3.1"
+  },
+  "devDependencies": {},
+  "keywords": [
+    "scraper",
+    "bazos",
+    "real-estate",
+    "slovakia"
+  ],
+  "author": "Tralo.sk",
+  "license": "MIT"
+}
