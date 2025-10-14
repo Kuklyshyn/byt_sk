@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen flex flex-col bg-light-gray">
     <!-- Header -->
-    <AppHeader @show-auth="showAuthModal = true" />
+    <AppHeader />
 
     <!-- Main content -->
     <main class="flex-1 pb-16 md:pb-0">
@@ -9,17 +9,10 @@
     </main>
 
     <!-- Footer (hidden on mobile) -->
-    <AppFooter @show-auth="showAuthModal = true" class="hidden md:block" />
+    <AppFooter class="hidden md:block" />
 
     <!-- Mobile Navigation -->
-    <MobileNavigation @show-auth="showAuthModal = true" />
-
-    <!-- Authentication Modal -->
-    <SimpleAuthModal
-      :is-open="showAuthModal"
-      @close="showAuthModal = false"
-      @success="handleAuthSuccess"
-    />
+    <MobileNavigation />
 
     <!-- Cookie Consent Banner -->
     <div
@@ -71,14 +64,7 @@
 <script setup lang="ts">
 // Default layout with header, footer and authentication modal
 
-const showAuthModal = ref(false);
 const showCookieBanner = ref(true); // Always show for testing
-
-// Handle authentication success
-const handleAuthSuccess = () => {
-  showAuthModal.value = false;
-  // Redirect will be handled by the callback page
-};
 
 // Cookie consent handlers
 

@@ -89,9 +89,9 @@
       </NuxtLink>
 
       <!-- Login Button (if not authenticated) -->
-      <button
+      <NuxtLink
         v-else
-        @click="$emit('show-auth')"
+        to="/auth/login"
         class="flex flex-col items-center p-2 min-w-0 flex-1"
       >
         <div
@@ -112,7 +112,7 @@
           </svg>
         </div>
         <span class="text-xs font-medium text-orange-500">Prihlásiť</span>
-      </button>
+      </NuxtLink>
 
       <!-- Messages -->
       <NuxtLink
@@ -209,12 +209,6 @@
 </template>
 
 <script setup lang="ts">
-interface Emits {
-  (e: "show-auth"): void;
-}
-
-const emit = defineEmits<Emits>();
-
 // Composables
 const { isAuthenticated } = useAuth();
 const { unreadCount } = useNotifications();

@@ -68,7 +68,7 @@
       </div>
     </div>
     <!-- Header -->
-    <AppHeader @show-auth="showAuth" />
+    <AppHeader />
     <!-- Hero Section -->
     <section class="bg-gradient-to-br from-orange-500 to-orange-600 text-white">
       <div class="max-w-7xl mx-auto px-4 py-16">
@@ -341,13 +341,13 @@
           >
             Prehliadať nehnuteľnosti
           </NuxtLink>
-          <button
+          <NuxtLink
             v-if="!isAuthenticated"
-            @click="showAuth"
-            class="px-8 py-4 bg-orange-700 text-white font-semibold rounded-xl hover:bg-orange-800 transition-colors"
+            to="/auth/login"
+            class="px-8 py-4 bg-orange-700 text-white font-semibold rounded-xl hover:bg-orange-800 transition-colors inline-block text-center"
           >
             Prihlásiť sa
-          </button>
+          </NuxtLink>
           <NuxtLink
             v-else
             to="/create-property"
@@ -380,14 +380,7 @@
     </section>
 
     <!-- Footer -->
-    <AppFooter @show-auth="showAuth" />
-
-    <!-- Authentication Modal -->
-    <SimpleAuthModal
-      :is-open="showAuthModal"
-      @close="hideAuth"
-      @success="handleAuthSuccess"
-    />
+    <AppFooter />
   </div>
 </template>
 
@@ -499,14 +492,6 @@ const saveCustomPreferences = () => {
   showCookieSettings.value = false;
 };
 const searchCategory = ref("");
-
-// Auth modal
-const {
-  showAuthModal,
-  showAuth,
-  hideAuth,
-  handleAuthSuccess: authSuccess,
-} = useAuthModal();
 
 // Data
 const categories = ref<PropertyCategory[]>([]);
@@ -655,22 +640,10 @@ const handleSuggestionSelected = (suggestion: any) => {
   }
 };
 
-// Handle auth success with redirect logic
-const handleAuthSuccess = () => {
-  authSuccess(); // Close modal
-
-  // Check if there's a redirect URL
-  const route = useRoute();
-  const redirectUrl = route.query.redirect as string;
-  if (redirectUrl) {
-    navigateTo(redirectUrl);
-  }
-};
-
-// Check for login requirement
+// Check for login requirement and redirect to login page
 const route = useRoute();
 if (route.query.login === "required") {
-  showAuth();
+  navigateTo("/auth/login");
 }
 
 // Load data on mount (SSR + client)

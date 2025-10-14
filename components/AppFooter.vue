@@ -117,20 +117,18 @@
               </button>
             </template>
             <template v-else>
-              <button
-                type="button"
+              <NuxtLink
+                to="/auth/login"
                 class="block text-gray-300 hover:text-white transition-colors text-sm text-left"
-                @click="$emit('show-auth')"
               >
                 Prihlásiť sa
-              </button>
-              <button
-                type="button"
+              </NuxtLink>
+              <NuxtLink
+                to="/auth/register"
                 class="block text-gray-300 hover:text-white transition-colors text-sm text-left"
-                @click="$emit('show-auth')"
               >
                 Registrácia
-              </button>
+              </NuxtLink>
             </template>
           </nav>
         </div>
@@ -210,11 +208,6 @@
 <script setup lang="ts">
 // App footer component matching OLX footer structure
 
-interface Emits {
-  (e: "show-auth"): void;
-}
-
-const emit = defineEmits<Emits>();
 const { isAuthenticated, signOut } = useAuth();
 
 // Current year for copyright

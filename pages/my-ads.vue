@@ -1,7 +1,7 @@
 <template>
   <div class="min-h-screen bg-gray-50">
     <!-- Header -->
-    <AppHeader @show-auth="showAuthModal = true" />
+    <AppHeader />
 
     <!-- Main content -->
     <main class="max-w-7xl mx-auto px-4 py-8">
@@ -616,25 +616,12 @@
 
     <!-- Footer -->
     <AppFooter />
-
-    <!-- Authentication Modal -->
-    <SimpleAuthModal
-      :is-open="showAuthModal"
-      @close="showAuthModal = false"
-      @success="handleAuthSuccess"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 // My ads page with authentication modal
 
-const showAuthModal = ref(false);
-
-// Handle authentication success
-const handleAuthSuccess = () => {
-  showAuthModal.value = false;
-};
 import type { Advertisement } from "~/composables/useAds";
 
 definePageMeta({

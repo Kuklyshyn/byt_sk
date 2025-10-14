@@ -40,7 +40,7 @@ export default defineNuxtConfig({
     url: process.env.SUPABASE_URL,
     key: process.env.SUPABASE_ANON_KEY,
     redirectOptions: {
-      login: "/",
+      login: "/auth/login",
       callback: "/auth/callback",
       exclude: [
         "/",
@@ -51,6 +51,7 @@ export default defineNuxtConfig({
         "/ads",
         "/ads/**",
         "/legal/**",
+        "/auth/**",
       ],
     },
     cookieOptions: {

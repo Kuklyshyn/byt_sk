@@ -183,14 +183,20 @@
 
           <!-- User menu or login button -->
           <UserMenu v-if="isAuthenticated" />
-          <button
-            v-else
-            type="button"
-            class="btn-primary text-sm"
-            @click="$emit('show-auth')"
-          >
-            Prihlásiť sa
-          </button>
+          <div v-else class="flex items-center space-x-2">
+            <NuxtLink
+              to="/auth/login"
+              class="text-gray-700 hover:text-orange-500 px-3 py-2 rounded-lg font-medium transition-colors text-sm"
+            >
+              Prihlásiť sa
+            </NuxtLink>
+            <NuxtLink
+              to="/auth/register"
+              class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+            >
+              Registrácia
+            </NuxtLink>
+          </div>
 
           <!-- Mobile menu button -->
           <button
@@ -254,7 +260,7 @@
       >
         <nav class="space-y-2">
           <NuxtLink
-            to="/ads"
+            to="/"
             class="block px-4 py-2 text-gray-700 hover:text-orange-500 hover:bg-gray-50 rounded-lg transition-colors"
             @click="showMobileMenu = false"
           >
@@ -286,16 +292,20 @@
           </template>
 
           <template v-else>
-            <button
-              type="button"
-              class="block w-full text-left px-4 py-2 text-orange-500 font-medium hover:bg-orange-50 rounded-lg transition-colors"
-              @click="
-                $emit('show-auth');
-                showMobileMenu = false;
-              "
+            <NuxtLink
+              to="/auth/login"
+              class="block px-4 py-2 text-gray-700 hover:text-orange-500 hover:bg-gray-50 rounded-lg transition-colors"
+              @click="showMobileMenu = false"
             >
               Prihlásiť sa
-            </button>
+            </NuxtLink>
+            <NuxtLink
+              to="/auth/register"
+              class="block px-4 py-2 text-orange-500 font-medium hover:bg-orange-50 rounded-lg transition-colors"
+              @click="showMobileMenu = false"
+            >
+              Registrácia
+            </NuxtLink>
           </template>
         </nav>
       </div>
@@ -306,11 +316,6 @@
 <script setup lang="ts">
 // App header component with OLX-style navigation and search
 
-interface Emits {
-  (e: "show-auth"): void;
-}
-
-const emit = defineEmits<Emits>();
 const { isAuthenticated } = useAuth();
 const { unreadCount, initializeNotifications, updateUnreadCount } =
   useNotifications();
@@ -382,7 +387,7 @@ const showMobileMenu = ref(false);
 const handleSearch = () => {
   if (searchQuery.value.trim()) {
     router.push({
-      path: "/ads",
+      path: "/",
       query: { q: searchQuery.value.trim() },
     });
     showMobileSearch.value = false;

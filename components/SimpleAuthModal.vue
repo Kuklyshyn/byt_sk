@@ -38,48 +38,44 @@
 
               <div class="mt-2">
                 <p class="text-sm text-gray-500 mb-6">
-                  Prihláste sa pomocou vášho Google účtu a začnite nakupovať
-                  alebo predávať na slovenskom trhovisku.
+                  Prihláste sa alebo si vytvorte účet a začnite nakupovať alebo
+                  predávať na slovenskom trhovisku.
                 </p>
 
-                <!-- Google Sign In Button -->
-                <button
-                  type="button"
+                <!-- Login Button -->
+                <NuxtLink
+                  to="/auth/login"
+                  class="w-full flex justify-center items-center px-4 py-3 mb-3 border border-transparent rounded-md shadow-sm bg-orange-600 text-sm font-medium text-white hover:bg-orange-700 transition-colors"
+                  @click="closeModal"
+                >
+                  Prihlásiť sa
+                </NuxtLink>
+
+                <!-- Register Button -->
+                <NuxtLink
+                  to="/auth/register"
                   class="w-full flex justify-center items-center px-4 py-3 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors"
-                  :disabled="isLoading"
-                  @click="handleGoogleSignIn"
+                  @click="closeModal"
                 >
-                  <div
-                    v-if="isLoading"
-                    class="animate-spin rounded-full h-5 w-5 border-b-2 border-orange-500 mr-3"
-                  ></div>
-                  <span v-else class="mr-3">🔐</span>
-
-                  {{
-                    isLoading ? "Prihlasovanie..." : "Prihlásiť sa cez Google"
-                  }}
-                </button>
-
-                <!-- Error message -->
-                <div
-                  v-if="error"
-                  class="mt-4 p-3 bg-red-50 border border-red-200 rounded-md"
-                >
-                  <p class="text-sm text-red-600">
-                    {{ error }}
-                  </p>
-                </div>
+                  Vytvoriť účet
+                </NuxtLink>
 
                 <!-- Terms and privacy -->
                 <p class="mt-4 text-xs text-gray-500 text-center">
-                  Prihlásením súhlasíte s našimi
-                  <a href="#" class="text-orange-600 hover:text-orange-500"
-                    >Podmienkami používania</a
+                  Pokračovaním súhlasíte s našimi
+                  <NuxtLink
+                    to="/legal/terms"
+                    class="text-orange-600 hover:text-orange-500"
                   >
+                    Podmienkami používania
+                  </NuxtLink>
                   a
-                  <a href="#" class="text-orange-600 hover:text-orange-500"
-                    >Zásadami ochrany súkromia</a
-                  >.
+                  <NuxtLink
+                    to="/legal/privacy"
+                    class="text-orange-600 hover:text-orange-500"
+                  >
+                    Zásadami ochrany súkromia
+                  </NuxtLink>
                 </p>
               </div>
             </div>
@@ -99,43 +95,8 @@ const props = defineProps({
 
 const emit = defineEmits(["close", "success"]);
 
-const isLoading = ref(false);
-const error = ref("");
-
-// Handle Google sign in with Supabase
-const handleGoogleSignIn = async () => {
-  try {
-    isLoading.value = true;
-    error.value = "";
-
-    const supabase = useSupabaseClient();
-
-    const { error: authError } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/auth/callback`,
-      },
-    });
-
-    if (authError) {
-      throw authError;
-    }
-
-    // OAuth redirect will happen automatically
-    // No need to emit success here as user will be redirected
-  } catch (err) {
-    console.error("Sign in error:", err);
-    error.value =
-      err.message || "Nastala chyba pri prihlasovaní. Skúste to znovu.";
-    isLoading.value = false;
-  }
-};
-
 // Close modal
 const closeModal = () => {
-  if (!isLoading.value) {
-    emit("close");
-    error.value = "";
-  }
+  emit("close");
 };
 </script>
