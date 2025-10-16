@@ -212,3 +212,33 @@
     display: none;
   }
 }
+
+/* Fix for AdCard width issues */
+.grid > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Ensure proper grid item sizing */
+.grid-item-fix {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Prevent layout shifts during hydration */
+.grid {
+  contain: layout;
+}
+
+/* Force proper grid behavior */
+.grid-container {
+  display: grid;
+  width: 100%;
+}
+
+.grid-container > * {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+}

@@ -1,7 +1,7 @@
 <template>
   <NuxtLink
     :to="`/properties/${property.id}`"
-    class="group bg-white rounded-2xl shadow-sm hover:shadow-lg active:shadow-md transition-all duration-300 overflow-hidden border border-gray-100 hover:border-orange-200 active:scale-[0.98] touch-manipulation"
+    class="group bg-white rounded-2xl shadow-sm hover:shadow-lg active:shadow-md transition-all duration-300 overflow-hidden border border-gray-100 hover:border-orange-200 active:scale-[0.98] touch-manipulation block w-full max-w-full"
   >
     <!-- Image -->
     <div class="relative aspect-video bg-gray-100 overflow-hidden">

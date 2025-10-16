@@ -212,33 +212,41 @@
           </NuxtLink>
         </div>
 
-        <!-- Featured Ads Grid -->
-        <div
-          v-if="featuredAds.length > 0"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-        >
-          <AdCard
-            v-for="property in featuredAds"
-            :key="property.id"
-            :property="property"
-            :featured="true"
-          />
+        <!-- Debug Info -->
+        <div class="text-xs text-gray-500 mb-4">
+          Featured Ads: {{ featuredAds.length }}, Loading:
+          {{ isLoadingFeatured }}
         </div>
 
-        <!-- Loading State -->
+        <!-- Featured Ads Grid - Always maintain grid structure -->
         <div
-          v-else-if="isLoadingFeatured"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 w-full"
         >
-          <div
-            v-for="i in 4"
-            :key="i"
-            class="bg-gray-100 rounded-2xl h-80 animate-pulse"
-          ></div>
+          <!-- Loading State -->
+          <template v-if="isLoadingFeatured">
+            <div
+              v-for="i in 4"
+              :key="i"
+              class="bg-gray-100 rounded-2xl h-80 animate-pulse"
+            ></div>
+          </template>
+
+          <!-- Featured Ads -->
+          <template v-else>
+            <AdCard
+              v-for="property in featuredAds"
+              :key="property.id"
+              :property="property"
+              :featured="true"
+            />
+          </template>
         </div>
 
-        <!-- Empty State -->
-        <div v-else class="text-center py-12">
+        <!-- Empty State (if needed) -->
+        <div
+          v-if="!isLoadingFeatured && featuredAds.length === 0"
+          class="text-center py-12"
+        >
           <div class="text-gray-400 mb-4">
             <svg
               class="w-16 h-16 mx-auto"
@@ -299,28 +307,27 @@
           </NuxtLink>
         </div>
 
-        <!-- Recent Ads Grid -->
+        <!-- Recent Ads Grid - Always maintain grid structure -->
         <div
-          v-if="recentAds.length > 0"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 w-full"
         >
-          <AdCard
-            v-for="property in recentAds"
-            :key="property.id"
-            :property="property"
-          />
-        </div>
+          <!-- Loading State -->
+          <template v-if="isLoadingRecent">
+            <div
+              v-for="i in 8"
+              :key="i"
+              class="bg-gray-100 rounded-2xl h-80 animate-pulse"
+            ></div>
+          </template>
 
-        <!-- Loading State -->
-        <div
-          v-else-if="isLoadingRecent"
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-        >
-          <div
-            v-for="i in 8"
-            :key="i"
-            class="bg-gray-100 rounded-2xl h-80 animate-pulse"
-          ></div>
+          <!-- Recent Ads -->
+          <template v-else>
+            <AdCard
+              v-for="property in recentAds"
+              :key="property.id"
+              :property="property"
+            />
+          </template>
         </div>
       </div>
     </section>
@@ -596,13 +603,14 @@ const loadData = async () => {
     // Load featured properties from properties table
     isLoadingFeatured.value = true;
     featuredAds.value = await loadFeaturedFromProperties(4);
+    isLoadingFeatured.value = false;
 
     // Load recent properties from properties table
     isLoadingRecent.value = true;
     recentAds.value = await loadRecentFromProperties(8);
+    isLoadingRecent.value = false;
   } catch (error) {
     console.error("Error loading homepage data:", error);
-  } finally {
     isLoadingFeatured.value = false;
     isLoadingRecent.value = false;
   }
