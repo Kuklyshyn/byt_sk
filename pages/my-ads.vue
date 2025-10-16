@@ -521,13 +521,13 @@
             <!-- Actions -->
             <div class="flex flex-wrap gap-2">
               <NuxtLink
-                :to="`/ads/${ad.id}`"
+                :to="`/properties/${ad.id}`"
                 class="flex-1 text-center px-3 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors text-sm"
               >
                 Zobraziť
               </NuxtLink>
               <NuxtLink
-                :to="`/ads/${ad.id}/edit`"
+                :to="`/properties/edit/${ad.id}`"
                 class="flex-1 text-center px-3 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors text-sm"
               >
                 Upraviť

@@ -317,11 +317,128 @@
 // App header component with OLX-style navigation and search
 
 const { isAuthenticated } = useAuth();
-const { unreadCount, initializeNotifications, updateUnreadCount } =
-  useNotifications();
 const user = useSupabaseUser();
 const supabase = useSupabaseClient();
 const router = useRouter();
+
+// Unread messages count
+const unreadCount = ref(0);
+
+// Get unread messages count using direct query
+const updateUnreadCount = async () => {
+  // Try to get user from multiple sources
+  let userId = user.value?.id;
+
+  if (!userId) {
+    try {
+      const {
+        data: { user: authUser },
+      } = await supabase.auth.getUser();
+      userId = authUser?.id;
+    } catch (error) {
+      console.error("Error getting user:", error);
+    }
+  }
+
+  if (!userId) {
+    unreadCount.value = 0;
+    return;
+  }
+
+  try {
+    // Direct query to messages table
+    const { count, error } = await supabase
+      .from("messages")
+      .select("*", { count: "exact", head: true })
+      .eq("recipient_id", userId)
+      .is("read_at", null);
+
+    if (error) {
+      console.error("Error getting unread count:", error);
+      unreadCount.value = 0;
+      return;
+    }
+
+    // Handle NaN or null count
+    const validCount = count !== null && !isNaN(count) ? count : 0;
+    unreadCount.value = validCount;
+
+    // If count query returned NaN, use manual count as fallback
+    if (isNaN(count) || count === null) {
+      const { data: allUnreadMessages, error: unreadError } = await supabase
+        .from("messages")
+        .select("id")
+        .eq("recipient_id", userId)
+        .is("read_at", null);
+
+      if (!unreadError) {
+        const manualCount = allUnreadMessages?.length || 0;
+        unreadCount.value = manualCount;
+      }
+    }
+  } catch (error) {
+    console.error("Error getting unread count:", error);
+    unreadCount.value = 0;
+  }
+};
+
+// Subscribe to messages changes
+const subscribeToMessages = async () => {
+  // Get user ID the same way as updateUnreadCount
+  let userId = user.value?.id;
+
+  if (!userId) {
+    try {
+      const {
+        data: { user: authUser },
+      } = await supabase.auth.getUser();
+      userId = authUser?.id;
+    } catch (error) {
+      console.error("Error getting user for subscription:", error);
+    }
+  }
+
+  if (!userId) {
+    console.log("❌ No user ID for subscription");
+    return null;
+  }
+
+  console.log("📡 Setting up message subscription for user:", userId);
+
+  const channel = supabase
+    .channel("messages_notifications")
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "messages",
+        filter: `recipient_id=eq.${userId}`,
+      },
+      () => {
+        console.log("📨 New message received, updating count");
+        updateUnreadCount();
+      }
+    )
+    .on(
+      "postgres_changes",
+      {
+        event: "UPDATE",
+        schema: "public",
+        table: "messages",
+        filter: `recipient_id=eq.${userId}`,
+      },
+      () => {
+        console.log("📝 Message updated, updating count");
+        updateUnreadCount();
+      }
+    )
+    .subscribe();
+
+  return () => {
+    supabase.removeChannel(channel);
+  };
+};
 // Computed placeholder with fallback
 const searchPlaceholder = computed(() => {
   return "Hľadajte inzeráty... (napr. iPhone, auto, byt)";
@@ -339,44 +456,6 @@ const getCurrentUser = async () => {
 watch(unreadCount, (newCount) => {
   // Unread count updated
 });
-
-// Debug function to manually check unread count
-const debugUnreadCount = async () => {
-  if (!user.value?.id) {
-    return;
-  }
-
-  const supabase = useSupabaseClient();
-
-  // Get conversations
-  const { data: conversations, error: convError } = await supabase
-    .from("conversations")
-    .select("id")
-    .or(`buyer_id.eq.${user.value.id},seller_id.eq.${user.value.id}`);
-
-  if (conversations && conversations.length > 0) {
-    const conversationIds = conversations.map((c) => c.id);
-
-    // Get unread messages
-    const { data: messages, error: msgError } = await supabase
-      .from("messages")
-      .select("*")
-      .in("conversation_id", conversationIds)
-      .eq("is_read", false)
-      .neq("sender_id", user.value.id);
-  }
-};
-
-// Expose debug function to window for testing
-if (process.client) {
-  (window as any).debugUnreadCount = debugUnreadCount;
-  (window as any).forceUpdateUnreadCount = updateUnreadCount;
-
-  // Listen for global unread count update events
-  window.addEventListener("force-update-unread-count", () => {
-    updateUnreadCount();
-  });
-}
 
 // Component state
 const searchQuery = ref("");
@@ -419,10 +498,11 @@ onMounted(async () => {
 
   document.addEventListener("click", handleClickOutside);
 
-  // Initialize notifications for authenticated users
+  // Initialize message notifications for authenticated users
   const authUser = await getCurrentUser();
   if (isAuthenticated.value && (user.value?.id || authUser?.id)) {
-    notificationSubscription = await initializeNotifications();
+    await updateUnreadCount();
+    notificationSubscription = subscribeToMessages();
   }
 
   onUnmounted(() => {
@@ -443,8 +523,9 @@ watch(isAuthenticated, async (newValue) => {
     }
 
     if (userId) {
-      // User logged in, initialize notifications
-      notificationSubscription = await initializeNotifications();
+      // User logged in, initialize message notifications
+      await updateUnreadCount();
+      notificationSubscription = subscribeToMessages();
     }
   } else {
     // User logged out, cleanup
@@ -460,7 +541,8 @@ watch(
   user,
   async (newUser) => {
     if (newUser?.id && isAuthenticated.value && !notificationSubscription) {
-      notificationSubscription = await initializeNotifications();
+      await updateUnreadCount();
+      notificationSubscription = subscribeToMessages();
     } else if (
       !newUser?.id &&
       isAuthenticated.value &&
@@ -469,8 +551,12 @@ watch(
       // Try alternative method if useSupabaseUser doesn't work
       const authUser = await getCurrentUser();
       if (authUser?.id) {
-        notificationSubscription = await initializeNotifications();
+        await updateUnreadCount();
+        notificationSubscription = subscribeToMessages();
       }
+    } else if (!newUser?.id) {
+      // User logged out
+      unreadCount.value = 0;
     }
   },
   { immediate: true }

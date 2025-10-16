@@ -50,6 +50,8 @@ export default defineNuxtConfig({
         "/basic",
         "/ads",
         "/ads/**",
+        "/properties",
+        "/properties/**",
         "/legal/**",
         "/auth/**",
       ],

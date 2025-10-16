@@ -9,7 +9,7 @@ export interface Conversation {
   created_at: string;
   updated_at: string;
   // Joined data
-  ads?: {
+  properties?: {
     id: string;
     title: string;
     price: number;
@@ -78,9 +78,9 @@ export const useMessaging = () => {
         throw new Error("User must be authenticated");
       }
 
-      // Verify that the ad exists and get seller info
+      // Verify that the property exists and get seller info
       const { data: ad, error: adError } = await supabase
-        .from("ads")
+        .from("properties")
         .select("id, user_id, title")
         .eq("id", data.ad_id)
         .maybeSingle();
@@ -93,22 +93,13 @@ export const useMessaging = () => {
         throw new Error("Seller ID does not match ad owner");
       }
 
-      if (session.user.id === data.seller_id) {
-        console.warn("Attempt to message self:", {
-          userId: session.user.id,
-          sellerId: data.seller_id,
-          adId: data.ad_id,
-        });
-        throw new Error("Cannot message yourself");
-      }
-
       // Check if conversation already exists
       const { data: existingConversation, error: findError } = await supabase
         .from("conversations")
         .select(
           `
           *,
-          ads:ad_id (
+          properties:ad_id (
             id,
             title,
             price,
@@ -158,7 +149,7 @@ export const useMessaging = () => {
         .select(
           `
           *,
-          ads:ad_id (
+          properties:ad_id (
             id,
             title,
             price,
@@ -229,7 +220,7 @@ export const useMessaging = () => {
         .select(
           `
           *,
-          ads:ad_id (
+          properties:ad_id (
             id,
             title,
             price,
@@ -576,7 +567,7 @@ export const useMessaging = () => {
         .select(
           `
           *,
-          ads:ad_id (
+          properties:ad_id (
             id,
             title,
             price,

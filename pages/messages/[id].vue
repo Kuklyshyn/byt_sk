@@ -67,10 +67,11 @@
             <div class="flex items-center space-x-3">
               <img
                 v-if="
-                  conversation.ads?.images && conversation.ads.images.length > 0
+                  conversation.properties?.images &&
+                  conversation.properties.images.length > 0
                 "
-                :src="conversation.ads.images[0]"
-                :alt="conversation.ads?.title"
+                :src="conversation.properties.images[0]"
+                :alt="conversation.properties?.title"
                 class="w-10 h-10 object-cover rounded-lg"
               />
               <div
@@ -93,7 +94,9 @@
               </div>
               <div>
                 <h1 class="font-semibold text-gray-900 truncate">
-                  {{ conversation.ads?.title || "Inzerát bol odstránený" }}
+                  {{
+                    conversation.properties?.title || "Inzerát bol odstránený"
+                  }}
                 </h1>
                 <p class="text-sm text-gray-600">{{ otherUserName }}</p>
               </div>
@@ -102,8 +105,8 @@
 
           <!-- Ad Link -->
           <NuxtLink
-            v-if="conversation.ads?.id"
-            :to="`/ads/${conversation.ads.id}`"
+            v-if="conversation.properties?.id"
+            :to="`/properties/${conversation.properties.id}`"
             class="text-sm text-orange-600 hover:text-orange-700 font-medium"
           >
             Zobraziť inzerát
@@ -481,8 +484,8 @@ onUnmounted(() => {
 // Set page title
 useHead({
   title: computed(() => {
-    if (conversation.value?.ads?.title) {
-      return `${conversation.value.ads.title} - Správy`;
+    if (conversation.value?.properties?.title) {
+      return `${conversation.value.properties.title} - Správy`;
     }
     return "Správy - Tralo";
   }),

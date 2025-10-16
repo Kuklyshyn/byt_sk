@@ -718,8 +718,31 @@
               </a>
             </div>
 
-            <!-- Message Button -->
+            <!-- Edit Button (only for property owner) -->
+            <NuxtLink
+              v-if="isOwner"
+              :to="`/properties/edit/${property.id}`"
+              class="flex items-center justify-center w-full px-4 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors mb-4"
+            >
+              <svg
+                class="w-5 h-5 mr-2"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"
+                />
+              </svg>
+              Upraviť inzerát
+            </NuxtLink>
+
+            <!-- Message Button (only for non-owners) -->
             <button
+              v-if="!isOwner"
               @click="openMessageModal"
               class="flex items-center justify-center w-full px-4 py-3 border border-orange-500 text-orange-500 rounded-lg hover:bg-orange-50 transition-colors mb-4"
             >
@@ -813,6 +836,80 @@
       </div>
     </div>
 
+    <!-- Message Modal -->
+    <div
+      v-if="showMessageModal"
+      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      @click.self="closeMessageModal"
+    >
+      <div class="bg-white rounded-lg max-w-md w-full p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-lg font-semibold text-gray-900">
+            Poslať správu predajcovi
+          </h3>
+          <button
+            @click="closeMessageModal"
+            class="text-gray-400 hover:text-gray-600"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              />
+            </svg>
+          </button>
+        </div>
+
+        <div class="mb-4">
+          <label
+            for="message"
+            class="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Vaša správa *
+          </label>
+          <textarea
+            id="message"
+            v-model="messageContent"
+            rows="4"
+            class="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-orange-500 focus:border-orange-500"
+            placeholder="Napíšte správu predajcovi..."
+            :disabled="isSendingMessage"
+          ></textarea>
+        </div>
+
+        <div
+          v-if="messageError"
+          class="mb-4 p-3 bg-red-50 border border-red-200 rounded-md"
+        >
+          <p class="text-sm text-red-600">{{ messageError }}</p>
+        </div>
+
+        <div class="flex justify-end space-x-3">
+          <button
+            @click="closeMessageModal"
+            class="px-4 py-2 border border-gray-300 text-gray-700 rounded-md hover:bg-gray-50"
+            :disabled="isSendingMessage"
+          >
+            Zrušiť
+          </button>
+          <button
+            @click="sendMessage"
+            class="px-4 py-2 bg-orange-500 text-white rounded-md hover:bg-orange-600 disabled:opacity-50"
+            :disabled="isSendingMessage || !messageContent.trim()"
+          >
+            {{ isSendingMessage ? "Odosielam..." : "Odoslať správu" }}
+          </button>
+        </div>
+      </div>
+    </div>
+
     <!-- Footer -->
     <AppFooter />
   </div>
@@ -824,6 +921,7 @@ import type { RealEstateProperty, PropertyError } from "~/types";
 // Page meta
 definePageMeta({
   layout: false,
+  // Remove auth middleware - properties should be accessible to everyone
 });
 
 // Composables
@@ -845,6 +943,7 @@ const {
   formatFeatureName,
 } = usePropertyCategories();
 const { handlePropertyError, shouldRetry } = usePropertyErrorHandling();
+const { sendSimpleMessage } = useSimpleMessaging();
 
 // Component state
 const property = ref<RealEstateProperty | null>(null);
@@ -857,6 +956,12 @@ const propertyError = ref<PropertyError | null>(null);
 const isRetrying = ref(false);
 const retryCount = ref(0);
 const maxRetries = 3;
+
+// Message modal state
+const showMessageModal = ref(false);
+const messageContent = ref("");
+const isSendingMessage = ref(false);
+const messageError = ref("");
 
 // Computed properties
 const pricePerSqm = computed(() => {
@@ -882,6 +987,14 @@ const canRetry = computed(() => {
     propertyError.value &&
     shouldRetry(propertyError.value) &&
     retryCount.value < maxRetries
+  );
+});
+
+// Check if current user is the owner of this property
+const isOwner = computed(() => {
+  const user = useSupabaseUser();
+  return (
+    user.value && property.value && user.value.id === property.value.user_id
   );
 });
 
@@ -974,10 +1087,6 @@ const getErrorTitle = (errorType: string) => {
 };
 
 // Actions
-const openMessageModal = () => {
-  // TODO: Implement message modal
-  console.log("Open message modal");
-};
 
 const shareProperty = async () => {
   if (navigator.share && property.value) {
@@ -1109,6 +1218,60 @@ const retryLoadProperty = async () => {
     await loadProperty();
   } finally {
     isRetrying.value = false;
+  }
+};
+
+// Message functions
+const openMessageModal = () => {
+  const user = useSupabaseUser();
+  if (!user.value) {
+    // Redirect to login if not authenticated
+    navigateTo(`/auth/login?redirect=${encodeURIComponent(route.fullPath)}`);
+    return;
+  }
+  showMessageModal.value = true;
+  messageContent.value = "";
+  messageError.value = "";
+};
+
+const closeMessageModal = () => {
+  showMessageModal.value = false;
+  messageContent.value = "";
+  messageError.value = "";
+};
+
+const sendMessage = async () => {
+  if (!messageContent.value.trim()) {
+    messageError.value = "Prosím napíšte správu";
+    return;
+  }
+
+  if (!property.value) {
+    messageError.value = "Chyba: nehnuteľnosť nenájdená";
+    return;
+  }
+
+  try {
+    isSendingMessage.value = true;
+    messageError.value = "";
+
+    // Send simple message
+    await sendSimpleMessage({
+      recipient_id: property.value.user_id,
+      property_id: property.value.id,
+      content: messageContent.value.trim(),
+    });
+
+    // Close modal and redirect to messages
+    closeMessageModal();
+
+    // Redirect to messages page
+    await navigateTo("/messages");
+  } catch (error: any) {
+    console.error("Error sending message:", error);
+    messageError.value = error.message || "Nastala chyba pri odosielaní správy";
+  } finally {
+    isSendingMessage.value = false;
   }
 };
 

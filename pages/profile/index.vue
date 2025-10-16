@@ -203,9 +203,10 @@ const loadProfile = async () => {
           .single();
 
         if (profile) {
-          form.name = profile.name || "";
-          form.phone = profile.phone || "";
-          form.location = profile.location || "";
+          console.log("Loaded profile:", profile);
+          form.name = profile[0].name || "";
+          form.phone = profile[0].phone || "";
+          form.location = profile[0].location || "";
         } else {
           // Use session user metadata if no profile exists
           form.name =
@@ -253,8 +254,14 @@ const handleSubmit = async () => {
       return;
     }
 
-    // Save to Supabase using upsert
-    const { error: saveError } = await supabase.from("profiles").upsert({
+    // Check if profile exists first to avoid conflicts
+    const { data: existingProfile } = await supabase
+      .from("profiles")
+      .select("id")
+      .eq("id", session.user.id)
+      .single();
+
+    const profileData = {
       id: session.user.id,
       email: session.user.email,
       name: form.name.trim(),
@@ -262,7 +269,22 @@ const handleSubmit = async () => {
       location: form.location.trim() || null,
       picture: session.user.user_metadata?.picture || null,
       updated_at: new Date().toISOString(),
-    });
+    };
+
+    let saveError;
+    if (existingProfile) {
+      // Update existing profile
+      const { error } = await supabase
+        .from("profiles")
+        .update(profileData)
+        .eq("id", session.user.id);
+      saveError = error;
+    } else {
+      // Create new profile
+      profileData.created_at = new Date().toISOString();
+      const { error } = await supabase.from("profiles").insert(profileData);
+      saveError = error;
+    }
 
     if (saveError) {
       throw saveError;

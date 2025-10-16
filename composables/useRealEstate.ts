@@ -999,10 +999,16 @@ export const useRealEstate = () => {
   const calculatePricePerSqm = (
     property: RealEstateProperty
   ): number | null => {
-    if (!property.area_total || property.area_total <= 0) {
+    if (
+      !property.area_total ||
+      property.area_total <= 0 ||
+      !property.price ||
+      property.price <= 0
+    ) {
       return null;
     }
-    return Math.round(property.price / property.area_total);
+    const pricePerSqm = property.price / property.area_total;
+    return isNaN(pricePerSqm) ? null : Math.round(pricePerSqm);
   };
 
   // Get property statistics by region
@@ -1232,6 +1238,11 @@ export const useRealEstate = () => {
 
   // Format price in Euro for Slovak market
   const formatPrice = (price: number): string => {
+    // Handle invalid or missing price values
+    if (price == null || isNaN(price) || price < 0) {
+      return "Cena na vyžiadanie";
+    }
+
     return new Intl.NumberFormat("sk-SK", {
       style: "currency",
       currency: "EUR",
@@ -1242,6 +1253,11 @@ export const useRealEstate = () => {
 
   // Format area
   const formatArea = (area: number): string => {
+    // Handle invalid or missing area values
+    if (area == null || isNaN(area) || area <= 0) {
+      return "Neznáma rozloha";
+    }
+
     return `${area} м²`;
   };
 

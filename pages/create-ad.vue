@@ -73,8 +73,6 @@ const { createAd } = useAds();
 // Handle form submission
 const handleSubmit = async (formData: CreateAdData | UpdateAdData) => {
   try {
-    console.log("create-ad: handleSubmit received data:", formData);
-
     // Check authentication status first
     const supabase = useSupabaseClient();
     const {
@@ -96,7 +94,7 @@ const handleSubmit = async (formData: CreateAdData | UpdateAdData) => {
     console.log("create-ad: Ad created successfully:", newAd);
 
     // Redirect to the new property or properties list
-    await navigateTo(`/properties/${newAd.id}`);
+    await navigateTo(`/my-ads`);
   } catch (error: any) {
     console.error("Error creating advertisement:", error);
 

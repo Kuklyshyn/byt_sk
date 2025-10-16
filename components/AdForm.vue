@@ -633,9 +633,6 @@ const handleSubmit = async () => {
       return;
     }
 
-    console.log("AdForm: User authenticated, validating form");
-    console.log("AdForm: Form data:", form);
-
     // Validate form
     if (!validateForm()) {
       console.log("AdForm: Form validation failed");
@@ -643,7 +640,6 @@ const handleSubmit = async () => {
       return;
     }
 
-    console.log("AdForm: Form validation passed, emitting submit event");
 
     // Emit submit event
     emit("submit", form);
