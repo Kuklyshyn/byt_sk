@@ -102,6 +102,11 @@
                   />
                 </div>
                 <div class="flex flex-col sm:flex-row gap-2">
+                  <LocationSelector
+                    v-model="searchLocation"
+                    placeholder="Lokalita (napr. Bratislava, Košice...)"
+                    @location-selected="handleLocationSelected"
+                  />
                   <select
                     v-model="searchCategory"
                     class="px-3 py-3 sm:px-4 sm:py-4 text-gray-900 border-0 rounded-xl focus:outline-none focus:ring-0 bg-gray-50 text-base"
@@ -115,6 +120,7 @@
                       {{ category.name }}
                     </option>
                   </select>
+
                   <button
                     @click="handleSearch"
                     class="px-6 py-3 sm:px-8 sm:py-4 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-semibold rounded-xl transition-colors touch-manipulation flex items-center justify-center"
@@ -409,6 +415,7 @@ const { getMainPropertyCategories } = usePropertyCategories();
 
 // Component state
 const searchQuery = ref("");
+const searchLocation = ref("");
 const showCookieBanner = ref(true);
 const showCookieSettings = ref(false);
 
@@ -624,12 +631,21 @@ const handleSearch = () => {
     params.set("q", searchQuery.value.trim());
   }
 
+  if (searchLocation.value.trim()) {
+    params.set("location", searchLocation.value.trim());
+  }
+
   if (searchCategory.value) {
     params.set("property_type", searchCategory.value);
   }
 
   const queryString = params.toString();
   navigateTo(`/properties${queryString ? "?" + queryString : ""}`);
+};
+
+// Handle location selection
+const handleLocationSelected = (location: string) => {
+  searchLocation.value = location;
 };
 
 // Handle suggestion selection
