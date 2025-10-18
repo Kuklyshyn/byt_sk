@@ -222,6 +222,7 @@ export interface PropertyFilters {
   region?: string;
   city?: string;
   district?: string;
+  location?: string;
   min_price?: number;
   max_price?: number;
   min_area?: number;

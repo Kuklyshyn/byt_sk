@@ -63,59 +63,16 @@
       </div>
 
       <!-- Location -->
-      <div class="space-y-4">
-        <label class="block text-sm font-medium text-gray-700">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-3">
           Lokalita
         </label>
-
-        <!-- Region -->
-        <div>
-          <select
-            v-model="localFilters.region"
-            @change="onRegionChange"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
-          >
-            <option value="">Všetky kraje</option>
-            <option
-              v-for="region in regions"
-              :key="region.id"
-              :value="region.id"
-            >
-              {{ region.name }}
-            </option>
-          </select>
-        </div>
-
-        <!-- City -->
-        <div v-if="cities.length > 0">
-          <select
-            v-model="localFilters.city"
-            @change="onCityChange"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
-          >
-            <option value="">Všetky mestá</option>
-            <option v-for="city in cities" :key="city.id" :value="city.id">
-              {{ city.name }}
-            </option>
-          </select>
-        </div>
-
-        <!-- District -->
-        <div v-if="districts.length > 0">
-          <select
-            v-model="localFilters.district"
-            class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent text-sm"
-          >
-            <option value="">Všetky okresy/časti</option>
-            <option
-              v-for="district in districts"
-              :key="district.id"
-              :value="district.id"
-            >
-              {{ district.name }}
-            </option>
-          </select>
-        </div>
+        <LocationSelector
+          v-model="localFilters.location"
+          placeholder="Všetky lokality"
+          @location-selected="onLocationSelected"
+          class="w-full [&>select]:w-full [&>select]:px-3 [&>select]:py-2 [&>select]:border [&>select]:border-gray-300 [&>select]:rounded-lg [&>select]:focus:outline-none [&>select]:focus:ring-2 [&>select]:focus:ring-orange-500 [&>select]:focus:border-transparent [&>select]:text-sm [&>select]:bg-white"
+        />
       </div>
 
       <!-- Price Range -->
@@ -445,6 +402,19 @@ const onCityChange = async () => {
   }
 };
 
+// Handle location selection from LocationSelector
+const onLocationSelected = (location: string) => {
+  console.log("🏙️ PropertyFilters - Location selected:", location);
+  localFilters.location = location;
+  localFilters.city = location;
+  // Clear region and district when using location selector
+  localFilters.region = "";
+  localFilters.district = "";
+
+  // Automatically apply filters when location changes
+  applyFilters();
+};
+
 // Clear all filters
 const clearAllFilters = () => {
   Object.keys(localFilters).forEach((key) => {
@@ -461,6 +431,8 @@ const clearAllFilters = () => {
 
 // Apply filters
 const applyFilters = () => {
+  console.log("🔧 PropertyFilters - Applying filters:", localFilters);
+
   // Clean up empty values
   const cleanedFilters = Object.fromEntries(
     Object.entries(localFilters).filter(([key, value]) => {
@@ -468,6 +440,8 @@ const applyFilters = () => {
       return value !== undefined && value !== null && value !== "";
     })
   );
+
+  console.log("🔧 PropertyFilters - Cleaned filters:", cleanedFilters);
 
   emit("update:modelValue", cleanedFilters);
   emit("apply", cleanedFilters);

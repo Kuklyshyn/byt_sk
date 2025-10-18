@@ -172,6 +172,7 @@ export const usePropertySearch = () => {
     const params = new URLSearchParams();
 
     if (filters.search) params.set("q", filters.search);
+    if (filters.location) params.set("location", filters.location);
     if (filters.property_type && filters.property_type.length > 0) {
       params.set("property_type", filters.property_type.join(","));
     }
@@ -220,6 +221,7 @@ export const usePropertySearch = () => {
 
     const filters: PropertySearchFilters = {
       search: params.get("q") || undefined,
+      location: params.get("location") || undefined,
       transaction_type:
         (params.get("transaction_type") as TransactionType) || undefined,
       region: params.get("region") || undefined,

@@ -30,7 +30,7 @@
         <!-- Properties List -->
         <div class="flex-1">
           <!-- Search Bar -->
-          <div class="mb-6">
+          <div class="mb-6 space-y-4">
             <PropertySearchAutocomplete
               v-model="searchQuery"
               placeholder="Hľadať nehnuteľnosti..."
@@ -252,12 +252,35 @@ const ITEMS_PER_PAGE = 12;
 
 // Parse URL parameters on mount
 const parseUrlParams = () => {
+  console.log("🔍 Parsing URL params from:", route.fullPath);
+  console.log("🔍 Route query:", route.query);
+
   const urlFilters = parsePropertySearchUrl(route.fullPath);
+  console.log("🔍 Parsed URL filters:", urlFilters);
   filters.value = urlFilters;
 
   if (urlFilters.search) {
     searchQuery.value = urlFilters.search;
   }
+
+  // Handle location parameter - use from urlFilters first, then from route.query
+  if (urlFilters.location) {
+    console.log("📍 Setting location from urlFilters:", urlFilters.location);
+    filters.value.location = urlFilters.location;
+    filters.value.city = urlFilters.location;
+  } else {
+    const locationParam = route.query.location as string;
+    if (locationParam) {
+      const decodedLocation = decodeURIComponent(locationParam);
+      console.log("📍 Raw locationParam:", locationParam);
+      console.log("📍 Decoded location:", decodedLocation);
+      console.log("📍 Setting location from route.query:", decodedLocation);
+      filters.value.location = decodedLocation;
+      filters.value.city = decodedLocation;
+    }
+  }
+
+  console.log("📍 Final filters:", filters.value);
 
   // Handle sort parameter
   const sortParam = route.query.sort as string;
@@ -279,22 +302,92 @@ const updateUrl = () => {
   router.replace(url);
 };
 
-// Load real estate properties from properties table - simplified version
+// Load real estate properties from properties table with filters
 const loadRealEstateProperties = async (
   filters: any,
   page: number,
   limit: number
 ) => {
   try {
-    console.log("🔍 Starting to load properties...");
+    console.log("🔍 Starting to load properties with filters:", filters);
 
     // Direct Supabase query to properties table
     const supabase = useSupabaseClient();
-    const { data: properties, error } = await supabase
-      .from("properties")
-      .select("*")
-      .eq("status", "active")
-      .limit(limit);
+    let query = supabase.from("properties").select("*").eq("status", "active");
+
+    // Apply filters
+    if (filters.location || filters.city) {
+      const locationFilter = filters.location || filters.city;
+      console.log("📍 Applying location filter:", locationFilter);
+
+      // Search in city field (case insensitive)
+      query = query.ilike("city", `%${locationFilter}%`);
+    }
+
+    if (filters.property_type && filters.property_type.length > 0) {
+      console.log("🏠 Applying property_type filter:", filters.property_type);
+      query = query.in("property_type", filters.property_type);
+    }
+
+    if (filters.transaction_type) {
+      console.log(
+        "💰 Applying transaction_type filter:",
+        filters.transaction_type
+      );
+      query = query.eq("transaction_type", filters.transaction_type);
+    }
+
+    if (filters.min_price) {
+      console.log("💵 Applying min_price filter:", filters.min_price);
+      query = query.gte("price", filters.min_price);
+    }
+
+    if (filters.max_price) {
+      console.log("💵 Applying max_price filter:", filters.max_price);
+      query = query.lte("price", filters.max_price);
+    }
+
+    if (filters.min_area) {
+      console.log("📐 Applying min_area filter:", filters.min_area);
+      query = query.gte("area_total", filters.min_area);
+    }
+
+    if (filters.max_area) {
+      console.log("📐 Applying max_area filter:", filters.max_area);
+      query = query.lte("area_total", filters.max_area);
+    }
+
+    if (filters.rooms && filters.rooms.length > 0) {
+      console.log("🚪 Applying rooms filter:", filters.rooms);
+      query = query.in("rooms", filters.rooms);
+    }
+
+    // Apply search query
+    if (filters.search) {
+      console.log("🔍 Applying search filter:", filters.search);
+      query = query.or(
+        `title.ilike.%${filters.search}%,description.ilike.%${filters.search}%,city.ilike.%${filters.search}%`
+      );
+    }
+
+    // Apply sorting
+    if (filters.sortBy) {
+      const sortOrder = filters.sortOrder === "desc" ? false : true;
+      console.log(
+        "📊 Applying sort:",
+        filters.sortBy,
+        sortOrder ? "asc" : "desc"
+      );
+      query = query.order(filters.sortBy, { ascending: sortOrder });
+    } else {
+      query = query.order("created_at", { ascending: false });
+    }
+
+    // Apply pagination
+    const offset = (page - 1) * limit;
+    query = query.range(offset, offset + limit - 1);
+
+    const { data: properties, error } = await query;
 
     if (error) {
       console.error("❌ Supabase error:", error);
@@ -302,19 +395,19 @@ const loadRealEstateProperties = async (
     }
 
     console.log(
-      "✅ Raw properties from Supabase:",
+      "✅ Filtered properties from Supabase:",
       properties?.length || 0,
       properties
     );
 
     if (!properties || properties.length === 0) {
-      console.log("⚠️ No properties found in database");
+      console.log("⚠️ No properties found matching filters");
       return { properties: [], hasMore: false, total: 0 };
     }
 
     return {
       properties: properties,
-      hasMore: false,
+      hasMore: properties.length === limit, // If we got full page, there might be more
       total: properties.length,
     };
   } catch (error) {
@@ -338,7 +431,6 @@ const loadProperties = async (reset = true) => {
       sortOrder: sortBy.value.endsWith("_desc") ? "desc" : ("asc" as any),
     };
 
-    // Load only from ads table for now
     console.log("🚀 Loading properties with filters:", searchFilters);
 
     const propertiesResult = await loadRealEstateProperties(
@@ -347,60 +439,23 @@ const loadProperties = async (reset = true) => {
       ITEMS_PER_PAGE
     );
 
-    // Use properties results
-    let combinedProperties = [...propertiesResult.properties];
-
     // Debug logging
-    console.log(
-      "📊 Properties from properties table:",
-      propertiesResult.properties.length
-    );
-    console.log("📋 Final combined properties:", combinedProperties.length);
-    console.log("📄 Combined properties data:", combinedProperties);
-
-    // Sort combined results
-    if (searchFilters.sortBy) {
-      combinedProperties.sort((a, b) => {
-        let aValue: any = a[searchFilters.sortBy!];
-        let bValue: any = b[searchFilters.sortBy!];
-
-        if (
-          searchFilters.sortBy === "price" ||
-          searchFilters.sortBy === "area_total"
-        ) {
-          aValue = Number(aValue) || 0;
-          bValue = Number(bValue) || 0;
-        } else if (searchFilters.sortBy === "created_at") {
-          aValue = new Date(aValue).getTime();
-          bValue = new Date(bValue).getTime();
-        }
-
-        if (searchFilters.sortOrder === "desc") {
-          return bValue - aValue;
-        }
-        return aValue - bValue;
-      });
-    }
-
-    // Paginate combined results
-    const startIndex = (page - 1) * ITEMS_PER_PAGE;
-    const endIndex = startIndex + ITEMS_PER_PAGE;
-    const paginatedProperties = combinedProperties.slice(startIndex, endIndex);
+    console.log("📊 Properties loaded:", propertiesResult.properties.length);
+    console.log("📄 Properties data:", propertiesResult.properties);
 
     if (reset) {
-      properties.value = paginatedProperties;
+      properties.value = propertiesResult.properties;
       currentPage.value = 1;
     } else {
-      properties.value.push(...paginatedProperties);
+      properties.value.push(...propertiesResult.properties);
     }
 
-    hasMore.value = combinedProperties.length > endIndex;
-    totalProperties.value = combinedProperties.length;
+    hasMore.value = propertiesResult.hasMore;
+    totalProperties.value = propertiesResult.properties.length; // This is current page count
 
     // Debug final state
     console.log("Final properties.value:", properties.value.length);
-    console.log("Final properties data:", properties.value);
-    console.log("Total properties:", totalProperties.value);
+    console.log("Has more:", hasMore.value);
 
     if (!reset) {
       currentPage.value++;
@@ -414,6 +469,7 @@ const loadProperties = async (reset = true) => {
 
 // Handle filters apply
 const handleFiltersApply = (newFilters: PropertyFilters) => {
+  console.log("🔧 Properties page - Filters applied:", newFilters);
   filters.value = newFilters;
   updateUrl();
   loadProperties(true);
@@ -474,6 +530,11 @@ watch(
 onMounted(() => {
   parseUrlParams();
   loadProperties(true);
+
+  // Debug selectedLocation after parsing
+  nextTick(() => {
+    console.log("🔍 After parseUrlParams - filters:", filters.value);
+  });
 });
 
 // SEO

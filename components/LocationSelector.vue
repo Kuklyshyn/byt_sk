@@ -64,8 +64,21 @@ const props = withDefaults(defineProps<Props>(), {
 
 const emit = defineEmits<Emits>();
 
-// Component state
-const selectedLocation = ref(props.modelValue);
+// Component state - use computed to always sync with props
+const selectedLocation = computed({
+  get: () => {
+    console.log(
+      "🏙️ LocationSelector computed get - props.modelValue:",
+      props.modelValue
+    );
+    return props.modelValue || "";
+  },
+  set: (value) => {
+    console.log("🏙️ LocationSelector computed set - value:", value);
+    emit("update:modelValue", value);
+    emit("location-selected", value);
+  },
+});
 
 // Major cities
 const majorCities: LocationOption[] = [
@@ -121,15 +134,21 @@ const regions: LocationOption[] = [
 
 // Handle location change
 const handleLocationChange = () => {
-  emit("update:modelValue", selectedLocation.value);
-  emit("location-selected", selectedLocation.value);
+  // selectedLocation is now computed, so the setter will handle emissions
+  // No need to manually emit here as the computed setter does it
 };
 
-// Watch for prop changes
+// Debug current state
+onMounted(() => {
+  console.log("🏙️ LocationSelector mounted with modelValue:", props.modelValue);
+  console.log("🏙️ LocationSelector selectedLocation:", selectedLocation.value);
+});
+
+// Watch for prop changes for debugging
 watch(
   () => props.modelValue,
   (newValue) => {
-    selectedLocation.value = newValue || "";
+    console.log("🏙️ LocationSelector modelValue changed:", newValue);
   }
 );
 </script>
