@@ -89,14 +89,14 @@
           </p>
 
           <!-- Search Bar -->
-          <div class="max-w-4xl mx-auto px-4">
+          <div class="max-w-6xl mx-auto px-4">
             <div class="bg-white rounded-2xl shadow-2xl p-2 sm:p-3">
               <div class="flex flex-col sm:flex-row gap-2">
                 <div class="flex-1">
                   <SearchAutocomplete
                     v-model="searchQuery"
-                    placeholder="Čo hľadáte? (napr. byt Bratislava, dom na predaj...)"
-                    class="[&>div>input]:px-6 [&>div>input]:py-4 [&>div>input]:text-lg [&>div>input]:border-0 [&>div>input]:rounded-xl [&>div>input]:focus:ring-0"
+                    placeholder="Čo hľadáte?"
+                    class="[&>div>input]:px-6 [&>div>input]:py-4 [&>div>input]:text-lg [&>div>input]:rounded-xl [&>div>input]:focus:ring-0"
                     @search="handleSearch"
                     @suggestion-selected="handleSuggestionSelected"
                   />
@@ -109,7 +109,7 @@
                   />
                   <select
                     v-model="searchCategory"
-                    class="px-3 py-3 sm:px-4 sm:py-4 text-gray-900 border-0 rounded-xl focus:outline-none focus:ring-0 bg-gray-50 text-base"
+                    class="px-3 py-3 sm:px-4 sm:py-4 text-gray-900 border rounded-xl focus:outline-none focus:ring-0 text-base"
                   >
                     <option value="">Všetky typy nehnuteľností</option>
                     <option

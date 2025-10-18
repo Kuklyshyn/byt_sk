@@ -334,6 +334,11 @@
 
         <!-- Location -->
         <div>
+          <label
+            class="block text-sm font-medium text-gray-700 mb-2"
+          >
+            Loлalita *
+          </label>
           <LocationSelector v-model="form.location" :required="true" />
           <p v-if="errors.location" class="mt-1 text-sm text-red-600">
             {{ errors.location }}

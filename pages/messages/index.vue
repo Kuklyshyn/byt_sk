@@ -88,7 +88,7 @@
                 </p>
               </div>
             </div>
-            <div class="flex flex-col items-end space-y-2">
+            <div class="flex flex-col items-end space-y-2 px-2">
               <span
                 v-if="(conversation.unreadCount || 0) > 0"
                 class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800"

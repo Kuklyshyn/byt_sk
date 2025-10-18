@@ -30,21 +30,21 @@
         <div v-if="property" class="bg-white rounded-lg shadow-sm p-4 mb-6">
           <div class="flex items-center space-x-4">
             <img
-              v-if="property.images && property.images.length > 0"
-              :src="property.images[0]"
-              :alt="property.title"
+              v-if="property[0].images && property[0].images.length > 0"
+              :src="property[0].images[0]"
+              :alt="property[0].title"
               class="w-16 h-16 object-cover rounded-lg"
             />
             <div class="flex-1">
               <h2 class="text-lg font-semibold text-gray-900">
-                {{ property.title }}
+                {{ property[0].title }}
               </h2>
               <p class="text-orange-600 font-medium">
-                {{ formatPrice(property.price) }}
+                {{ formatPrice(property[0].price) }}
               </p>
             </div>
             <NuxtLink
-              :to="`/properties/${property.id}`"
+              :to="`/properties/${property[0].id}`"
               class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
             >
               Zobraziť inzerát

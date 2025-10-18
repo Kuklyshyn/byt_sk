@@ -1266,7 +1266,7 @@ const sendMessage = async () => {
     closeMessageModal();
 
     // Redirect to messages page
-    await navigateTo("/messages");
+    // await navigateTo("/messages");
   } catch (error: any) {
     console.error("Error sending message:", error);
     messageError.value = error.message || "Nastala chyba pri odosielaní správy";

@@ -1,7 +1,7 @@
 <template>
   <select
     v-model="selectedLocation"
-    class="px-3 py-3 sm:px-4 sm:py-4 text-gray-900 border-0 rounded-xl focus:outline-none focus:ring-0 bg-gray-50 text-base"
+    class="px-3 py-3 sm:px-4 sm:py-4 text-gray-900 border rounded-xl focus:outline-none focus:ring-0 text-base"
     @change="handleLocationChange"
   >
     <option value="">{{ placeholder }}</option>

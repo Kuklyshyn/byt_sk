@@ -297,8 +297,15 @@ const {
   getRoomsOptions,
 } = usePropertyCategories();
 
-// Local filters state
-const localFilters = reactive<PropertyFilters>({ ...props.modelValue });
+// Local filters state - ensure arrays are properly initialized
+const localFilters = reactive<PropertyFilters>({
+  ...props.modelValue,
+  // Ensure array fields are initialized as empty arrays if not provided
+  property_type: props.modelValue.property_type || [],
+  rooms: props.modelValue.rooms || [],
+  condition: props.modelValue.condition || [],
+  features: props.modelValue.features || [],
+});
 
 // Data for selects
 const regions = ref<SlovakRegion[]>([]);
@@ -451,7 +458,14 @@ const applyFilters = () => {
 watch(
   () => props.modelValue,
   (newFilters) => {
-    Object.assign(localFilters, newFilters);
+    // Properly merge new filters while ensuring arrays are initialized
+    Object.assign(localFilters, {
+      ...newFilters,
+      property_type: newFilters.property_type || [],
+      rooms: newFilters.rooms || [],
+      condition: newFilters.condition || [],
+      features: newFilters.features || [],
+    });
   },
   { deep: true }
 );
@@ -459,5 +473,7 @@ watch(
 // Initialize
 onMounted(async () => {
   await loadData();
+  console.log("🔧 PropertyFilters mounted - localFilters:", localFilters);
+  console.log("🔧 PropertyFilters mounted - rooms:", localFilters.rooms);
 });
 </script>

@@ -240,7 +240,10 @@ const avatarLoadError = ref(false);
 const fallbackAttempted = ref(false);
 
 const onImageError = (event: Event) => {
-  console.error("Failed to load user avatar:", userAvatar.value);
+  // Only log in development
+  if (process.dev) {
+    console.warn("Failed to load user avatar:", userAvatar.value);
+  }
 
   const img = event.target as HTMLImageElement;
 
@@ -250,8 +253,8 @@ const onImageError = (event: Event) => {
     userAvatar.value?.includes("googleusercontent.com")
   ) {
     fallbackAttempted.value = true;
-    // Try without size parameter
-    const fallbackUrl = userAvatar.value.replace(/=s\d+.*$/, "");
+    // Try without size parameter and use different format
+    const fallbackUrl = userAvatar.value.replace(/=s\d+.*$/, "=s96");
     img.src = fallbackUrl;
     return;
   }

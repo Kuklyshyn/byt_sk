@@ -9,7 +9,7 @@ export const useAuth = () => {
   const signInWithGoogle = async () => {
     try {
       const config = useRuntimeConfig();
-      const baseUrl = config.public.baseUrl || "https://tralo.sk";
+      const baseUrl = config.public.baseUrl || "http://localhost:3001";
 
       const { error } = await supabase.auth.signInWithOAuth({
         provider: "google",
@@ -23,7 +23,9 @@ export const useAuth = () => {
         throw error;
       }
     } catch (error) {
-      console.error("Error signing in with Google:", error);
+      if (process.dev) {
+        console.error("Error signing in with Google:", error);
+      }
       throw error;
     }
   };
@@ -39,7 +41,9 @@ export const useAuth = () => {
       // Redirect to home page after sign out
       await navigateTo("/");
     } catch (error) {
-      console.error("Error signing out:", error);
+      if (process.dev) {
+        console.error("Error signing out:", error);
+      }
       throw error;
     }
   };
@@ -61,7 +65,9 @@ export const useAuth = () => {
 
       return data;
     } catch (error) {
-      console.error("Error fetching user profile:", error);
+      if (process.dev) {
+        console.error("Error fetching user profile:", error);
+      }
       return null;
     }
   };
@@ -93,7 +99,9 @@ export const useAuth = () => {
 
       return data;
     } catch (error) {
-      console.error("Error updating user profile:", error);
+      if (process.dev) {
+        console.error("Error updating user profile:", error);
+      }
       throw error;
     }
   };
