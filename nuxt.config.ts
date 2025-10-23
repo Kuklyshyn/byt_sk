@@ -49,6 +49,8 @@ export default defineNuxtConfig({
         "/simple",
         "/basic",
         "/ads",
+        "/blog",
+        "/blog/**",
         "/ads/**",
         "/properties",
         "/properties/**",
