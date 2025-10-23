@@ -1,5 +1,6 @@
 // Working sitemap generation for Tralo marketplace
 import { createClient } from "@supabase/supabase-js";
+import { blogPosts } from "~/data/blog-posts";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
@@ -11,6 +12,7 @@ export default defineEventHandler(async (event) => {
     { url: "/ads", changefreq: "hourly", priority: 0.9 },
     { url: "/categories", changefreq: "weekly", priority: 0.8 },
     { url: "/regions", changefreq: "monthly", priority: 0.7 },
+    { url: "/blog", changefreq: "daily", priority: 0.8 },
     { url: "/legal/ochrana-sukromia", changefreq: "monthly", priority: 0.3 },
     { url: "/legal/pomoc", changefreq: "monthly", priority: 0.4 },
     { url: "/legal/kontakt", changefreq: "monthly", priority: 0.5 },
@@ -27,6 +29,32 @@ export default defineEventHandler(async (event) => {
     },
     { url: "/legal/cookies", changefreq: "monthly", priority: 0.3 },
   ];
+
+  // Add blog posts to sitemap
+  const publishedBlogPosts = blogPosts.filter(
+    (post) => post.status === "published"
+  );
+  publishedBlogPosts.forEach((post) => {
+    allRoutes.push({
+      url: `/blog/${post.slug}`,
+      changefreq: "weekly",
+      priority: 0.7,
+      lastmod: post.updatedAt || post.publishedAt,
+    });
+  });
+
+  // Add blog tag pages
+  const uniqueTags = [
+    ...new Set(publishedBlogPosts.flatMap((post) => post.tags)),
+  ];
+  uniqueTags.forEach((tag) => {
+    allRoutes.push({
+      url: `/blog?tag=${encodeURIComponent(tag)}`,
+      changefreq: "weekly",
+      priority: 0.6,
+      lastmod: new Date().toISOString(),
+    });
+  });
 
   // Add dynamic routes from database
   try {
