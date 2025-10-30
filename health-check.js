@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 /**
- * System Health Check Script for Tralo
+ * System Health Check Script for Topbyt
  *
  * This script performs comprehensive health checks to ensure
  * all systems are working correctly before deployment.
@@ -404,7 +404,7 @@ async function generateReport() {
 
 async function main() {
   console.log(
-    `${colors.bold}${colors.blue}🏥 Tralo System Health Check${colors.reset}`
+    `${colors.bold}${colors.blue}🏥 Topbyt System Health Check${colors.reset}`
   );
   console.log(
     `${colors.blue}Starting comprehensive system health check...${colors.reset}\n`

@@ -487,6 +487,6 @@ onMounted(() => {
 });
 
 useHead({
-  title: "Moje správy - Tralo",
+  title: "Moje správy - Topbyt",
 });
 </script>

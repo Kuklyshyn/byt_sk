@@ -56,7 +56,7 @@ export default defineEventHandler(async (event) => {
     // Generate email content
     const subject = `Nová správa ohľadom "${
       ad_title || "vášho inzerátu"
-    }" - Tralo`;
+    }" - Topbyt`;
     const htmlContent = generateNewMessageEmail(
       {
         sender_name,
@@ -72,11 +72,11 @@ export default defineEventHandler(async (event) => {
     );
     const textContent = `Máte novú správu od ${sender_name} ohľadom inzerátu "${
       ad_title || "Neznámy"
-    }". Prihláste sa na Tralo pre odpoveď.`;
+    }". Prihláste sa na Topbyt pre odpoveď.`;
 
     // Send email using Resend
     const emailResult = await resend.emails.send({
-      from: "Tralo <no-reply@tralo.sk>",
+      from: "Topbyt <no-reply@topbyt.sk>",
       to: [recipient_email],
       subject,
       html: htmlContent,
@@ -129,7 +129,7 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #f97316; margin: 0;">🇸🇰 Tralo</h1>
+        <h1 style="color: #f97316; margin: 0;">🇸🇰 Topbyt</h1>
       </div>
       
       ${developmentNotice}
@@ -157,7 +157,7 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
         }"</p>
       </div>
       
-      <p>Pre odpoveď na túto správu sa prihláste do svojho účtu na Tralo.</p>
+      <p>Pre odpoveď na túto správu sa prihláste do svojho účtu na Topbyt.</p>
       
       <div style="text-align: center; margin: 30px 0;">
         <a href="${data?.baseUrl || "http://localhost:3000"}/messages" 
@@ -166,7 +166,7 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
         </a>
       </div>
       
-      <p>Ďakujeme za používanie Tralo!</p>
+      <p>Ďakujeme za používanie Topbyt!</p>
       
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
@@ -176,10 +176,10 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
             ? `Pôvodný príjemca: ${data?.original_recipient_email}<br>`
             : ""
         }
-        Tralo - Nájdite alebo predajte čokoľvek na Slovensku.<br>
+        Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.<br>
         <a href="${
           data?.baseUrl || "http://localhost:3000"
-        }" style="color: #f97316;">tralo.sk</a>
+        }" style="color: #f97316;">topbyt.sk</a>
       </p>
     </body>
     </html>

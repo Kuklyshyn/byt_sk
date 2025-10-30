@@ -84,7 +84,7 @@
           <p
             class="text-lg sm:text-xl md:text-2xl text-orange-100 mb-6 sm:mb-8 max-w-3xl mx-auto px-4"
           >
-            Nehnuteľnosti zdarma – Tralo.sk. Tisíce nehnuteľností z celého
+            Nehnuteľnosti zdarma – Topbyt.sk. Tisíce nehnuteľností z celého
             Slovenska. Jednoducho, rýchlo a bezpečne.
           </p>
 

@@ -3,7 +3,7 @@ import { blogPosts } from "~/data/blog-posts";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://tralo.sk";
+  const baseUrl = config.public.baseUrl || "https://topbyt.sk";
 
   try {
     // Get published blog posts sorted by publication date
@@ -83,7 +83,7 @@ ${blogRoutes
         urlXml += `
     <news:news>
       <news:publication>
-        <news:name>Tralo Blog</news:name>
+        <news:name>Topbyt Blog</news:name>
         <news:language>sk</news:language>
       </news:publication>
       <news:publication_date>${route.publication_date}</news:publication_date>

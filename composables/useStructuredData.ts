@@ -14,9 +14,9 @@ export const useStructuredData = () => {
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
-            name: "Tralo",
+            name: "Topbyt",
             description:
-              "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Tralo.sk",
+              "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Topbyt.sk",
             url: baseUrl,
             logo: `${baseUrl}/logo.png`,
             sameAs: [
@@ -50,9 +50,9 @@ export const useStructuredData = () => {
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Tralo",
+            name: "Topbyt",
             description:
-              "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Tralo.sk",
+              "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Topbyt.sk",
             url: baseUrl,
             potentialAction: {
               "@type": "SearchAction",
@@ -183,9 +183,9 @@ export const useStructuredData = () => {
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "LocalBusiness",
-            name: "Tralo",
+            name: "Topbyt",
             description:
-              "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Tralo.sk",
+              "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Topbyt.sk",
             url: baseUrl,
             telephone: "+421-XXX-XXX-XXX", // Replace with actual phone
             email: "info@tralo.sk",

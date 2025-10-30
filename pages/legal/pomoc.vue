@@ -186,7 +186,7 @@
               Kontaktovať podporu
             </NuxtLink>
             <a
-              href="mailto:podpora@tralo.sk"
+              href="mailto:podpora@topbyt.sk"
               class="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
             >
               <svg
@@ -202,7 +202,7 @@
                   d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
                 />
               </svg>
-              podpora@tralo.sk
+              podpora@topbyt.sk
             </a>
           </div>
         </div>
@@ -214,23 +214,23 @@
 <script setup lang="ts">
 // Help and FAQ page
 definePageMeta({
-  title: "Pomoc - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Pomoc - Bezplatná inzercia na Slovensku | Topbyt",
   description:
-    "Často kladené otázky a nápoveda pre bezplatnú inzerciu na Slovensku. Predaj a kúpa nehnuteľností online - Tralo.sk",
+    "Často kladené otázky a nápoveda pre bezplatnú inzerciu na Slovensku. Predaj a kúpa nehnuteľností online - Topbyt.sk",
 });
 
 useHead({
-  title: "Pomoc - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Pomoc - Bezplatná inzercia na Slovensku | Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Často kladené otázky a nápoveda pre bezplatnú inzerciu na Slovensku. Predaj a kúpa nehnuteľností online - Tralo.sk",
+        "Často kladené otázky a nápoveda pre bezplatnú inzerciu na Slovensku. Predaj a kúpa nehnuteľností online - Topbyt.sk",
     },
     {
       name: "keywords",
       content:
-        "pomoc Tralo, bezplatná inzercia na Slovensku, predaj a kúpa nehnuteľností online, inzeráty zdarma Tralo.sk, FAQ",
+        "pomoc Topbyt, bezplatná inzercia na Slovensku, predaj a kúpa nehnuteľností online, inzeráty zdarma Topbyt.sk, FAQ",
     },
   ],
 });
@@ -243,19 +243,19 @@ const faqCategories = [
     title: "Začíname",
     faqs: [
       {
-        question: "Ako sa zaregistrovať na Tralo?",
+        question: "Ako sa zaregistrovať na Topbyt?",
         answer:
           'Registrácia je jednoduchá - kliknite na "Prihlásiť sa" a vyberte si registráciu cez Google účet alebo e-mail. Registrácia je bezplatná.',
       },
       {
-        question: "Je používanie Tralo bezplatné?",
+        question: "Je používanie Topbyt bezplatné?",
         answer:
-          "Áno, základné používanie Tralo je úplne bezplatné. Môžete pridávať inzeráty, prezerať ponuky a komunikovať s ostatnými používateľmi bez poplatkov.",
+          "Áno, základné používanie Topbyt je úplne bezplatné. Môžete pridávať inzeráty, prezerať ponuky a komunikovať s ostatnými používateľmi bez poplatkov.",
       },
       {
-        question: "Ako funguje Tralo?",
+        question: "Ako funguje Topbyt?",
         answer:
-          "Tralo je online trhové miesto, kde môžete predávať a kupovať rôzny tovar. Jednoducho pridajte inzerát s fotografiami a popisom, alebo prezerajte ponuky ostatných používateľov.",
+          "Topbyt je online trhové miesto, kde môžete predávať a kupovať rôzny tovar. Jednoducho pridajte inzerát s fotografiami a popisom, alebo prezerajte ponuky ostatných používateľov.",
       },
     ],
   },
@@ -300,7 +300,7 @@ const faqCategories = [
       {
         question: "Môžem vrátiť tovar?",
         answer:
-          "Podmienky vrátenia sa dohodnite priamo s predávajúcim pred kúpou. Tralo nezaručuje vrátenie tovaru, keďže sprostredkováva kontakt medzi súkromnými osobami.",
+          "Podmienky vrátenia sa dohodnite priamo s predávajúcim pred kúpou. Topbyt nezaručuje vrátenie tovaru, keďže sprostredkováva kontakt medzi súkromnými osobami.",
       },
     ],
   },
@@ -335,7 +335,7 @@ const faqCategories = [
       {
         question: "Ako si môžem zmazať účet?",
         answer:
-          "Kontaktujte našu podporu na podpora@tralo.sk s požiadavkou o zmazanie účtu. Účet zmažeme do 7 pracovných dní.",
+          "Kontaktujte našu podporu na podpora@topbyt.sk s požiadavkou o zmazanie účtu. Účet zmažeme do 7 pracovných dní.",
       },
       {
         question: "Prečo nedostávam notifikácie?",

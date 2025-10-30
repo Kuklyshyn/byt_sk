@@ -1,6 +1,6 @@
-# Supabase Database Setup for Tralo
+# Supabase Database Setup for Topbyt
 
-This directory contains the database schema and configuration for the Tralo application.
+This directory contains the database schema and configuration for the Topbyt application.
 
 ## Database Schema
 
@@ -25,7 +25,7 @@ The database consists of the following main tables:
 
 ### Reference Tables
 
-4. **categories** - Tralo categories
+4. **categories** - Topbyt categories
 
    - Hierarchical category structure with parent-child relationships
    - Includes main categories and subcategories

@@ -17,14 +17,14 @@
             </h2>
             <p class="text-gray-700 leading-relaxed mb-4">
               Tieto Všeobecné obchodné podmienky (ďalej len "VOP") upravujú
-              vzťahy medzi spoločnosťou Tralo s.r.o., so sídlom [adresa], IČO:
+              vzťahy medzi spoločnosťou Topbyt s.r.o., so sídlom [adresa], IČO:
               [IČO], zapísanou v Obchodnom registri Okresného súdu [mesto],
               oddiel Sro, vložka číslo [číslo] (ďalej len "Prevádzkovateľ") a
-              používateľmi internetovej platformy Tralo (ďalej len
+              používateľmi internetovej platformy Topbyt (ďalej len
               "Používateľ").
             </p>
             <p class="text-gray-700 leading-relaxed">
-              Registráciou a používaním služieb platformy Tralo vyjadrujete
+              Registráciou a používaním služieb platformy Topbyt vyjadrujete
               súhlas s týmito podmienkami.
             </p>
           </section>
@@ -37,8 +37,8 @@
               <div>
                 <dt class="font-semibold text-gray-900">Platforma:</dt>
                 <dd class="text-gray-700 ml-4">
-                  Internetová stránka a mobilná aplikácia Tralo dostupná na
-                  adrese tralo.sk
+                  Internetová stránka a mobilná aplikácia Topbyt dostupná na
+                  adrese topbyt.sk
                 </dd>
               </div>
               <div>
@@ -254,9 +254,9 @@
               <li>
                 E-mail:
                 <a
-                  href="mailto:spory@tralo.sk"
+                  href="mailto:spory@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >spory@tralo.sk</a
+                  >spory@topbyt.sk</a
                 >
               </li>
               <li>Telefón: +421 XXX XXX XXX</li>
@@ -265,7 +265,7 @@
                 <NuxtLink
                   to="/legal/kontakt"
                   class="text-orange-600 hover:text-orange-700"
-                  >tralo.sk/legal/kontakt</NuxtLink
+                  >topbyt.sk/legal/kontakt</NuxtLink
                 >
               </li>
             </ul>
@@ -322,7 +322,7 @@
                 platnosti
               </li>
               <li>
-                VOP sú dostupné na adrese tralo.sk/legal/podmienky-pouzivania
+                VOP sú dostupné na adrese topbyt.sk/legal/podmienky-pouzivania
               </li>
             </ul>
           </section>
@@ -332,24 +332,24 @@
               13. Kontaktné údaje
             </h2>
             <div class="bg-gray-50 p-4 rounded-lg">
-              <p class="text-gray-700 mb-2"><strong>Tralo s.r.o.</strong></p>
+              <p class="text-gray-700 mb-2"><strong>Topbyt s.r.o.</strong></p>
               <p class="text-gray-700 mb-2">Sídlo: [Adresa spoločnosti]</p>
               <p class="text-gray-700 mb-2">IČO: [IČO spoločnosti]</p>
               <p class="text-gray-700 mb-2">
                 E-mail:
                 <a
-                  href="mailto:legal@tralo.sk"
+                  href="mailto:legal@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >legal@tralo.sk</a
+                  >legal@topbyt.sk</a
                 >
               </p>
               <p class="text-gray-700 mb-2">Telefón: +421 XXX XXX XXX</p>
               <p class="text-gray-700">
                 Web:
                 <a
-                  href="https://tralo.sk"
+                  href="https://topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >tralo.sk</a
+                  >topbyt.sk</a
                 >
               </p>
             </div>
@@ -363,8 +363,8 @@
 <script setup lang="ts">
 // Terms of service page
 definePageMeta({
-  title: "Podmienky používania - Tralo",
-  description: "Všeobecné obchodné podmienky pre používanie platformy Tralo",
+  title: "Podmienky používania - Topbyt",
+  description: "Všeobecné obchodné podmienky pre používanie platformy Topbyt",
 });
 
 const lastUpdated = "1. január 2025";

@@ -191,8 +191,8 @@
               <ol class="list-decimal pl-6 text-blue-800 space-y-2">
                 <li>
                   Pošlite nám žiadosť na e-mail:
-                  <a href="mailto:privacy@tralo.sk" class="underline"
-                    >privacy@tralo.sk</a
+                  <a href="mailto:privacy@topbyt.sk" class="underline"
+                    >privacy@topbyt.sk</a
                   >
                 </li>
                 <li>Uveďte, ktoré právo chcete uplatniť</li>
@@ -303,7 +303,7 @@
             <ul class="list-disc pl-6 text-gray-700 space-y-2">
               <li>V nastaveniach svojho účtu</li>
               <li>Kliknutím na odkaz v marketingovom e-maile</li>
-              <li>E-mailom na adresu privacy@tralo.sk</li>
+              <li>E-mailom na adresu privacy@topbyt.sk</li>
               <li>Prostredníctvom kontaktného formulára</li>
             </ul>
           </section>
@@ -382,9 +382,9 @@
                 <h3 class="font-semibold text-gray-900 mb-2">
                   Správca osobných údajov
                 </h3>
-                <p class="text-gray-700 mb-1">Tralo s.r.o.</p>
+                <p class="text-gray-700 mb-1">Topbyt s.r.o.</p>
                 <p class="text-gray-700 mb-1">[Adresa spoločnosti]</p>
-                <p class="text-gray-700 mb-1">E-mail: privacy@tralo.sk</p>
+                <p class="text-gray-700 mb-1">E-mail: privacy@topbyt.sk</p>
                 <p class="text-gray-700">Telefón: +421 XXX XXX XXX</p>
               </div>
 
@@ -396,7 +396,7 @@
                 <p class="text-gray-700 mb-1">
                   Pozícia: Zodpovedná osoba za ochranu údajov
                 </p>
-                <p class="text-gray-700 mb-1">E-mail: dpo@tralo.sk</p>
+                <p class="text-gray-700 mb-1">E-mail: dpo@topbyt.sk</p>
                 <p class="text-gray-700">Telefón: +421 XXX XXX XXX</p>
               </div>
             </div>
@@ -421,7 +421,7 @@
 <script setup lang="ts">
 // Privacy protection policy page
 definePageMeta({
-  title: "Zásady ochrany súkromia - Tralo",
+  title: "Zásady ochrany súkromia - Topbyt",
   description:
     "Detailné informácie o vašich právach týkajúcich sa ochrany osobných údajov podľa GDPR",
 });
@@ -433,7 +433,7 @@ const lastUpdated = "1. január 2025";
 onMounted(() => {
   setLegalPageSEO(
     "Zásady ochrany súkromia",
-    "Detailné informácie o vašich právach týkajúcich sa ochrany osobných údajov podľa GDPR na platforme Tralo",
+    "Detailné informácie o vašich právach týkajúcich sa ochrany osobných údajov podľa GDPR na platforme Topbyt",
     "zasady-ochrany-sukromia"
   );
 });

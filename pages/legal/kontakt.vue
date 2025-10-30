@@ -37,7 +37,7 @@
                     Obchodné údaje
                   </h3>
                   <div class="text-gray-700 space-y-1">
-                    <p><strong>Názov:</strong> Tralo s.r.o.</p>
+                    <p><strong>Názov:</strong> Topbyt s.r.o.</p>
                     <p><strong>Sídlo:</strong> [Adresa spoločnosti]</p>
                     <p><strong>PSČ a mesto:</strong> [PSČ] [Mesto]</p>
                     <p><strong>IČO:</strong> [IČO spoločnosti]</p>
@@ -73,33 +73,33 @@
                     <p>
                       <strong>Všeobecné otázky:</strong>
                       <a
-                        href="mailto:info@tralo.sk"
+                        href="mailto:info@topbyt.sk"
                         class="text-orange-600 hover:text-orange-700"
-                        >info@tralo.sk</a
+                        >info@topbyt.sk</a
                       >
                     </p>
                     <p>
                       <strong>Technická podpora:</strong>
                       <a
-                        href="mailto:podpora@tralo.sk"
+                        href="mailto:podpora@topbyt.sk"
                         class="text-orange-600 hover:text-orange-700"
-                        >podpora@tralo.sk</a
+                        >podpora@topbyt.sk</a
                       >
                     </p>
                     <p>
                       <strong>Ochrana údajov:</strong>
                       <a
-                        href="mailto:privacy@tralo.sk"
+                        href="mailto:privacy@topbyt.sk"
                         class="text-orange-600 hover:text-orange-700"
-                        >privacy@tralo.sk</a
+                        >privacy@topbyt.sk</a
                       >
                     </p>
                     <p>
                       <strong>Právne záležitosti:</strong>
                       <a
-                        href="mailto:legal@tralo.sk"
+                        href="mailto:legal@topbyt.sk"
                         class="text-orange-600 hover:text-orange-700"
-                        >legal@tralo.sk</a
+                        >legal@topbyt.sk</a
                       >
                     </p>
                   </div>
@@ -170,7 +170,7 @@
                 <div>
                   <h3 class="font-semibold text-gray-900 mb-2">Adresa</h3>
                   <div class="text-gray-700">
-                    <p>Tralo s.r.o.</p>
+                    <p>Topbyt s.r.o.</p>
                     <p>[Ulica a číslo]</p>
                     <p>[PSČ] [Mesto]</p>
                     <p>Slovenská republika</p>
@@ -363,23 +363,23 @@
 <script setup lang="ts">
 // Contact page
 definePageMeta({
-  title: "Kontakt - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Kontakt - Bezplatná inzercia na Slovensku | Topbyt",
   description:
-    "Kontaktné informácie pre Tralo.sk - bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma.",
+    "Kontaktné informácie pre Topbyt.sk - bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma.",
 });
 
 useHead({
-  title: "Kontakt - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Kontakt - Bezplatná inzercia na Slovensku | Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Kontaktné informácie pre Tralo.sk - bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma.",
+        "Kontaktné informácie pre Topbyt.sk - bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma.",
     },
     {
       name: "keywords",
       content:
-        "kontakt Tralo, bezplatná inzercia na Slovensku, predaj a kúpa nehnuteľností online, inzeráty zdarma Tralo.sk",
+        "kontakt Topbyt, bezplatná inzercia na Slovensku, predaj a kúpa nehnuteľností online, inzeráty zdarma Topbyt.sk",
     },
   ],
 });

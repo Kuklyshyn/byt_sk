@@ -438,9 +438,9 @@
               <p class="text-gray-700 mb-2">
                 <strong>E-mail:</strong>
                 <a
-                  href="mailto:cookies@tralo.sk"
+                  href="mailto:cookies@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >cookies@tralo.sk</a
+                  >cookies@topbyt.sk</a
                 >
               </p>
               <p class="text-gray-700 mb-2">
@@ -451,7 +451,7 @@
                 <NuxtLink
                   to="/legal/kontakt"
                   class="text-orange-600 hover:text-orange-700"
-                  >tralo.sk/legal/kontakt</NuxtLink
+                  >topbyt.sk/legal/kontakt</NuxtLink
                 >
               </p>
             </div>
@@ -587,9 +587,9 @@
 <script setup lang="ts">
 // Cookie policy page
 definePageMeta({
-  title: "Zásady cookies - Tralo",
+  title: "Zásady cookies - Topbyt",
   description:
-    "Informácie o používaní cookies na platforme Tralo a správa vašich preferencií",
+    "Informácie o používaní cookies na platforme Topbyt a správa vašich preferencií",
 });
 
 const lastUpdated = "1. január 2025";

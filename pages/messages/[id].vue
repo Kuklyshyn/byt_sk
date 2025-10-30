@@ -487,7 +487,7 @@ useHead({
     if (conversation.value?.properties?.title) {
       return `${conversation.value.properties.title} - Správy`;
     }
-    return "Správy - Tralo";
+    return "Správy - Topbyt";
   }),
 });
 </script>

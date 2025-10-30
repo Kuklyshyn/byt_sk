@@ -212,13 +212,13 @@ Nezabudnite na právnu stránku:
 ## Záver
 
 Výber nehnuteľnosti vyžaduje čas a dôkladnú prípravu. Neváhajte konzultovať s odborníkmi a využiť služby realitných maklérov.`,
-    author: "Tralo Team",
+    author: "Topbyt Team",
     publishedAt: "2024-01-15T10:00:00Z",
     updatedAt: "2024-01-20T14:30:00Z",
     tags: ["nehnuteľnosti", "rady", "kúpa", "slovensko"],
     featuredImage: "https://lenkakuk.sirv.com/byt/1.jpg?w=900&q=85",
     seo: {
-      metaTitle: "Ako vybrať správnu nehnuteľnosť na Slovensku | Tralo Blog",
+      metaTitle: "Ako vybrať správnu nehnuteľnosť na Slovensku | Topbyt Blog",
       metaDescription:
         "Praktické rady pre výber nehnuteľnosti na Slovensku. Všetko o lokalite, technickom stave a právnych aspektoch kúpy.",
       keywords: ["nehnuteľnosti", "výber", "slovensko", "kúpa", "dom", "byt"],
@@ -269,12 +269,12 @@ Investície do nehnuteľností patria medzi najobľúbenejšie formy investovani
 ## Záver
 
 Investície do nehnuteľností môžu byť výnosné, ale vyžadujú si dôkladnú prípravu a pochopenie trhu.`,
-    author: "Tralo Team",
+    author: "Topbyt Team",
     publishedAt: "2024-01-10T09:00:00Z",
     tags: ["investície", "nehnuteľnosti", "financie", "nájom"],
     featuredImage: "https://lenkakuk.sirv.com/byt/2.jpg?w=900&q=85",
     seo: {
-      metaTitle: "Investície do nehnuteľností na Slovensku | Tralo Blog",
+      metaTitle: "Investície do nehnuteľností na Slovensku | Topbyt Blog",
       metaDescription:
         "Kompletný sprievodca investovaním do nehnuteľností. Výhody, riziká a stratégie pre úspešné investície na slovenskom trhu.",
       keywords: [
@@ -343,12 +343,12 @@ Experti očakávajú:
 ## Záver
 
 Trh nehnuteľností sa neustále vyvíja. Kľúčom k úspechu je sledovanie trendov a prispôsobenie sa meniacim sa potrebám.`,
-    author: "Tralo Team",
+    author: "Topbyt Team",
     publishedAt: "2024-01-05T11:00:00Z",
     tags: ["trendy", "trh", "2024", "analýza", "ceny"],
     featuredImage: "https://lenkakuk.sirv.com/byt/3.jpg?w=900&q=85",
     seo: {
-      metaTitle: "Trendy na trhu nehnuteľností 2024 | Tralo Blog",
+      metaTitle: "Trendy na trhu nehnuteľností 2024 | Topbyt Blog",
       metaDescription:
         "Aktuálne trendy a prognózy na slovenskom trhu nehnuteľností pre rok 2024. Analýza cien, technológií a preferencií kupujúcich.",
       keywords: [
@@ -416,12 +416,12 @@ Pri kúpe nehnuteľnosti stojíte pred dôležitým rozhodnutím: financovať k�
 ## Záver
 
 Rozhodnutie závisí od vašej finančnej situácie, cieľov a rizikového profilu. Konzultujte s finančným poradcom.`,
-    author: "Tralo Team",
+    author: "Topbyt Team",
     publishedAt: "2023-12-28T08:00:00Z",
     tags: ["hypotéka", "financovanie", "hotovosť", "úver"],
     featuredImage: "https://lenkakuk.sirv.com/byt/5.jpg?w=900&q=85",
     seo: {
-      metaTitle: "Hypotéka vs. hotovosť pri kúpe nehnuteľnosti | Tralo Blog",
+      metaTitle: "Hypotéka vs. hotovosť pri kúpe nehnuteľnosti | Topbyt Blog",
       metaDescription:
         "Porovnanie výhod a nevýhod financovania nehnuteľnosti hypotékou oproti platbe v hotovosti. Praktické rady pre rozhodovanie.",
       keywords: [

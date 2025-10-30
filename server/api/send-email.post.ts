@@ -16,7 +16,7 @@ export default defineEventHandler(async (event) => {
 
     // Send email using Resend
     const data = await resend.emails.send({
-      from: "Tralo <no-reply@tralo.sk>", // Use Resend's test domain
+      from: "Topbyt <no-reply@topbyt.sk>", // Use Resend's test domain
       to: Array.isArray(body.to) ? body.to : [body.to],
       subject: body.subject,
       html: body.html,

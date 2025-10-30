@@ -394,13 +394,13 @@ await loadSellerData();
 
 // SEO
 useHead({
-  title: `${sellerProfile.value?.name || "Predávajúci"} - Inzeráty - Tralo`,
+  title: `${sellerProfile.value?.name || "Predávajúci"} - Inzeráty - Topbyt`,
   meta: [
     {
       name: "description",
       content: `Všetky inzeráty od ${
         sellerProfile.value?.name || "tohto predávajúceho"
-      } na Tralo. Nájdite kvalitné produkty a služby.`,
+      } na Topbyt. Nájdite kvalitné produkty a služby.`,
     },
   ],
 });

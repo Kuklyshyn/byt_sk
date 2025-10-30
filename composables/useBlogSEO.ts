@@ -1,15 +1,15 @@
-// Blog-specific SEO composable for Tralo blog system
+// Blog-specific SEO composable for Topbyt blog system
 // Provides SEO functionality for blog listing and individual blog posts
 
 import type { BlogPost } from "~/types/blog";
 
 export const useBlogSEO = () => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://tralo.sk";
+  const baseUrl = config.public.baseUrl || "https://topbyt.sk";
 
   // Set blog listing page SEO
   const setBlogListingSEO = (tag?: string) => {
-    let title = "Blog - Tralo | Rady a tipy o nehnuteľnostiach";
+    let title = "Blog - Topbyt | Rady a tipy o nehnuteľnostiach";
     let description =
       "Prečítajte si najnovšie články o nehnuteľnostiach, investíciách a trendoch na slovenskom trhu. Praktické rady a odborné analýzy.";
     let url = `${baseUrl}/blog`;
@@ -25,7 +25,7 @@ export const useBlogSEO = () => {
     let image = `${baseUrl}/blog/og-blog.jpg`;
 
     if (tag) {
-      title = `${tag} - Blog Tralo | Články o nehnuteľnostiach`;
+      title = `${tag} - Blog Topbyt | Články o nehnuteľnostiach`;
       description = `Všetky články v kategórii ${tag}. Odborné rady a tipy o nehnuteľnostiach na Slovensku.`;
       url = `${baseUrl}/blog?tag=${encodeURIComponent(tag)}`;
       keywords = [tag, "blog", "nehnuteľnosti", "články", "slovensko"];
@@ -41,7 +41,7 @@ export const useBlogSEO = () => {
       url: url,
       publisher: {
         "@type": "Organization",
-        name: "Tralo",
+        name: "Topbyt",
         url: baseUrl,
         logo: {
           "@type": "ImageObject",
@@ -80,7 +80,7 @@ export const useBlogSEO = () => {
         },
         {
           name: "author",
-          content: "Tralo Team",
+          content: "Topbyt Team",
         },
         // Open Graph tags
         {
@@ -101,7 +101,7 @@ export const useBlogSEO = () => {
         },
         {
           property: "og:site_name",
-          content: "Tralo",
+          content: "Topbyt",
         },
         {
           property: "og:image",
@@ -117,7 +117,7 @@ export const useBlogSEO = () => {
         },
         {
           property: "og:image:alt",
-          content: "Tralo Blog - Články o nehnuteľnostiach",
+          content: "Topbyt Blog - Články o nehnuteľnostiach",
         },
         {
           property: "og:locale",
@@ -130,11 +130,11 @@ export const useBlogSEO = () => {
         },
         {
           name: "twitter:site",
-          content: "@tralo_sk",
+          content: "@topbyt_sk",
         },
         {
           name: "twitter:creator",
-          content: "@tralo_sk",
+          content: "@topbyt_sk",
         },
         {
           name: "twitter:title",
@@ -150,7 +150,7 @@ export const useBlogSEO = () => {
         },
         {
           name: "twitter:image:alt",
-          content: "Tralo Blog - Články o nehnuteľnostiach",
+          content: "Topbyt Blog - Články o nehnuteľnostiach",
         },
       ],
       link: [
@@ -161,7 +161,7 @@ export const useBlogSEO = () => {
         {
           rel: "alternate",
           type: "application/rss+xml",
-          title: "Tralo Blog RSS",
+          title: "Topbyt Blog RSS",
           href: `${baseUrl}/blog/rss.xml`,
         },
       ],
@@ -179,7 +179,7 @@ export const useBlogSEO = () => {
     post: BlogPost,
     breadcrumbs?: Array<{ name: string; url: string }>
   ) => {
-    const title = post.seo.metaTitle || `${post.title} | Tralo Blog`;
+    const title = post.seo.metaTitle || `${post.title} | Topbyt Blog`;
     const description = post.seo.metaDescription || post.excerpt;
     const url = `${baseUrl}/blog/${post.slug}`;
     const image = post.featuredImage || `${baseUrl}/blog/og-blog.jpg`;
@@ -206,7 +206,7 @@ export const useBlogSEO = () => {
       },
       publisher: {
         "@type": "Organization",
-        name: "Tralo",
+        name: "Topbyt",
         url: baseUrl,
         logo: {
           "@type": "ImageObject",
@@ -229,7 +229,7 @@ export const useBlogSEO = () => {
       inLanguage: "sk-SK",
       isPartOf: {
         "@type": "Blog",
-        name: "Tralo Blog",
+        name: "Topbyt Blog",
         url: `${baseUrl}/blog`,
       },
       about: {
@@ -311,7 +311,7 @@ export const useBlogSEO = () => {
         },
         {
           property: "og:site_name",
-          content: "Tralo",
+          content: "Topbyt",
         },
         {
           property: "og:image",
@@ -360,11 +360,11 @@ export const useBlogSEO = () => {
         },
         {
           name: "twitter:site",
-          content: "@tralo_sk",
+          content: "@topbyt_sk",
         },
         {
           name: "twitter:creator",
-          content: "@tralo_sk",
+          content: "@topbyt_sk",
         },
         {
           name: "twitter:title",
@@ -469,7 +469,7 @@ export const useBlogSEO = () => {
 
   // Generate meta tags for blog post sharing
   const generateBlogPostMetaTags = (post: BlogPost) => {
-    const title = post.seo.metaTitle || `${post.title} | Tralo Blog`;
+    const title = post.seo.metaTitle || `${post.title} | Topbyt Blog`;
     const description = post.seo.metaDescription || post.excerpt;
     const image = post.featuredImage || `${baseUrl}/blog/og-blog.jpg`;
     const url = `${baseUrl}/blog/${post.slug}`;

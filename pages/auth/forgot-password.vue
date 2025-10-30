@@ -144,11 +144,11 @@ const handleForgotPassword = async () => {
 };
 
 useHead({
-  title: "Zabudnuté heslo - Tralo",
+  title: "Zabudnuté heslo - Topbyt",
   meta: [
     {
       name: "description",
-      content: "Obnovte si prístup k vášmu Tralo účtu pomocou emailu.",
+      content: "Obnovte si prístup k vášmu Topbyt účtu pomocou emailu.",
     },
   ],
 });

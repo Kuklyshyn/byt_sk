@@ -366,12 +366,12 @@ const handleEmailSignUp = async () => {
 };
 
 useHead({
-  title: "Registrácia - Tralo",
+  title: "Registrácia - Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Vytvorte si účet na Tralo a začnite nakupovať alebo predávať nehnuteľnosti na Slovensku.",
+        "Vytvorte si účet na Topbyt a začnite nakupovať alebo predávať nehnuteľnosti na Slovensku.",
     },
   ],
 });

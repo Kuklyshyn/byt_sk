@@ -11,7 +11,7 @@
           Pridať novú nehnuteľnosť
         </h1>
         <p class="text-gray-600">
-          Vyplňte formulár a pridajte svoju nehnuteľnosť na Tralo.sk
+          Vyplňte formulár a pridajte svoju nehnuteľnosť na Topbyt.sk
         </p>
       </div>
 

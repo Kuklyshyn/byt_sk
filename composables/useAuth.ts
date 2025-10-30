@@ -1,4 +1,4 @@
-// Authentication composable for Tralo
+// Authentication composable for Topbyt
 // Provides authentication state management and Google OAuth integration
 
 export const useAuth = () => {

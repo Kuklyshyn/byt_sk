@@ -64,39 +64,39 @@ export default defineEventHandler(async (event) => {
 
     switch (type) {
       case "ad_expired":
-        subject = "Váš inzerát vypršal - Tralo";
+        subject = "Váš inzerát vypršal - Topbyt";
         htmlContent = generateExpiredAdEmail(adData, email);
         textContent = `Váš inzerát "${
           adData?.title || "Neznámy"
-        }" vypršal po 30 dňoch. Môžete ho obnoviť v sekcii "Moje inzeráty" na Tralo.`;
+        }" vypršal po 30 dňoch. Môžete ho obnoviť v sekcii "Moje inzeráty" na Topbyt.`;
         break;
 
       case "ad_expiring_soon":
-        subject = "Váš inzerát čoskoro vyprší - Tralo";
+        subject = "Váš inzerát čoskoro vyprší - Topbyt";
         htmlContent = generateExpiringAdEmail(adData, email);
         textContent = `Váš inzerát "${
           adData?.title || "Neznámy"
-        }" vyprší za 3 dni. Môžete ho obnoviť v sekcii "Moje inzeráty" na Tralo.`;
+        }" vyprší za 3 dni. Môžete ho obnoviť v sekcii "Moje inzeráty" na Topbyt.`;
         break;
 
       case "ad_renewal_reminder":
-        subject = "Obnovte svoj inzerát - Tralo";
+        subject = "Obnovte svoj inzerát - Topbyt";
         htmlContent = generateRenewalReminderEmail(adData, email);
         textContent = `Nezabudnite obnoviť svoj inzerát "${
           adData?.title || "Neznámy"
-        }" na Tralo.`;
+        }" na Topbyt.`;
         break;
 
       case "new_message":
         subject = `Nová správa ohľadom "${
           data?.ad_title || "vášho inzerátu"
-        }" - Tralo`;
+        }" - Topbyt`;
         htmlContent = generateNewMessageEmail(data, email);
         textContent = `Máte novú správu od ${
           data?.sender_name || "používateľa"
         } ohľadom inzerátu "${
           data?.ad_title || "Neznámy"
-        }". Prihláste sa na Tralo pre odpoveď.`;
+        }". Prihláste sa na Topbyt pre odpoveď.`;
         break;
 
       default:
@@ -108,7 +108,7 @@ export default defineEventHandler(async (event) => {
 
     // Send email using Resend
     const emailResult = await resend.emails.send({
-      from: "Tralo <no-reply@tralo.sk>",
+      from: "Topbyt <no-reply@topbyt.sk>",
       to: [email],
       subject,
       html: htmlContent,
@@ -166,7 +166,7 @@ function generateExpiredAdEmail(adData: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #f97316; margin: 0;">🇸🇰 Tralo</h1>
+        <h1 style="color: #f97316; margin: 0;">🇸🇰 Topbyt</h1>
       </div>
       
       <h2 style="color: #333;">Váš inzerát vypršal</h2>
@@ -202,13 +202,13 @@ function generateExpiredAdEmail(adData: any, userEmail: string): string {
         </a>
       </div>
       
-      <p>Ďakujeme za používanie Tralo!</p>
+      <p>Ďakujeme za používanie Topbyt!</p>
       
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
         Tento email bol odoslaný na adresu ${userEmail}.<br>
-        Tralo - Nájdite alebo predajte čokoľvek na Slovensku.<br>
-        <a href="http://localhost:3000" style="color: #f97316;">tralo.sk</a>
+        Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.<br>
+        <a href="http://localhost:3000" style="color: #f97316;">topbyt.sk</a>
       </p>
     </body>
     </html>
@@ -225,7 +225,7 @@ function generateExpiringAdEmail(adData: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #f97316; margin: 0;">🇸🇰 Tralo</h1>
+        <h1 style="color: #f97316; margin: 0;">🇸🇰 Topbyt</h1>
       </div>
       
       <h2 style="color: #333;">⚠️ Váš inzerát čoskoro vyprší</h2>
@@ -261,13 +261,13 @@ function generateExpiringAdEmail(adData: any, userEmail: string): string {
         </a>
       </div>
       
-      <p>Ďakujeme za používanie Tralo!</p>
+      <p>Ďakujeme za používanie Topbyt!</p>
       
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
         Tento email bol odoslaný na adresu ${userEmail}.<br>
-        Tralo - Nájdite alebo predajte čokoľvek na Slovensku.<br>
-        <a href="http://localhost:3000" style="color: #f97316;">tralo.sk</a>
+        Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.<br>
+        <a href="http://localhost:3000" style="color: #f97316;">topbyt.sk</a>
       </p>
     </body>
     </html>
@@ -284,7 +284,7 @@ function generateRenewalReminderEmail(adData: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #f97316; margin: 0;">🇸🇰 Tralo</h1>
+        <h1 style="color: #f97316; margin: 0;">🇸🇰 Topbyt</h1>
       </div>
       
       <h2 style="color: #333;">🔄 Obnovte svoj inzerát</h2>
@@ -316,13 +316,13 @@ function generateRenewalReminderEmail(adData: any, userEmail: string): string {
         </a>
       </div>
       
-      <p>Ďakujeme za používanie Tralo!</p>
+      <p>Ďakujeme za používanie Topbyt!</p>
       
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
         Tento email bol odoslaný na adresu ${userEmail}.<br>
-        Tralo - Nájdite alebo predajte čokoľvek na Slovensku.<br>
-        <a href="http://localhost:3000" style="color: #f97316;">tralo.sk</a>
+        Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.<br>
+        <a href="http://localhost:3000" style="color: #f97316;">topbyt.sk</a>
       </p>
     </body>
     </html>
@@ -339,7 +339,7 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
       <div style="text-align: center; margin-bottom: 30px;">
-        <h1 style="color: #f97316; margin: 0;">🇸🇰 Tralo</h1>
+        <h1 style="color: #f97316; margin: 0;">🇸🇰 Topbyt</h1>
       </div>
       
       <h2 style="color: #333;">💬 Máte novú správu!</h2>
@@ -359,7 +359,7 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
         }"</p>
       </div>
       
-      <p>Pre odpoveď na túto správu sa prihláste do svojho účtu na Tralo.</p>
+      <p>Pre odpoveď na túto správu sa prihláste do svojho účtu na Topbyt.</p>
       
       <div style="text-align: center; margin: 30px 0;">
         <a href="http://localhost:3000/messages" 
@@ -368,13 +368,13 @@ function generateNewMessageEmail(data: any, userEmail: string): string {
         </a>
       </div>
       
-      <p>Ďakujeme za používanie Tralo!</p>
+      <p>Ďakujeme za používanie Topbyt!</p>
       
       <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
       <p style="color: #6b7280; font-size: 14px; text-align: center;">
         Tento email bol odoslaný na adresu ${userEmail}.<br>
-        Tralo - Nájdite alebo predajte čokoľvek na Slovensku.<br>
-        <a href="http://localhost:3000" style="color: #f97316;">tralo.sk</a>
+        Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.<br>
+        <a href="http://localhost:3000" style="color: #f97316;">topbyt.sk</a>
       </p>
     </body>
     </html>

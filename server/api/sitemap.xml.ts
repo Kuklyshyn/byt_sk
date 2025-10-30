@@ -1,4 +1,4 @@
-// Working sitemap generation for Tralo marketplace
+// Working sitemap generation for Topbyt marketplace
 import { createClient } from "@supabase/supabase-js";
 import { blogPosts } from "~/data/blog-posts";
 

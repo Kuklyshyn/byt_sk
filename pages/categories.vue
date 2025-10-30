@@ -25,7 +25,7 @@
 <script setup lang="ts">
 // Privacy protection policy page
 definePageMeta({
-  title: "Zásady ochrany súkromia - Tralo",
+  title: "Zásady ochrany súkromia - Topbyt",
   description:
     "Detailné informácie o vašich právach týkajúcich sa ochrany osobných údajov podľa GDPR",
 });
@@ -73,15 +73,15 @@ const descriptionSEO = computed(() => {
     ? mainCategories.value
         .map(
           (category) =>
-            `Kategórie na Tralo: predaj a kúpa, kúpiť, predať, ${category.name}. Predaj v ${category.name}. Kúpiť v ${category.name}. Predaj v ${category.name}. Kúpiť v ${category.name}.`
+            `Kategórie na Topbyt: predaj a kúpa, kúpiť, predať, ${category.name}. Predaj v ${category.name}. Kúpiť v ${category.name}. Predaj v ${category.name}. Kúpiť v ${category.name}.`
         )
         .join(", ")
-    : "Kategórie na Tralo";
+    : "Kategórie na Topbyt";
 });
 
 watchEffect(() => {
   useHead({
-    title: "Kategórie - Tralo",
+    title: "Kategórie - Topbyt",
     meta: [
       {
         name: "description",

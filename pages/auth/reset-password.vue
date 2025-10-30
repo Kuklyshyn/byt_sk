@@ -190,11 +190,11 @@ onMounted(() => {
 });
 
 useHead({
-  title: "Obnovenie hesla - Tralo",
+  title: "Obnovenie hesla - Topbyt",
   meta: [
     {
       name: "description",
-      content: "Obnovte si heslo pre váš Tralo účet.",
+      content: "Obnovte si heslo pre váš Topbyt účet.",
     },
   ],
 });

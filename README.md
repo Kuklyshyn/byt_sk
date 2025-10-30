@@ -1,6 +1,6 @@
-# Tralo - Bezplatná inzercia na Slovensku
+# Topbyt - Bezplatná inzercia na Slovensku
 
-Bezplatná inzercia na Slovensku - moderná platforma pre predaj a kúpu nehnuteľností online. Inzeráty zdarma – Tralo.sk. Postavená na Nuxt 3, zameraná na slovenský trh. Podobne ako OLX, umožňuje používateľom vytvárať účty cez Google autentifikáciu a pridávať inzeráty na nákup a predaj tovaru.
+Bezplatná inzercia na Slovensku - moderná platforma pre predaj a kúpu nehnuteľností online. Inzeráty zdarma – Topbyt.sk. Postavená na Nuxt 3, zameraná na slovenský trh. Podobne ako OLX, umožňuje používateľom vytvárať účty cez Google autentifikáciu a pridávať inzeráty na nákup a predaj tovaru.
 
 ## 🚀 Features
 
@@ -287,6 +287,6 @@ This project is licensed under the MIT License.
 
 For support and questions:
 
-- Email: support@tralo.sk
+- Email: support@topbyt.sk
 - Documentation: [DEPLOYMENT.md](./DEPLOYMENT.md)
 - Health Check: `npm run health-check`

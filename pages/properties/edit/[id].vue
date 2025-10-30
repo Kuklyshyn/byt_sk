@@ -21,7 +21,7 @@
                 />
               </svg>
             </div>
-            Tralo
+            Topbyt
           </NuxtLink>
           <NuxtLink
             to="/my-ads"
@@ -324,6 +324,6 @@ onMounted(() => {
 });
 
 useHead({
-  title: "Upraviť inzerát - Tralo",
+  title: "Upraviť inzerát - Topbyt",
 });
 </script>

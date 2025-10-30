@@ -503,14 +503,14 @@ watch(
 // Set page title
 useHead({
   title: computed(() =>
-    categoryName.value ? `${categoryName.value} - Tralo` : "Kategória - Tralo"
+    categoryName.value ? `${categoryName.value} - Topbyt` : "Kategória - Topbyt"
   ),
   meta: [
     {
       name: "description",
       content: computed(
         () =>
-          `Nájdite ${categoryName.value.toLowerCase()} inzeráty na Tralo. ${
+          `Nájdite ${categoryName.value.toLowerCase()} inzeráty na Topbyt. ${
             totalCount.value
           } inzerátov v tejto kategórii.`
       ),

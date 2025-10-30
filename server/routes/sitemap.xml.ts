@@ -3,7 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://tralo.sk";
+  const baseUrl = config.public.baseUrl || "https://topbyt.sk";
 
   // Static routes
   const staticRoutes = [

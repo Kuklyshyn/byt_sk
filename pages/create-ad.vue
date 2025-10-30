@@ -21,7 +21,7 @@
                 />
               </svg>
             </div>
-            Tralo
+            Topbyt
           </NuxtLink>
           <NuxtLink
             to="/"
@@ -128,17 +128,17 @@ const handleSuccess = (ad: any) => {
 };
 
 useHead({
-  title: "Pridať inzerát zdarma - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Pridať inzerát zdarma - Bezplatná inzercia na Slovensku | Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Pridajte inzerát zdarma na Tralo.sk. Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online jednoducho a rýchlo.",
+        "Pridajte inzerát zdarma na Topbyt.sk. Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online jednoducho a rýchlo.",
     },
     {
       name: "keywords",
       content:
-        "pridať inzerát zdarma, bezplatná inzercia na Slovensku, predaj a kúpa nehnuteľností online, inzeráty zdarma Tralo.sk",
+        "pridať inzerát zdarma, bezplatná inzercia na Slovensku, predaj a kúpa nehnuteľností online, inzeráty zdarma Topbyt.sk",
     },
   ],
 });

@@ -311,6 +311,6 @@ onMounted(async () => {
 });
 
 useHead({
-  title: "Môj profil - Tralo",
+  title: "Môj profil - Topbyt",
 });
 </script>

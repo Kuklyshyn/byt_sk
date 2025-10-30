@@ -16,8 +16,8 @@
               1. Všeobecné pravidlá
             </h2>
             <p class="text-gray-700 leading-relaxed mb-4">
-              Tieto pravidlá upravujú používanie platformy Tralo. Registráciou a
-              používaním našich služieb súhlasíte s dodržiavaním týchto
+              Tieto pravidlá upravujú používanie platformy Topbyt. Registráciou
+              a používaním našich služieb súhlasíte s dodržiavaním týchto
               pravidiel.
             </p>
             <ul class="list-disc pl-6 text-gray-700 space-y-2">
@@ -143,9 +143,9 @@
               <li>
                 E-mailu na adresu:
                 <a
-                  href="mailto:report@tralo.sk"
+                  href="mailto:report@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >report@tralo.sk</a
+                  >report@topbyt.sk</a
                 >
               </li>
               <li>
@@ -197,9 +197,9 @@
               <li>
                 Pošlite odvolanie na
                 <a
-                  href="mailto:appeal@tralo.sk"
+                  href="mailto:appeal@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >appeal@tralo.sk</a
+                  >appeal@topbyt.sk</a
                 >
               </li>
               <li>Uveďte dôvod odvolania a relevantné informácie</li>
@@ -231,9 +231,9 @@
               <p class="text-gray-700 mb-2">
                 <strong>E-mail:</strong>
                 <a
-                  href="mailto:pravidla@tralo.sk"
+                  href="mailto:pravidla@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >pravidla@tralo.sk</a
+                  >pravidla@topbyt.sk</a
                 >
               </p>
               <p class="text-gray-700 mb-2">
@@ -244,7 +244,7 @@
                 <NuxtLink
                   to="/legal/kontakt"
                   class="text-orange-600 hover:text-orange-700"
-                  >tralo.sk/legal/kontakt</NuxtLink
+                  >topbyt.sk/legal/kontakt</NuxtLink
                 >
               </p>
             </div>
@@ -258,9 +258,9 @@
 <script setup lang="ts">
 // Platform rules page
 definePageMeta({
-  title: "Pravidlá platformy - Tralo",
+  title: "Pravidlá platformy - Topbyt",
   description:
-    "Pravidlá používania platformy Tralo, povolené a zakázané aktivity",
+    "Pravidlá používania platformy Topbyt, povolené a zakázané aktivity",
 });
 
 const lastUpdated = "1. január 2025";

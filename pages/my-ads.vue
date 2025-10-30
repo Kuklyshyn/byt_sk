@@ -954,12 +954,12 @@ onMounted(async () => {
 
 // SEO
 useHead({
-  title: "Moje inzeráty - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Moje inzeráty - Bezplatná inzercia na Slovensku | Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Spravujte svoje inzeráty na Tralo. Sledujte výkonnosť, upravujte a obnovujte svoje ponuky.",
+        "Spravujte svoje inzeráty na Topbyt. Sledujte výkonnosť, upravujte a obnovujte svoje ponuky.",
     },
   ],
 });

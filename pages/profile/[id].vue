@@ -351,13 +351,13 @@ onMounted(async () => {
 
 // SEO
 useHead(() => ({
-  title: profile.value ? `${profile.value.name} - Tralo` : "Profil - Tralo",
+  title: profile.value ? `${profile.value.name} - Topbyt` : "Profil - Topbyt",
   meta: [
     {
       name: "description",
       content: profile.value
-        ? `Pozrite si profil a inzeráty od ${profile.value.name} na Tralo`
-        : "Profil používateľa na Tralo",
+        ? `Pozrite si profil a inzeráty od ${profile.value.name} na Topbyt`
+        : "Profil používateľa na Topbyt",
     },
   ],
 }));

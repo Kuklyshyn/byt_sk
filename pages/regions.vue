@@ -19,8 +19,8 @@
 <script setup lang="ts">
 // Privacy protection policy page
 definePageMeta({
-  title: "Krajiny - Tralo",
-  description: "Krajiny na Tralo",
+  title: "Krajiny - Topbyt",
+  description: "Krajiny na Topbyt",
 });
 
 // Slovak cities data organized by regions
@@ -310,13 +310,13 @@ const descriptionSEO = computed(() => {
   return slovakCities
     .map(
       (city) =>
-        `Krajiny na Tralo: predaj a kúpa, kúpiť, predať, ${city}. Predaj v ${city}. Kúpiť v ${city}. Predaj v ${city}. Kúpiť v ${city}.`
+        `Krajiny na Topbyt: predaj a kúpa, kúpiť, predať, ${city}. Predaj v ${city}. Kúpiť v ${city}. Predaj v ${city}. Kúpiť v ${city}.`
     )
     .join(", ");
 });
 
 useHead({
-  title: "Krajiny - Tralo",
+  title: "Krajiny - Topbyt",
   meta: [
     {
       name: "description",

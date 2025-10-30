@@ -16,11 +16,12 @@
           <section>
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Úvod</h2>
             <p class="text-gray-700 leading-relaxed">
-              Tralo ("my", "naša spoločnosť", "platforma") si váži vaše súkromie
-              a zaväzuje sa chrániť vaše osobné údaje. Tieto zásady ochrany
-              súkromia vysvetľujú, ako zhromažďujeme, používame, uchovávame a
-              chránime vaše informácie v súlade s Nariadením GDPR (EU) 2016/679
-              a zákonom č. 18/2018 Z. z. o ochrane osobných údajov.
+              Topbyt ("my", "naša spoločnosť", "platforma") si váži vaše
+              súkromie a zaväzuje sa chrániť vaše osobné údaje. Tieto zásady
+              ochrany súkromia vysvetľujú, ako zhromažďujeme, používame,
+              uchovávame a chránime vaše informácie v súlade s Nariadením GDPR
+              (EU) 2016/679 a zákonom č. 18/2018 Z. z. o ochrane osobných
+              údajov.
             </p>
           </section>
 
@@ -30,10 +31,10 @@
             </h2>
             <div class="bg-gray-50 p-4 rounded-lg">
               <p class="text-gray-700">
-                <strong>Správca:</strong> Tralo<br />
+                <strong>Správca:</strong> Topbyt<br />
                 <strong>Sídlo:</strong> [Vaša adresa]<br />
                 <strong>IČO:</strong> [Vaše IČO]<br />
-                <strong>E-mail:</strong> privacy@tralo.sk<br />
+                <strong>E-mail:</strong> privacy@topbyt.sk<br />
                 <strong>Telefón:</strong> [Váš telefón]
               </p>
             </div>
@@ -240,7 +241,7 @@
             <p class="text-gray-700">
               Naše služby nie sú určené pre osoby mladšie ako 16 rokov. Ak sa
               dozviete, že dieťa mladšie ako 16 rokov nám poskytlo osobné údaje,
-              kontaktujte nás na privacy@tralo.sk.
+              kontaktujte nás na privacy@topbyt.sk.
             </p>
           </section>
 
@@ -262,7 +263,7 @@
             <div class="bg-orange-50 p-4 rounded-lg">
               <p class="text-gray-700">
                 Pre otázky týkajúce sa ochrany súkromia nás kontaktujte:<br />
-                <strong>E-mail:</strong> privacy@tralo.sk<br />
+                <strong>E-mail:</strong> privacy@topbyt.sk<br />
                 <strong>Poštová adresa:</strong> [Vaša adresa]<br />
                 <strong>Telefón:</strong> [Váš telefón]
               </p>
@@ -287,12 +288,12 @@ definePageMeta({
 });
 
 useHead({
-  title: "Ochrana súkromia - Bezplatná inzercia na Slovensku | Tralo",
+  title: "Ochrana súkromia - Bezplatná inzercia na Slovensku | Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Zásady ochrany súkromia Tralo v súlade s GDPR a slovenským zákonodárstvom.",
+        "Zásady ochrany súkromia Topbyt v súlade s GDPR a slovenským zákonodárstvom.",
     },
   ],
 });

@@ -12,11 +12,11 @@
           <section class="mb-8">
             <h2 class="text-2xl font-semibold text-gray-900 mb-4">1. Úvod</h2>
             <p class="text-gray-700 leading-relaxed mb-4">
-              Spoločnosť Tralo s.r.o. (ďalej len "my", "nás", "naša spoločnosť")
-              si váži vaše súkromie a zaväzuje sa chrániť vaše osobné údaje.
-              Táto zásada ochrany súkromia vysvetľuje, ako zhromažďujeme,
-              používame a chránime vaše informácie pri používaní našej
-              platformy.
+              Spoločnosť Topbyt s.r.o. (ďalej len "my", "nás", "naša
+              spoločnosť") si váži vaše súkromie a zaväzuje sa chrániť vaše
+              osobné údaje. Táto zásada ochrany súkromia vysvetľuje, ako
+              zhromažďujeme, používame a chránime vaše informácie pri používaní
+              našej platformy.
             </p>
           </section>
 
@@ -26,7 +26,7 @@
             </h2>
             <div class="bg-gray-50 p-4 rounded-lg">
               <p class="text-gray-700 mb-2">
-                <strong>Názov:</strong> Tralo s.r.o.
+                <strong>Názov:</strong> Topbyt s.r.o.
               </p>
               <p class="text-gray-700 mb-2">
                 <strong>Sídlo:</strong> [Adresa spoločnosti]
@@ -35,7 +35,7 @@
                 <strong>IČO:</strong> [IČO spoločnosti]
               </p>
               <p class="text-gray-700 mb-2">
-                <strong>E-mail:</strong> privacy@tralo.sk
+                <strong>E-mail:</strong> privacy@topbyt.sk
               </p>
               <p class="text-gray-700">
                 <strong>Telefón:</strong> +421 XXX XXX XXX
@@ -157,13 +157,13 @@
             </p>
             <div class="bg-gray-50 p-4 rounded-lg">
               <p class="text-gray-700 mb-2">
-                <strong>E-mail:</strong> privacy@tralo.sk
+                <strong>E-mail:</strong> privacy@topbyt.sk
               </p>
               <p class="text-gray-700 mb-2">
                 <strong>Telefón:</strong> +421 XXX XXX XXX
               </p>
               <p class="text-gray-700">
-                <strong>Pošta:</strong> Tralo s.r.o., [Adresa], [PSČ] [Mesto]
+                <strong>Pošta:</strong> Topbyt s.r.o., [Adresa], [PSČ] [Mesto]
               </p>
             </div>
           </section>
@@ -187,9 +187,9 @@
 <script setup lang="ts">
 // Privacy policy page
 definePageMeta({
-  title: "Ochrana súkromia - Tralo",
+  title: "Ochrana súkromia - Topbyt",
   description:
-    "Zásady ochrany súkromia a spracovania osobných údajov na platforme Tralo",
+    "Zásady ochrany súkromia a spracovania osobných údajov na platforme Topbyt",
 });
 
 const lastUpdated = "1. január 2025";

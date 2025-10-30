@@ -84,27 +84,27 @@ serve(async (req) => {
 
     switch (type) {
       case "ad_expired":
-        subject = "Váš inzerát vypršal - Tralo";
+        subject = "Váš inzerát vypršal - Topbyt";
         htmlContent = generateExpiredAdEmail(adData, userEmail);
         textContent = `Váš inzerát "${
           adData?.title || "Neznámy"
-        }" vypršal po 30 dňoch. Môžete ho obnoviť v sekcii "Moje inzeráty" na Tralo.`;
+        }" vypršal po 30 dňoch. Môžete ho obnoviť v sekcii "Moje inzeráty" na Topbyt.`;
         break;
 
       case "ad_expiring_soon":
-        subject = "Váš inzerát čoskoro vyprší - Tralo";
+        subject = "Váš inzerát čoskoro vyprší - Topbyt";
         htmlContent = generateExpiringAdEmail(adData, userEmail);
         textContent = `Váš inzerát "${
           adData?.title || "Neznámy"
-        }" vyprší za 3 dni. Môžete ho obnoviť v sekcii "Moje inzeráty" na Tralo.`;
+        }" vyprší za 3 dni. Môžete ho obnoviť v sekcii "Moje inzeráty" na Topbyt.`;
         break;
 
       case "ad_renewal_reminder":
-        subject = "Obnovte svoj inzerát - Tralo";
+        subject = "Obnovte svoj inzerát - Topbyt";
         htmlContent = generateRenewalReminderEmail(adData, userEmail);
         textContent = `Nezabudnite obnoviť svoj inzerát "${
           adData?.title || "Neznámy"
-        }" na Tralo.`;
+        }" na Topbyt.`;
         break;
 
       default:
@@ -124,7 +124,7 @@ serve(async (req) => {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            from: "Tralo <no-reply@tralo.sk>",
+            from: "Topbyt <no-reply@topbyt.sk>",
             to: [userEmail],
             subject,
             html: htmlContent,
@@ -225,7 +225,7 @@ function generateExpiredAdEmail(adData: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
       <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h1 style="color: #f97316;">Tralo</h1>
+        <h1 style="color: #f97316;">Topbyt</h1>
         
         <h2>Váš inzerát vypršal</h2>
         
@@ -254,18 +254,18 @@ function generateExpiredAdEmail(adData: any, userEmail: string): string {
         <p>Ak chcete inzerát znovu aktivovať, môžete ho obnoviť v sekcii <strong>"Moje inzeráty"</strong> na našej stránke.</p>
         
         <p style="margin: 30px 0;">
-          <a href="https://tralo.sk/my-ads" 
+          <a href="https://topbyt.sk/my-ads" 
              style="background-color: #f97316; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
             Obnoviť inzerát
           </a>
         </p>
         
-        <p>Ďakujeme za používanie Tralo!</p>
+        <p>Ďakujeme za používanie Topbyt!</p>
         
         <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
         <p style="color: #6b7280; font-size: 14px;">
           Tento email bol odoslaný na adresu ${userEmail}.<br>
-          Tralo - Nájdite alebo predajte čokoľvek na Slovensku.
+          Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.
         </p>
       </div>
     </body>
@@ -283,7 +283,7 @@ function generateExpiringAdEmail(adData: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
       <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h1 style="color: #f97316;">Tralo</h1>
+        <h1 style="color: #f97316;">Topbyt</h1>
         
         <h2>Váš inzerát čoskoro vyprší</h2>
         
@@ -312,18 +312,18 @@ function generateExpiringAdEmail(adData: any, userEmail: string): string {
         <p>Ak chcete inzerát ponechať aktívny, môžete ho obnoviť už teraz v sekcii <strong>"Moje inzeráty"</strong>.</p>
         
         <p style="margin: 30px 0;">
-          <a href="https://tralo.sk/my-ads" 
+          <a href="https://topbyt.sk/my-ads" 
              style="background-color: #f97316; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
             Obnoviť inzerát
           </a>
         </p>
         
-        <p>Ďakujeme za používanie Tralo!</p>
+        <p>Ďakujeme za používanie Topbyt!</p>
         
         <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
         <p style="color: #6b7280; font-size: 14px;">
           Tento email bol odoslaný na adresu ${userEmail}.<br>
-          Tralo - Nájdite alebo predajte čokoľvek na Slovensku.
+          Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.
         </p>
       </div>
     </body>
@@ -341,7 +341,7 @@ function generateRenewalReminderEmail(adData: any, userEmail: string): string {
     </head>
     <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
       <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
-        <h1 style="color: #f97316;">Tralo</h1>
+        <h1 style="color: #f97316;">Topbyt</h1>
         
         <h2>Obnovte svoj inzerát</h2>
         
@@ -366,18 +366,18 @@ function generateRenewalReminderEmail(adData: any, userEmail: string): string {
         <p>Obnovenie inzerátu ho presunie na začiatok zoznamu a zvýši šancu na rýchly predaj.</p>
         
         <p style="margin: 30px 0;">
-          <a href="https://tralo.sk/my-ads" 
+          <a href="https://topbyt.sk/my-ads" 
              style="background-color: #f97316; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; display: inline-block;">
             Obnoviť inzerát
           </a>
         </p>
         
-        <p>Ďakujeme za používanie Tralo!</p>
+        <p>Ďakujeme za používanie Topbyt!</p>
         
         <hr style="margin: 30px 0; border: none; border-top: 1px solid #e5e7eb;">
         <p style="color: #6b7280; font-size: 14px;">
           Tento email bol odoslaný na adresu ${userEmail}.<br>
-          Tralo - Nájdite alebo predajte čokoľvek na Slovensku.
+          Topbyt - Nájdite alebo predajte čokoľvek na Slovensku.
         </p>
       </div>
     </body>

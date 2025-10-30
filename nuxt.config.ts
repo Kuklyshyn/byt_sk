@@ -67,10 +67,10 @@ export default defineNuxtConfig({
 
   // Sitemap configuration
   site: {
-    url: process.env.BASE_URL || "https://tralo.sk",
-    name: "Tralo - Nehnuteľnosti na Slovensku",
+    url: process.env.BASE_URL || "https://topbyt.sk",
+    name: "Topbyt - Nehnuteľnosti na Slovensku",
     description:
-      "Nehnuteľnosti na Slovensku. Predaj a prenájom nehnuteľností online. Byty, domy, pozemky zdarma – Tralo.sk",
+      "Nehnuteľnosti na Slovensku. Predaj a prenájom nehnuteľností online. Byty, domy, pozemky zdarma – Topbyt.sk",
   },
 
   // i18n handled by custom plugin
@@ -84,12 +84,12 @@ export default defineNuxtConfig({
     resendApiKey: process.env.RESEND_API_KEY,
     supabaseUrl: process.env.SUPABASE_URL,
     supabaseAnonKey: process.env.SUPABASE_ANON_KEY,
-    baseUrl: process.env.BASE_URL || "https://tralo.sk",
+    baseUrl: process.env.BASE_URL || "https://topbyt.sk",
     // Public keys (exposed to client-side)
     public: {
       supabaseUrl: process.env.SUPABASE_URL,
       supabaseAnonKey: process.env.SUPABASE_ANON_KEY,
-      baseUrl: process.env.BASE_URL || "https://tralo.sk",
+      baseUrl: process.env.BASE_URL || "https://topbyt.sk",
     },
   },
 });

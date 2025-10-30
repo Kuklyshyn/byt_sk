@@ -323,12 +323,12 @@ const handleForgotPassword = async () => {
 };
 
 useHead({
-  title: "Prihlásenie - Tralo",
+  title: "Prihlásenie - Topbyt",
   meta: [
     {
       name: "description",
       content:
-        "Prihláste sa do svojho Tralo účtu a začnite nakupovať alebo predávať nehnuteľnosti na Slovensku.",
+        "Prihláste sa do svojho Topbyt účtu a začnite nakupovať alebo predávať nehnuteľnosti na Slovensku.",
     },
   ],
 });

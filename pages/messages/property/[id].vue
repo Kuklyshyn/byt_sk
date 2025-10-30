@@ -311,6 +311,6 @@ onMounted(() => {
 });
 
 useHead({
-  title: `Správy - ${property.value?.title || "Tralo"}`,
+  title: `Správy - ${property.value?.title || "Topbyt"}`,
 });
 </script>
