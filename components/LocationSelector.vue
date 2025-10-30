@@ -168,32 +168,57 @@
 
       <!-- Regions view (default) -->
       <div v-else>
-        <!-- Header -->
+        <!-- Show cities from all regions if search query matches cities -->
         <div
-          class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50"
+          v-if="searchQuery.trim() && filteredCitiesFromAllRegions.length > 0"
         >
-          Vyberte kraj
-        </div>
-
-        <!-- No results -->
-        <div
-          v-if="filteredRegions.length === 0 && searchQuery.trim()"
-          class="px-4 py-3"
-        >
-          <div class="text-sm text-gray-500 mb-2">
-            Žiadne výsledky pre "{{ searchQuery }}"
-          </div>
-          <button
-            @click="selectCustomLocation"
-            @mousedown.prevent
-            class="w-full text-left px-3 py-2 text-sm text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
+          <!-- Header for cities -->
+          <div
+            class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50"
           >
-            + Použiť "{{ searchQuery }}" ako vlastnú lokalitu
+            Nájdené mestá
+          </div>
+
+          <!-- Cities from all regions -->
+          <button
+            v-for="city in filteredCitiesFromAllRegions"
+            :key="`all-cities-${city.id}`"
+            :class="[
+              'w-full text-left px-4 py-3 text-sm hover:bg-gray-50 transition-colors',
+              highlightedIndex === getLocationIndex(city)
+                ? 'bg-orange-50 text-orange-600'
+                : 'text-gray-900',
+            ]"
+            @click="selectLocation(city.name)"
+            @mousedown.prevent
+          >
+            {{ city.name }}
           </button>
+
+          <!-- Separator if there are also matching regions -->
+          <div
+            v-if="filteredRegions.length > 0"
+            class="border-t border-gray-200"
+          ></div>
         </div>
 
-        <!-- Regions -->
-        <div v-else>
+        <!-- Show regions -->
+        <div v-if="!searchQuery.trim() || filteredRegions.length > 0">
+          <!-- Header -->
+          <div
+            class="px-4 py-2 text-xs font-semibold text-gray-500 uppercase tracking-wide bg-gray-50"
+          >
+            <span
+              v-if="
+                searchQuery.trim() && filteredCitiesFromAllRegions.length > 0
+              "
+            >
+              Alebo vyberte kraj
+            </span>
+            <span v-else> Vyberte kraj </span>
+          </div>
+
+          <!-- Regions -->
           <button
             v-for="region in filteredRegions"
             :key="`region-${region.id}`"
@@ -220,6 +245,46 @@
                 d="M9 5l7 7-7 7"
               />
             </svg>
+          </button>
+        </div>
+
+        <!-- No results -->
+        <div
+          v-if="
+            searchQuery.trim() &&
+            filteredRegions.length === 0 &&
+            filteredCitiesFromAllRegions.length === 0
+          "
+          class="px-4 py-3"
+        >
+          <div class="text-sm text-gray-500 mb-2">
+            Žiadne výsledky pre "{{ searchQuery }}"
+          </div>
+          <button
+            @click="selectCustomLocation"
+            @mousedown.prevent
+            class="w-full text-left px-3 py-2 text-sm text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
+          >
+            + Použiť "{{ searchQuery }}" ako vlastnú lokalitu
+          </button>
+        </div>
+
+        <!-- Custom location option when there are results but user might want custom -->
+        <div
+          v-if="
+            searchQuery.trim() &&
+            (filteredRegions.length > 0 ||
+              filteredCitiesFromAllRegions.length > 0) &&
+            !isExactMatch
+          "
+          class="border-t border-gray-200"
+        >
+          <button
+            @click="selectCustomLocation"
+            @mousedown.prevent
+            class="w-full text-left px-4 py-3 text-sm text-orange-600 hover:bg-orange-50 transition-colors"
+          >
+            + Použiť "{{ searchQuery }}" ako vlastnú lokalitu
           </button>
         </div>
       </div>
@@ -527,6 +592,21 @@ const regions: LocationOption[] = Object.entries(slovakRegionsWithCities).map(
   })
 );
 
+// All cities from all regions for search
+const allCities = computed(() => {
+  const cities: LocationOption[] = [];
+  Object.entries(slovakRegionsWithCities).forEach(([regionId, regionData]) => {
+    regionData.cities.forEach((cityName, index) => {
+      cities.push({
+        id: `${regionId}-city-${index}`,
+        name: cityName,
+        type: "city" as const,
+      });
+    });
+  });
+  return cities;
+});
+
 // All locations combined for filtering
 const allLocations = computed(() => {
   if (selectedRegion.value) {
@@ -542,8 +622,21 @@ const filteredLocations = computed(() => {
     return filteredRegionCities.value;
   }
 
-  // Otherwise return filtered regions
-  return filteredRegions.value;
+  // Combine cities from all regions and regions for navigation
+  const locations = [
+    ...filteredCitiesFromAllRegions.value,
+    ...filteredRegions.value,
+  ];
+  return locations;
+});
+
+// Filtered cities from all regions based on search
+const filteredCitiesFromAllRegions = computed(() => {
+  if (!searchQuery.value.trim() || selectedRegion.value) return [];
+
+  return allCities.value.filter((city) =>
+    city.name.toLowerCase().includes(searchQuery.value.toLowerCase())
+  );
 });
 
 // Filtered regions (only show when no region is selected)
@@ -568,10 +661,21 @@ const filteredRegionCities = computed(() =>
 // Check if search query exactly matches any location
 const isExactMatch = computed(() => {
   if (!searchQuery.value.trim()) return false;
-  return allLocations.value.some(
+
+  // Check in current context locations
+  const contextMatch = allLocations.value.some(
     (location) =>
       location.name.toLowerCase() === searchQuery.value.toLowerCase()
   );
+
+  // Also check in all cities if not in region view
+  const cityMatch =
+    !selectedRegion.value &&
+    allCities.value.some(
+      (city) => city.name.toLowerCase() === searchQuery.value.toLowerCase()
+    );
+
+  return contextMatch || cityMatch;
 });
 
 // Check if search query exactly matches any city in current region

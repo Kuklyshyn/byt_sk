@@ -35,7 +35,7 @@ export const useBlogSEO = () => {
     const structuredData = {
       "@context": "https://schema.org",
       "@type": "Blog",
-      name: "Tralo Blog",
+      name: "Topbyt Blog",
       description:
         "Blog o nehnuteľnostiach, investíciách a trendoch na slovenskom trhu",
       url: url,

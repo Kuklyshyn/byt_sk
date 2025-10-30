@@ -96,7 +96,7 @@
                   <SearchAutocomplete
                     v-model="searchQuery"
                     placeholder="Čo hľadáte?"
-                    class="[&>div>input]:px-6 [&>div>input]:py-4 [&>div>input]:text-lg [&>div>input]:rounded-xl [&>div>input]:focus:ring-0"
+                    class="[ &>div>input]:px-6 [&>div>input]:py-4 [&>div>input]:text-lg [&>div>input]:rounded-xl [&>div>input]:focus:ring-0"
                     @search="handleSearch"
                     @suggestion-selected="handleSuggestionSelected"
                   />

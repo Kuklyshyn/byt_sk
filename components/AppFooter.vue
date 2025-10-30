@@ -5,24 +5,18 @@
         <!-- Company info -->
         <div class="space-y-4">
           <div class="flex items-center space-x-2">
-            <div
-              class="w-8 h-8 bg-primary-orange rounded-lg flex items-center justify-center"
-            >
-              <svg
-                class="w-5 h-5 text-white"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"
-                />
-              </svg>
-            </div>
-            <span class="text-lg font-bold">Tralo</span>
+            <img
+              src="~/assets/images/main-logo-white-transparent.svg"
+              alt="Topbyt logo"
+              class="w-12 h-12"
+            />
+            <span class="text-xl font-bold text-white hidden sm:block">
+              Topbyt
+            </span>
           </div>
           <p class="text-gray-300 text-sm leading-relaxed">
             Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online.
-            Inzeráty zdarma – Tralo.sk. Nájdite skvelé ponuky alebo predajte
+            Inzeráty zdarma – Topbyt.sk. Nájdite skvelé ponuky alebo predajte
             svoje veci jednoducho a rýchlo.
           </p>
           <div class="flex space-x-4">
@@ -171,7 +165,7 @@
           class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0"
         >
           <div class="text-sm text-gray-300">
-            © {{ currentYear }} Tralo. Všetky práva vyhradené.
+            © {{ currentYear }} Topbyt. Všetky práva vyhradené.
           </div>
           <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <NuxtLink

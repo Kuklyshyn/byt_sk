@@ -6,7 +6,7 @@
         v-model="query"
         type="text"
         :placeholder="placeholder"
-        class="w-full px-4 py-3 pr-12 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent"
+        class="w-full px-4 py-3 pr-12 border border-gray-200 rounded-lg focus:outline-none text-gray-900 focus:ring-2 focus:ring-orange-500 focus:border-transparent"
         @input="handleInput"
         @focus="showSuggestions = true"
         @blur="handleBlur"
