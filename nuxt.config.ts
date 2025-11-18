@@ -32,7 +32,7 @@ export default defineNuxtConfig({
 
   // Google Analytics configuration
   gtag: {
-    id: "G-3BNTESSSVQ",
+    id: "G-KQGNN7GLLK",
   },
 
   // Supabase configuration
