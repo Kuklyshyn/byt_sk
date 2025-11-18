@@ -434,6 +434,338 @@ Rozhodnutie závisí od vašej finančnej situácie, cieľov a rizikového profi
     },
     status: "draft",
   },
+  {
+    id: "5",
+    slug: "realitny-trh-slovensko-2025",
+    title:
+      "Trhový prehľad: Čo sa deje s nehnuteľnosťami na Slovensku v roku 2025?",
+    excerpt:
+      "V roku 2025 realitný trh na Slovensku zažíva pozoruhodný oživený dopyt aj rast cien. Analýza hlavných trendov, príležitostí a rizík na slovenskom trhu nehnuteľností.",
+    content: `# Trhový prehľad: Čo sa deje s nehnuteľnosťami na Slovensku v roku 2025?
+
+V roku 2025 realitný trh na Slovensku zažíva pozoruhodný oživený dopyt aj rast cien – a to napriek tomu, že ekonomika celkovo čelí viacerým výzvam.
+
+## 🔍 Hlavné trendy
+
+### Rast cien bývania
+
+Podľa Národnej banky Slovenska vzrástli priemerné ponukové ceny nehnuteľností medzi krajinami o ~2,9 % v Q2 2025 v porovnaní s predchádzajúcim štvrťrokom.
+
+Medziročne ide dokonca o dvojciferný nárast – niektoré analýzy uvádzajú +11–13 % oproti minulému roku. Napriek tomu, že Bratislava už bola lídrom cenového rastu, silný dopyt je aj v regionálnych mestách ako Košice či Prešov.
+
+### Staršie byty lákajú investorov
+
+Dvojizbové byty zo staršej výstavby, predovšetkým v krajských mestách, sú momentálne veľmi populárne. Ich ceny rastú veľmi rýchlo.
+
+Keďže sú relatívne lacnejšie než nové projekty, mnoho investorov vidí v nich zaujímavú investičnú príležitosť.
+
+### Klesajúce nájomné v niektorých regiónoch
+
+Zatiaľ čo ceny predaja stúpajú, v niektorých mestách (najmä mimo Bratislavy) nájmy mierne poklesli.
+
+To môže vytvárať rozpor medzi investičnou a rezidenčnou stránkou trhu – kupujúci vidia potenciál, ale nájomcovia majú viac možností.
+
+### Financovanie a hypotéky sú atraktívnejšie
+
+Pokles úrokových sadzieb hypoték (napr. pod ~3,9 %) prispieva k oživeniu dopytu po bývaní.
+
+Lepšie podmienky financovania môžu podporiť ďalších kupujúcich – rodiny, mladých, ale aj investorov.
+
+### Investičný apetít rastie
+
+Investori sa presúvajú nielen do Bratislavy, ale aj do regionálnych centier.
+
+Podľa CBRE sa očakáva zvýšený záujem o investície do developerských projektov, vďaka zlepšenej dostupnosti pozemkov a zlepšícim sa finančným podmienkam.
+
+## 💡 Čo to znamená pre ľudí ako ty?
+
+### Pre kupujúcich
+Kupujúci by mali zvážiť staršie byty – môžu predstavovať rozumnú investíciu a ponúkajú relatívne nižšiu cenu v porovnaní s novostavbami.
+
+### Pre predávajúcich
+Predávajúci majú momentálne priaznivú situáciu – dopyt je vysoký a mnohé byty sa predávajú dobre, najmä v dobrých lokalitách.
+
+### Pre investorov
+Investori by sa mali pozerať nielen na Bratislavu, ale aj na rastúce regionálne trhy – potenciál pre výnos je tu veľký.
+
+### Pre prenajímateľov
+Prenajímatelia musia byť opatrní, pretože nájomné nemusí rásť tak rýchlo ako ceny predaja a môže existovať väčšia fluktuácia nájomcov.
+
+## 🤔 Na čo dať pozor?
+
+### Riziko prehriatia trhu
+Rýchly rast cien môže viesť k bublinovým situáciám, ak sa dopyt náhle ochladí.
+
+### Regulácie a dane
+Zmeny v legislatíve (napr. dane, regulácie nájmu) môžu ovplyvniť návratnosť investície.
+
+### Makroekonomické faktory
+Inflácia, meny, rast úrokových sadzieb alebo ekonomická neistota môžu trh spomaliť.
+
+### Kvalita bývania
+Investovanie do starších bytov zahŕňa riziko vyšších nákladov na rekonštrukciu alebo údržbu.
+
+## Záver
+
+Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale aj výzvy. Kľúčom k úspechu je dôkladná analýza trhu, zváženie všetkých rizík a informované rozhodovanie. Či už ste kupujúci, predávajúci alebo investor, sledovanie aktuálnych trendov vám pomôže urobiť správne rozhodnutie.`,
+    author: "Topbyt Team",
+    publishedAt: "2025-01-18T10:00:00Z",
+    tags: ["trh", "2025", "analýza", "trendy", "investície", "ceny"],
+    featuredImage: "https://lenkakuk.sirv.com/byt/9.jpg?w=900&q=85",
+    seo: {
+      metaTitle:
+        "Realitný trh na Slovensku 2025: Trendy a analýza | Topbyt Blog",
+      metaDescription:
+        "Komplexný prehľad realitného trhu na Slovensku v roku 2025. Rast cien, investičné príležitosti, riziká a odporúčania pre kupujúcich a investorov.",
+      keywords: [
+        "realitný trh",
+        "slovensko",
+        "2025",
+        "ceny nehnuteľností",
+        "investície",
+        "trendy",
+        "analýza",
+        "hypotéky",
+      ],
+    },
+    status: "published",
+  },
+  {
+    id: "6",
+    slug: "zmeny-v-danovej-sustave-2025",
+    title: "Novinky v dani z nehnuteľností od roku 2025: Čo sa mení?",
+    excerpt:
+      "Kompletný prehľad zmien v daňovej sústave pre vlastníkov nehnuteľností na Slovensku v roku 2025.",
+    content: `# Novinky v dani z nehnuteľností od roku 2025...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-01-20T09:00:00Z",
+    tags: ["dane", "legislatíva", "2025", "slovensko", "nehnuteľnosti"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Zmeny v dani z nehnuteľností 2025 | Topbyt Blog",
+      metaDescription:
+        "Kompletný prehľad zmien v dani z nehnuteľností na Slovensku od roku 2025. Všetky novinky a praktické rady.",
+      keywords: ["dane", "nehnuteľnosti", "2025", "slovensko", "legislatíva"],
+    },
+    status: "published",
+  },
+  {
+    id: "7",
+    slug: "ekologicke-bydlenie-trend-2025",
+    title: "Ekologické bývanie: Prečo je zelená budúcnosť nehnuteľností?",
+    excerpt:
+      "Trvalo udržateľné riešenia v bývaní sú viac než trend - sú nevyhnutnosťou. Pozrite sa na najnovšie technológie.",
+    content: `# Ekologické bývanie: Prečo je zelená budúcnosť nehnuteľností?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-01-25T11:00:00Z",
+    tags: ["ekológia", "technológie", "úspory", "bydlenie", "2025"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Ekologické bývanie 2025 | Topbyt Blog",
+      metaDescription:
+        "Všetko o ekologickom bývaní na Slovensku v roku 2025. Technológie, úspory a budúce trendy.",
+      keywords: ["ekológia", "bydlenie", "technológie", "úspory", "2025"],
+    },
+    status: "published",
+  },
+  {
+    id: "8",
+    slug: "regiony-s-najvacsim-rastom-2025",
+    title: "Ktoré regióny Slovenska zažívajú najväčší rast cien nehnuteľností?",
+    excerpt:
+      "Analýza regionálnych trhov ukazuje prekvapivé víťazov. Zistite, kde rastú ceny najrýchlejšie.",
+    content: `# Ktoré regióny Slovenska zažívajú najväčší rast cien nehnuteľností?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-02-01T10:30:00Z",
+    tags: ["regióny", "ceny", "rast", "investície", "analýza"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1524661135-423995f22d0b?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Rast cien nehnuteľností v regiónoch 2025 | Topbyt Blog",
+      metaDescription:
+        "Analýza regionálnych trhov nehnuteľností na Slovensku v roku 2025. Ktoré regióny rastú najrýchlejšie?",
+      keywords: ["regióny", "ceny", "rast", "investície", "slovensko"],
+    },
+    status: "published",
+  },
+  {
+    id: "9",
+    slug: "mladi-ludia-na-trhu-nehnutelnosti",
+    title: "Ako si môžu mladí ľudia dovoliť vlastné bývanie v roku 2025?",
+    excerpt:
+      "Náročný trh nehnuteľností neodrádza mladých ľudí od sna o vlastný domov. Pozrite si moderné riešenia.",
+    content: `# Ako si môžu mladí ľudia dovoliť vlastné bývanie v roku 2025?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-02-05T14:00:00Z",
+    tags: ["mladí", "bydlenie", "hypotéky", "programy", "stratégie"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Bydlenie pre mladých 2025 | Topbyt Blog",
+      metaDescription:
+        "Ako si môžu mladí ľudia dovoliť vlastné bývanie na Slovensku v roku 2025? Programy a stratégie.",
+      keywords: ["mladí", "bydlenie", "hypotéky", "programy", "slovensko"],
+    },
+    status: "published",
+  },
+  {
+    id: "10",
+    slug: "inteligentne-domovy-2025",
+    title: "Inteligentné domovy: Budúcnosť bývania je už tu",
+    excerpt:
+      "AI asistenti, automatizácia a IoT zmenili bývanie na Slovensku. Zistite, čo ponúka moderný inteligentný domov.",
+    content: `# Inteligentné domovy: Budúcnosť bývania je už tu...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-02-10T16:00:00Z",
+    tags: [
+      "technológie",
+      "inteligentný dom",
+      "AI",
+      "automatizácia",
+      "budúcnosť",
+    ],
+    featuredImage:
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Inteligentné domovy 2025 | Topbyt Blog",
+      metaDescription:
+        "Všetko o inteligentných domovoch na Slovensku v roku 2025. Technológie, ceny a výhody.",
+      keywords: [
+        "inteligentný dom",
+        "technológie",
+        "AI",
+        "automatizácia",
+        "bydlenie",
+      ],
+    },
+    status: "published",
+  },
+  {
+    id: "11",
+    slug: "rekreacne-nehnutelnosti-2025",
+    title: "Rekreačné nehnuteľnosti: Zlatá baňa alebo bublina?",
+    excerpt:
+      "Trh s rekreačnými nehnuteľnosťami na Slovensku zažíva nebývalý boom. Je to dobrá investícia alebo riziko?",
+    content: `# Rekreačné nehnuteľnosti: Zlatá baňa alebo bublina?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-02-15T12:00:00Z",
+    tags: ["rekreačné", "investície", "Tatry", "turizmus", "príjem"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1464822759849-e0e1000f42eb?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Rekreačné nehnuteľnosti 2025 | Topbyt Blog",
+      metaDescription:
+        "Analýza trhu s rekreačnými nehnuteľnosťami na Slovensku v roku 2025. Investičný potenciál a riziká.",
+      keywords: [
+        "rekreačné",
+        "nehnuteľnosti",
+        "investície",
+        "Tatry",
+        "slovensko",
+      ],
+    },
+    status: "published",
+  },
+  {
+    id: "12",
+    slug: "starostlivost-o-stare-nehnutelnosti",
+    title: "Péče o historické nemovitosti: Jak zachovat hodnotu památek?",
+    excerpt:
+      "Staré nehnuteľnosti majú svoje kúzlo, ale aj špecifiká. Ako správne udržiavať a rekonštruovať historické objekty?",
+    content: `# Péče o historické nemovitosti: Jak zachovat hodnotu památek?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-02-20T15:00:00Z",
+    tags: ["historické", "pamiatky", "rekonštrukcia", "údržba", "dotácie"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Starostlivosť o historické nehnuteľnosti 2025 | Topbyt Blog",
+      metaDescription:
+        "Ako správne udržiavať a rekonštruovať historické nehnuteľnosti na Slovensku v roku 2025. Pravidlá a dotácie.",
+      keywords: [
+        "historické",
+        "nehnuteľnosti",
+        "pamiatky",
+        "rekonštrukcia",
+        "slovensko",
+      ],
+    },
+    status: "published",
+  },
+  {
+    id: "13",
+    slug: "komercne-nehnutelnosti-2025",
+    title: "Komerčné nehnuteľnosti: Kam smeruje trh po kríze?",
+    excerpt:
+      "Kancelárske priestory, obchodné centrá a skladové haly. Ako sa zmenil trh s komerčnými nehnuteľnosťami?",
+    content: `# Komerčné nehnuteľnosti: Kam smeruje trh po kríze?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-02-25T13:00:00Z",
+    tags: ["komerčné", "kancelárie", "sklady", "investície", "trh"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Komerčné nehnuteľnosti 2025 | Topbyt Blog",
+      metaDescription:
+        "Analýza trhu s komerčnými nehnuteľnosťami na Slovensku v roku 2025. Trendy a investičné príležitosti.",
+      keywords: [
+        "komerčné",
+        "nehnuteľnosti",
+        "kancelárie",
+        "investície",
+        "slovensko",
+      ],
+    },
+    status: "published",
+  },
+  {
+    id: "14",
+    slug: "hypoteky-2025-nove-moznosti",
+    title: "Hypotéky v roku 2025: Nové produkty a podmienky",
+    excerpt:
+      "Banky reagujú na zmeny na trhu a ponúkajú nové typy hypoték. Zistite, čo je pre vás výhodné.",
+    content: `# Hypotéky v roku 2025: Nové produkty a podmienky...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-03-01T11:00:00Z",
+    tags: ["hypotéky", "banky", "financovanie", "úvery", "2025"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Hypotéky 2025 | Topbyt Blog",
+      metaDescription:
+        "Prehľad hypotekárnych produktov na Slovensku v roku 2025. Nové typy hypoték a aktuálne podmienky.",
+      keywords: ["hypotéky", "banky", "financovanie", "úvery", "slovensko"],
+    },
+    status: "published",
+  },
+  {
+    id: "15",
+    slug: "budoucnost-realitnych-kancelarii",
+    title: "Budúcnosť realitných kancelárií: AI nahradí maklérov?",
+    excerpt:
+      "Digitálna transformácia mení realitný biznis. Ako sa pripravujú realitné kancelárie na budúcnosť?",
+    content: `# Budúcnosť realitných kancelárií: AI nahradí maklérov?...`,
+    author: "Topbyt Team",
+    publishedAt: "2025-03-05T10:00:00Z",
+    tags: ["realitné kancelárie", "AI", "technológie", "budúcnosť", "makléri"],
+    featuredImage:
+      "https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.3&w=900&q=85",
+    seo: {
+      metaTitle: "Budúcnosť realitných kancelárií 2025 | Topbyt Blog",
+      metaDescription:
+        "Ako digitálna transformácia mení realitný biznis na Slovensku v roku 2025. Vplyv AI a nových technológií.",
+      keywords: [
+        "realitné kancelárie",
+        "AI",
+        "technológie",
+        "budúcnosť",
+        "slovensko",
+      ],
+    },
+    status: "published",
+  },
 ];
 
 // Export validated blog posts
