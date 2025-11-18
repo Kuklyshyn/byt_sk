@@ -3,10 +3,6 @@ export default defineNuxtPlugin(() => {
 
   // Add custom headers to all requests
   if (process.client) {
-    if (process.dev) {
-      console.log("Setting up Supabase client headers override");
-    }
-
     // Store original fetch function
     const originalFetch = supabase.rest.fetch;
 
@@ -26,19 +22,8 @@ export default defineNuxtPlugin(() => {
         headers,
       };
 
-      if (process.dev) {
-        console.log("Supabase request:", { url, options: modifiedOptions });
-      }
-
       try {
         const response = await originalFetch.call(this, url, modifiedOptions);
-        if (process.dev) {
-          console.log("Supabase response:", {
-            status: response.status,
-            statusText: response.statusText,
-            headers: Object.fromEntries(response.headers.entries()),
-          });
-        }
         return response;
       } catch (error) {
         if (process.dev) {

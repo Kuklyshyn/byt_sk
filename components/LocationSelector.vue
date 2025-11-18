@@ -788,9 +788,6 @@ const loadRegionCities = async (regionId: string) => {
         name: cityName,
         type: "city" as const,
       }));
-      console.log(
-        `✅ Loaded ${regionCities.value.length} cities for ${regionData.name}`
-      );
     } else {
       console.warn(`⚠️ No cities found for region: ${regionId}`);
       regionCities.value = [];
@@ -866,8 +863,6 @@ const clearSelection = () => {
 
 // Initialize component
 onMounted(() => {
-  console.log("🏙️ LocationSelector mounted with modelValue:", props.modelValue);
-
   // Set initial search query to current value
   if (props.modelValue) {
     searchQuery.value = props.modelValue;
@@ -878,8 +873,6 @@ onMounted(() => {
 watch(
   () => props.modelValue,
   (newValue) => {
-    console.log("🏙️ LocationSelector modelValue changed:", newValue);
-
     // Update search query when props change (but only if not currently focused)
     if (!isOpen.value) {
       searchQuery.value = newValue || "";

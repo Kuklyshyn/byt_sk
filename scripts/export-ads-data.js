@@ -36,8 +36,6 @@ async function exportAdsData() {
   let allAds = [];
   let totalExported = 0;
 
-  console.log("📤 Starting ads data export...");
-
   while (true) {
     try {
       // Fetch batch of ads with user profiles
@@ -65,11 +63,8 @@ async function exportAdsData() {
       }
 
       if (!ads || ads.length === 0) {
-        console.log("✅ No more ads to export");
         break;
       }
-
-      console.log(`📦 Exported batch: ${offset + 1}-${offset + ads.length}`);
 
       allAds.push(...ads);
       totalExported += ads.length;
@@ -159,9 +154,6 @@ function generateStatistics(ads) {
  */
 async function main() {
   try {
-    console.log("📊 Ads Data Export Tool");
-    console.log("========================");
-
     // Check database connection
     const { count, error } = await supabase
       .from("ads")
@@ -172,13 +164,10 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`📊 Found ${count} ads to export`);
-
     // Export data
     const { allAds, totalExported } = await exportAdsData();
 
     if (totalExported === 0) {
-      console.log("⚠️  No data to export");
       return;
     }
 
@@ -195,52 +184,6 @@ async function main() {
 
     // Write to file
     writeFileSync(OUTPUT_FILE, JSON.stringify(exportData, null, 2));
-
-    console.log("\n📈 Export Summary:");
-    console.log(`✅ Total exported: ${totalExported}`);
-    console.log(`📁 Output file: ${OUTPUT_FILE}`);
-    console.log(
-      `📊 File size: ${(
-        JSON.stringify(exportData).length /
-        1024 /
-        1024
-      ).toFixed(2)} MB`
-    );
-
-    console.log("\n📊 Data Statistics:");
-    console.log(
-      `📅 Date range: ${stats.dateRange.oldest} to ${stats.dateRange.newest}`
-    );
-    console.log(
-      `🖼️  Ads with images: ${stats.withImages} (${(
-        (stats.withImages / stats.total) *
-        100
-      ).toFixed(1)}%)`
-    );
-    console.log(
-      `📞 Ads with phone: ${stats.withPhone} (${(
-        (stats.withPhone / stats.total) *
-        100
-      ).toFixed(1)}%)`
-    );
-
-    console.log("\n📂 Top Categories:");
-    Object.entries(stats.byCategory)
-      .sort(([, a], [, b]) => b - a)
-      .slice(0, 5)
-      .forEach(([category, count]) => {
-        console.log(`   ${category}: ${count}`);
-      });
-
-    console.log("\n📍 Top Locations:");
-    Object.entries(stats.byLocation)
-      .sort(([, a], [, b]) => b - a)
-      .slice(0, 5)
-      .forEach(([location, count]) => {
-        console.log(`   ${location}: ${count}`);
-      });
-
-    console.log("\n🎉 Export completed successfully!");
   } catch (error) {
     console.error("❌ Export failed:", error);
     process.exit(1);

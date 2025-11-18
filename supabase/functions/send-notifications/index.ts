@@ -134,11 +134,6 @@ serve(async (req) => {
 
         if (emailResponse.ok) {
           emailSent = true;
-          console.log("Email sent successfully via Resend:", {
-            to: userEmail,
-            subject,
-            type,
-          });
         } else {
           const errorData = await emailResponse.text();
           console.error("Resend API error:", errorData);
@@ -147,15 +142,6 @@ serve(async (req) => {
         console.error("Error sending email via Resend:", emailError);
       }
     }
-
-    console.log("Email notification processed:", {
-      to: userEmail,
-      subject,
-      type,
-      ad_id,
-      user_id,
-      emailSent,
-    });
 
     // Create notification record in database
     const { error: notificationError } = await supabase

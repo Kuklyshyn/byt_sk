@@ -620,7 +620,7 @@ const validateForm = () => {
 // Handle form submission
 const handleSubmit = async () => {
   try {
-    console.log("AdForm: handleSubmit started");
+    
     isSubmitting.value = true;
     submitError.value = "";
     submitSuccess.value = "";
@@ -632,7 +632,7 @@ const handleSubmit = async () => {
     } = await supabase.auth.getSession();
 
     if (!session?.user) {
-      console.log("AdForm: User not authenticated");
+  
       submitError.value =
         "Nie ste prihlásený. Prihláste sa prosím a skúste znovu.";
       return;
@@ -640,8 +640,7 @@ const handleSubmit = async () => {
 
     // Validate form
     if (!validateForm()) {
-      console.log("AdForm: Form validation failed");
-      console.log("AdForm: Validation errors:", errors.value);
+      
       return;
     }
 

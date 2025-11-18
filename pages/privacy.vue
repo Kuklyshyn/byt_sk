@@ -31,11 +31,8 @@
             </h2>
             <div class="bg-gray-50 p-4 rounded-lg">
               <p class="text-gray-700">
-                <strong>Správca:</strong> Topbyt<br />
-                <strong>Sídlo:</strong> [Vaša adresa]<br />
-                <strong>IČO:</strong> [Vaše IČO]<br />
-                <strong>E-mail:</strong> privacy@topbyt.sk<br />
-                <strong>Telefón:</strong> [Váš telefón]
+                <strong>IČO:</strong> 55 907 890<br />
+                <strong>E-mail:</strong> support@topbyt.sk<br />
               </p>
             </div>
           </section>
@@ -241,7 +238,7 @@
             <p class="text-gray-700">
               Naše služby nie sú určené pre osoby mladšie ako 16 rokov. Ak sa
               dozviete, že dieťa mladšie ako 16 rokov nám poskytlo osobné údaje,
-              kontaktujte nás na privacy@topbyt.sk.
+              kontaktujte nás na support@topbyt.sk.
             </p>
           </section>
 
@@ -263,9 +260,7 @@
             <div class="bg-orange-50 p-4 rounded-lg">
               <p class="text-gray-700">
                 Pre otázky týkajúce sa ochrany súkromia nás kontaktujte:<br />
-                <strong>E-mail:</strong> privacy@topbyt.sk<br />
-                <strong>Poštová adresa:</strong> [Vaša adresa]<br />
-                <strong>Telefón:</strong> [Váš telefón]
+                <strong>E-mail:</strong> support@topbyt.sk<br />
               </p>
             </div>
           </section>

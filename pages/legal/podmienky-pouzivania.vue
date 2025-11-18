@@ -17,8 +17,8 @@
             </h2>
             <p class="text-gray-700 leading-relaxed mb-4">
               Tieto Všeobecné obchodné podmienky (ďalej len "VOP") upravujú
-              vzťahy medzi spoločnosťou Topbyt s.r.o., so sídlom [adresa], IČO:
-              [IČO], zapísanou v Obchodnom registri Okresného súdu [mesto],
+              vzťahy medzi spoločnosťou IČO:
+              55 907 890, zapísanou v Obchodnom registri Okresného súdu Bratislava,
               oddiel Sro, vložka číslo [číslo] (ďalej len "Prevádzkovateľ") a
               používateľmi internetovej platformy Topbyt (ďalej len
               "Používateľ").
@@ -254,9 +254,9 @@
               <li>
                 E-mail:
                 <a
-                  href="mailto:spory@topbyt.sk"
+                  href="mailto:support@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >spory@topbyt.sk</a
+                  >support@topbyt.sk</a
                 >
               </li>
               <li>Telefón: +421 XXX XXX XXX</li>
@@ -332,18 +332,16 @@
               13. Kontaktné údaje
             </h2>
             <div class="bg-gray-50 p-4 rounded-lg">
-              <p class="text-gray-700 mb-2"><strong>Topbyt s.r.o.</strong></p>
-              <p class="text-gray-700 mb-2">Sídlo: [Adresa spoločnosti]</p>
-              <p class="text-gray-700 mb-2">IČO: [IČO spoločnosti]</p>
+              <p class="text-gray-700 mb-2">IČO: 55 907 890</p>
               <p class="text-gray-700 mb-2">
                 E-mail:
                 <a
-                  href="mailto:legal@topbyt.sk"
+                  href="mailto:support@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >legal@topbyt.sk</a
+                  >support@topbyt.sk</a
                 >
               </p>
-              <p class="text-gray-700 mb-2">Telefón: +421 XXX XXX XXX</p>
+
               <p class="text-gray-700">
                 Web:
                 <a

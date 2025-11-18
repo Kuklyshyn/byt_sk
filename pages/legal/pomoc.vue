@@ -186,7 +186,7 @@
               Kontaktovať podporu
             </NuxtLink>
             <a
-              href="mailto:podpora@topbyt.sk"
+              href="mailto:support@topbyt.sk"
               class="inline-flex items-center px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
             >
               <svg
@@ -202,7 +202,7 @@
                   d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207"
                 />
               </svg>
-              podpora@topbyt.sk
+              support@topbyt.sk
             </a>
           </div>
         </div>
@@ -335,7 +335,7 @@ const faqCategories = [
       {
         question: "Ako si môžem zmazať účet?",
         answer:
-          "Kontaktujte našu podporu na podpora@topbyt.sk s požiadavkou o zmazanie účtu. Účet zmažeme do 7 pracovných dní.",
+          "Kontaktujte našu podporu na support@topbyt.sk s požiadavkou o zmazanie účtu. Účet zmažeme do 7 pracovných dní.",
       },
       {
         question: "Prečo nedostávam notifikácie?",

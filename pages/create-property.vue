@@ -71,7 +71,7 @@ const handleCancel = () => {
 // Handle success
 const handleSuccess = (property: any) => {
   // This is called after successful creation
-  console.log("Property created successfully:", property);
+  
 };
 
 // SEO

@@ -25,20 +25,9 @@
               2. Správca osobných údajov
             </h2>
             <div class="bg-gray-50 p-4 rounded-lg">
+              <p class="text-gray-700 mb-2"><strong>IČO:</strong> 55 907 890</p>
               <p class="text-gray-700 mb-2">
-                <strong>Názov:</strong> Topbyt s.r.o.
-              </p>
-              <p class="text-gray-700 mb-2">
-                <strong>Sídlo:</strong> [Adresa spoločnosti]
-              </p>
-              <p class="text-gray-700 mb-2">
-                <strong>IČO:</strong> [IČO spoločnosti]
-              </p>
-              <p class="text-gray-700 mb-2">
-                <strong>E-mail:</strong> privacy@topbyt.sk
-              </p>
-              <p class="text-gray-700">
-                <strong>Telefón:</strong> +421 XXX XXX XXX
+                <strong>E-mail:</strong> support@topbyt.sk
               </p>
             </div>
           </section>
@@ -157,13 +146,7 @@
             </p>
             <div class="bg-gray-50 p-4 rounded-lg">
               <p class="text-gray-700 mb-2">
-                <strong>E-mail:</strong> privacy@topbyt.sk
-              </p>
-              <p class="text-gray-700 mb-2">
-                <strong>Telefón:</strong> +421 XXX XXX XXX
-              </p>
-              <p class="text-gray-700">
-                <strong>Pošta:</strong> Topbyt s.r.o., [Adresa], [PSČ] [Mesto]
+                <strong>E-mail:</strong> support@topbyt.sk
               </p>
             </div>
           </section>

@@ -411,7 +411,6 @@ const onCityChange = async () => {
 
 // Handle location selection from LocationSelector
 const onLocationSelected = (location: string) => {
-  console.log("🏙️ PropertyFilters - Location selected:", location);
   localFilters.location = location;
   localFilters.city = location;
   // Clear region and district when using location selector
@@ -438,8 +437,6 @@ const clearAllFilters = () => {
 
 // Apply filters
 const applyFilters = () => {
-  console.log("🔧 PropertyFilters - Applying filters:", localFilters);
-
   // Clean up empty values
   const cleanedFilters = Object.fromEntries(
     Object.entries(localFilters).filter(([key, value]) => {
@@ -447,8 +444,6 @@ const applyFilters = () => {
       return value !== undefined && value !== null && value !== "";
     })
   );
-
-  console.log("🔧 PropertyFilters - Cleaned filters:", cleanedFilters);
 
   emit("update:modelValue", cleanedFilters);
   emit("apply", cleanedFilters);
@@ -473,7 +468,5 @@ watch(
 // Initialize
 onMounted(async () => {
   await loadData();
-  console.log("🔧 PropertyFilters mounted - localFilters:", localFilters);
-  console.log("🔧 PropertyFilters mounted - rooms:", localFilters.rooms);
 });
 </script>

@@ -80,18 +80,18 @@ const handleSubmit = async (formData: CreateAdData | UpdateAdData) => {
     } = await supabase.auth.getSession();
 
     if (!session?.user) {
-      console.log("create-ad: User not authenticated");
+      
       throw new Error(
         "Nie ste prihlásený. Prihláste sa prosím a skúste znovu."
       );
     }
 
-    console.log("create-ad: User authenticated, creating ad...");
+    
 
     // Create the advertisement using Supabase
     const newAd = await createAd(formData as CreateAdData);
 
-    console.log("create-ad: Ad created successfully:", newAd);
+    
 
     // Redirect to the new property or properties list
     await navigateTo(`/my-ads`);

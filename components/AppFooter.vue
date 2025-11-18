@@ -19,7 +19,7 @@
             Inzeráty zdarma – Topbyt.sk. Nájdite skvelé ponuky alebo predajte
             svoje veci jednoducho a rýchlo.
           </p>
-          <div class="flex space-x-4">
+          <div class="flex space-x-4 hidden">
             <a
               href="#"
               class="text-gray-300 hover:text-white transition-colors"

@@ -231,14 +231,12 @@
               <p class="text-gray-700 mb-2">
                 <strong>E-mail:</strong>
                 <a
-                  href="mailto:pravidla@topbyt.sk"
+                  href="mailto:support@topbyt.sk"
                   class="text-orange-600 hover:text-orange-700"
-                  >pravidla@topbyt.sk</a
+                  >support@topbyt.sk</a
                 >
               </p>
-              <p class="text-gray-700 mb-2">
-                <strong>Telefón:</strong> +421 XXX XXX XXX
-              </p>
+              
               <p class="text-gray-700">
                 <strong>Kontaktný formulár:</strong>
                 <NuxtLink

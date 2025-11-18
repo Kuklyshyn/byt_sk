@@ -203,7 +203,7 @@ const loadProfile = async () => {
           .single();
 
         if (profile) {
-          console.log("Loaded profile:", profile);
+          
           form.name = profile[0].name || "";
           form.phone = profile[0].phone || "";
           form.location = profile[0].location || "";

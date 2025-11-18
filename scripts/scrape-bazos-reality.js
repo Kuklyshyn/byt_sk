@@ -19,8 +19,6 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 
 // Function to scrape bazos.sk reality listings
 async function scrapeBazosReality() {
-  console.log("🚀 Starting bazos.sk reality scraper...");
-
   const browser = await puppeteer.launch({
     headless: true,
     args: ["--no-sandbox", "--disable-setuid-sandbox"],
@@ -37,13 +35,10 @@ async function scrapeBazosReality() {
     const baseUrl =
       "https://reality.bazos.sk/predam/byt/?hledat=&rubriky=reality&hlokalita=81101&humkreis=10&cenaod=&cenado=&order=&crp=&kitx=ano";
 
-    console.log("📄 Loading page:", baseUrl);
     await page.goto(baseUrl, { waitUntil: "networkidle2" });
 
     // Wait for listings to load
     await page.waitForSelector(".inzeraty", { timeout: 10000 });
-
-    console.log("🔍 Extracting listings...");
 
     // Extract listing data
     const listings = await page.evaluate(() => {
@@ -99,14 +94,12 @@ async function scrapeBazosReality() {
             }
           }
         } catch (error) {
-          console.log("Error processing listing:", error.message);
+          // Error processing listing
         }
       });
 
       return ads;
     });
-
-    console.log(`✅ Extracted ${listings.length} listings`);
 
     // Process and clean the data
     const processedListings = listings.map((listing, index) => ({
@@ -165,7 +158,6 @@ async function createOrGetUser(email, name) {
       return null;
     }
 
-    console.log(`👤 Created user: ${name}`);
     return newUser.id;
   } catch (error) {
     console.error("Error in createOrGetUser:", error);
@@ -205,7 +197,6 @@ async function createAd(adData) {
       return null;
     }
 
-    console.log(`✅ Created ad: ${adData.title.substring(0, 50)}...`);
     return ad;
   } catch (error) {
     console.error("Error in createAd:", error);
@@ -215,19 +206,13 @@ async function createAd(adData) {
 
 // Main function
 async function main() {
-  console.log("🏠 Bazos.sk Reality Scraper");
-  console.log("============================");
-
   try {
     // Scrape listings
     const listings = await scrapeBazosReality();
 
     if (listings.length === 0) {
-      console.log("❌ No listings found");
       return;
     }
-
-    console.log(`\n📊 Processing ${listings.length} listings...`);
 
     let successCount = 0;
     let errorCount = 0;
@@ -235,9 +220,6 @@ async function main() {
     // Create ads in database
     for (let i = 0; i < listings.length; i++) {
       const listing = listings[i];
-      console.log(
-        `\n📝 Creating ad ${i + 1}/${
-          listings.length
         }: ${listing.title.substring(0, 50)}...`
       );
 
@@ -252,13 +234,6 @@ async function main() {
       // Small delay to avoid overwhelming the database
       await new Promise((resolve) => setTimeout(resolve, 200));
     }
-
-    console.log("\n🎉 Scraping completed!");
-    console.log(`✅ Successfully created: ${successCount} ads`);
-    console.log(`❌ Failed to create: ${errorCount} ads`);
-    console.log(
-      `📈 Success rate: ${((successCount / listings.length) * 100).toFixed(1)}%`
-    );
   } catch (error) {
     console.error("❌ Scraping failed:", error);
   }

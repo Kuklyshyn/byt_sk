@@ -289,13 +289,13 @@ Investície do nehnuteľností môžu byť výnosné, ale vyžadujú si dôkladn
   },
   {
     id: "3",
-    slug: "trendy-na-trhu-nehnutelnosti-2024",
-    title: "Trendy na trhu nehnuteľností v roku 2024",
+    slug: "trendy-na-trhu-nehnutelnosti-2025",
+    title: "Trendy na trhu nehnuteľností v roku 2025",
     excerpt:
-      "Aké sú aktuálne trendy na slovenskom trhu nehnuteľností? Analýza cien, dopytu a prognózy pre rok 2024.",
-    content: `# Trendy na trhu nehnuteľností v roku 2024
+      "Aké sú aktuálne trendy na slovenskom trhu nehnuteľností? Analýza cien, dopytu a prognózy pre rok 2025.",
+    content: `# Trendy na trhu nehnuteľností v roku 2025
 
-Rok 2024 prináša nové výzvy a príležitosti na slovenskom trhu nehnuteľností. Pozrime sa na kľúčové trendy.
+Rok 2025 prináša nové výzvy a príležitosti na slovenskom trhu nehnuteľností. Pozrime sa na kľúčové trendy.
 
 ## Vývoj cien nehnuteľností
 
@@ -333,7 +333,7 @@ Rok 2024 prináša nové výzvy a príležitosti na slovenskom trhu nehnuteľnos
 - Obnoviteľné zdroje energie
 - Nízka energetická náročnosť
 
-## Prognózy na rok 2024
+## Prognózy na rok 2025
 
 Experti očakávajú:
 - Mierny rast cien v Bratislave (3-5%)
@@ -345,16 +345,16 @@ Experti očakávajú:
 Trh nehnuteľností sa neustále vyvíja. Kľúčom k úspechu je sledovanie trendov a prispôsobenie sa meniacim sa potrebám.`,
     author: "Topbyt Team",
     publishedAt: "2024-01-05T11:00:00Z",
-    tags: ["trendy", "trh", "2024", "analýza", "ceny"],
+    tags: ["trendy", "trh", "2025", "analýza", "ceny"],
     featuredImage: "https://lenkakuk.sirv.com/byt/3.jpg?w=900&q=85",
     seo: {
-      metaTitle: "Trendy na trhu nehnuteľností 2024 | Topbyt Blog",
+      metaTitle: "Trendy na trhu nehnuteľností 2025 | Topbyt Blog",
       metaDescription:
-        "Aktuálne trendy a prognózy na slovenskom trhu nehnuteľností pre rok 2024. Analýza cien, technológií a preferencií kupujúcich.",
+        "Aktuálne trendy a prognózy na slovenskom trhu nehnuteľností pre rok 2025. Analýza cien, technológií a preferencií kupujúcich.",
       keywords: [
         "trendy",
         "nehnuteľnosti",
-        "2024",
+        "2025",
         "slovensko",
         "ceny",
         "prognózy",

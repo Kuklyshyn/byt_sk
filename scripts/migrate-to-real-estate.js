@@ -28,8 +28,6 @@ const supabase = createClient(supabaseUrl, supabaseKey);
 const BATCH_SIZE = 50;
 const DRY_RUN = process.argv.includes("--dry-run");
 
-console.log(`🚀 Starting data migration ${DRY_RUN ? "(DRY RUN)" : ""}`);
-
 /**
  * Map old category to new property type
  */
@@ -278,8 +276,6 @@ async function migrateAds() {
   let totalMigrated = 0;
   let totalErrors = 0;
 
-  console.log("📊 Starting ads migration...");
-
   while (true) {
     try {
       // Fetch batch of ads
@@ -295,11 +291,8 @@ async function migrateAds() {
       }
 
       if (!ads || ads.length === 0) {
-        console.log("✅ No more ads to migrate");
         break;
       }
-
-      console.log(`📦 Processing batch: ${offset + 1}-${offset + ads.length}`);
 
       // Transform ads to properties
       const properties = ads
@@ -315,7 +308,6 @@ async function migrateAds() {
         .filter(Boolean);
 
       if (properties.length === 0) {
-        console.log("⚠️  No valid properties in this batch");
         offset += BATCH_SIZE;
         continue;
       }
@@ -331,12 +323,8 @@ async function migrateAds() {
           totalErrors += properties.length;
         } else {
           totalMigrated += properties.length;
-          console.log(`✅ Migrated ${properties.length} properties`);
         }
       } else {
-        console.log(
-          `🔍 DRY RUN: Would migrate ${properties.length} properties`
-        );
         totalMigrated += properties.length;
       }
 
@@ -357,8 +345,6 @@ async function migrateAds() {
  * Validate migration results
  */
 async function validateMigration() {
-  console.log("🔍 Validating migration results...");
-
   try {
     // Count original ads
     const { count: adsCount, error: adsError } = await supabase
@@ -380,16 +366,9 @@ async function validateMigration() {
       return;
     }
 
-    console.log(`📊 Original ads: ${adsCount}`);
-    console.log(`📊 Migrated properties: ${propertiesCount}`);
-
     if (propertiesCount >= adsCount * 0.9) {
       // Allow for some failed migrations
-      console.log("✅ Migration validation passed");
     } else {
-      console.log(
-        "⚠️  Migration validation warning: significant data loss detected"
-      );
     }
   } catch (error) {
     console.error("❌ Error validating migration:", error);
@@ -401,13 +380,6 @@ async function validateMigration() {
  */
 async function main() {
   try {
-    console.log("🏠 Real Estate Data Migration Tool");
-    console.log("=====================================");
-
-    if (DRY_RUN) {
-      console.log("🔍 Running in DRY RUN mode - no data will be modified");
-    }
-
     // Check database connection
     const { data, error } = await supabase
       .from("ads")
@@ -417,20 +389,12 @@ async function main() {
       process.exit(1);
     }
 
-    console.log(`📊 Found ${data} ads to migrate`);
-
     // Run migration
     const { totalMigrated, totalErrors } = await migrateAds();
-
-    console.log("\n📈 Migration Summary:");
-    console.log(`✅ Successfully migrated: ${totalMigrated}`);
-    console.log(`❌ Errors: ${totalErrors}`);
 
     if (!DRY_RUN && totalMigrated > 0) {
       await validateMigration();
     }
-
-    console.log("\n🎉 Migration completed!");
   } catch (error) {
     console.error("❌ Migration failed:", error);
     process.exit(1);

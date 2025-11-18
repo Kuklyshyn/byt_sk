@@ -461,7 +461,6 @@ async function createOrGetUser(email, name) {
       return null;
     }
 
-    console.log(`👤 Created user: ${name}`);
     return newUser.id;
   } catch (error) {
     console.error("Error in createOrGetUser:", error);
@@ -513,7 +512,6 @@ async function createAd(adData) {
       return null;
     }
 
-    console.log(`✅ Created ad: ${adData.title}`);
     return ad;
   } catch (error) {
     console.error("Error in createAd:", error);
@@ -523,18 +521,11 @@ async function createAd(adData) {
 }
 // Main function to generate all test ads
 async function generateTestAds() {
-  console.log("🚀 Starting to generate comprehensive test advertisements...");
-  console.log(`📊 Total ads to create: ${testAds.length}`);
-  console.log(
-    "📋 Categories covered: Electronics, Vehicles, Real Estate, Fashion, Home & Garden, Sports, Children, Animals, Services, and more!"
-  );
-
   let successCount = 0;
   let errorCount = 0;
 
   for (let i = 0; i < testAds.length; i++) {
     const adData = testAds[i];
-    console.log(`\n📝 Creating ad ${i + 1}/${testAds.length}: ${adData.title}`);
 
     const result = await createAd(adData);
 
@@ -547,15 +538,6 @@ async function generateTestAds() {
     // Small delay to avoid overwhelming the database
     await new Promise((resolve) => setTimeout(resolve, 100));
   }
-
-  console.log("\n🎉 Test ads generation completed!");
-  console.log(`✅ Successfully created: ${successCount} ads`);
-  console.log(`❌ Failed to create: ${errorCount} ads`);
-  console.log(
-    `📈 Success rate: ${((successCount / testAds.length) * 100).toFixed(1)}%`
-  );
-  console.log(`🏙️ Ads distributed across all Slovak regions`);
-  console.log(`💰 Price range: €12 - €35,900`);
 }
 
 // Additional test ads to reach 50+ total

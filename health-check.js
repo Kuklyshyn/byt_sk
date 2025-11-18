@@ -39,8 +39,6 @@ function log(message, type = "info") {
       : type === "warning"
       ? colors.yellow
       : colors.blue;
-
-  console.log(`${color}[${timestamp}] ${message}${colors.reset}`);
 }
 
 function addResult(name, status, message, details = null) {
@@ -403,13 +401,6 @@ async function generateReport() {
 }
 
 async function main() {
-  console.log(
-    `${colors.bold}${colors.blue}🏥 Topbyt System Health Check${colors.reset}`
-  );
-  console.log(
-    `${colors.blue}Starting comprehensive system health check...${colors.reset}\n`
-  );
-
   // Run all health checks
   await checkEnvironmentVariables();
   await checkFileSystem();
@@ -422,46 +413,10 @@ async function main() {
   const report = await generateReport();
 
   // Print summary
-  console.log(`\n${colors.bold}📊 Health Check Summary${colors.reset}`);
-  console.log(`Total Checks: ${report.summary.total}`);
-  console.log(`${colors.green}Passed: ${report.summary.passed}${colors.reset}`);
-  console.log(`${colors.red}Failed: ${report.summary.failed}${colors.reset}`);
-  console.log(
-    `${colors.yellow}Warnings: ${report.summary.warnings}${colors.reset}`
-  );
-  console.log(`Success Rate: ${report.summary.success_rate}%`);
 
   // Deployment recommendation
-  console.log(`\n${colors.bold}🚀 Deployment Recommendation${colors.reset}`);
-
-  if (report.summary.failed === 0 && report.summary.success_rate >= 90) {
-    console.log(`${colors.green}✅ READY FOR DEPLOYMENT${colors.reset}`);
-    console.log(
-      "All critical checks passed. System is ready for production deployment."
-    );
-  } else if (report.summary.failed === 0) {
-    console.log(`${colors.yellow}⚠️  DEPLOYMENT WITH CAUTION${colors.reset}`);
-    console.log(
-      "No critical failures, but some warnings exist. Review before deployment."
-    );
-  } else {
-    console.log(`${colors.red}❌ NOT READY FOR DEPLOYMENT${colors.reset}`);
-    console.log(
-      "Critical failures detected. Address all failed checks before deployment."
-    );
-  }
 
   // Print recommendations
-  if (report.recommendations.length > 0) {
-    console.log(`\n${colors.bold}💡 Recommendations${colors.reset}`);
-    report.recommendations.forEach((rec, index) => {
-      console.log(`${index + 1}. ${rec}`);
-    });
-  }
-
-  console.log(
-    `\n${colors.blue}📄 Detailed report saved to: health-check-report.json${colors.reset}`
-  );
 
   // Exit with appropriate code
   process.exit(report.summary.failed > 0 ? 1 : 0);

@@ -1108,7 +1108,7 @@ const shareProperty = async () => {
 const copyToClipboard = () => {
   navigator.clipboard.writeText(window.location.href);
   // TODO: Show toast notification
-  console.log("Link copied to clipboard");
+  
 };
 
 // Load property data with comprehensive error handling

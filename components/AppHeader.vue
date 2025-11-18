@@ -388,11 +388,11 @@ const subscribeToMessages = async () => {
   }
 
   if (!userId) {
-    console.log("❌ No user ID for subscription");
+    
     return null;
   }
 
-  console.log("📡 Setting up message subscription for user:", userId);
+ 
 
   const channel = supabase
     .channel("messages_notifications")
@@ -405,7 +405,7 @@ const subscribeToMessages = async () => {
         filter: `recipient_id=eq.${userId}`,
       },
       () => {
-        console.log("📨 New message received, updating count");
+        
         updateUnreadCount();
       }
     )
@@ -418,7 +418,7 @@ const subscribeToMessages = async () => {
         filter: `recipient_id=eq.${userId}`,
       },
       () => {
-        console.log("📝 Message updated, updating count");
+        
         updateUnreadCount();
       }
     )

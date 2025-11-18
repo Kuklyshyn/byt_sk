@@ -254,13 +254,9 @@ onMounted(async () => {
       data: { session },
     } = await supabase.auth.getSession();
     if (session?.user) {
-      console.log("Register page: User is already authenticated, redirecting");
       const redirectTo = (route.query.redirect as string) || "/";
       await navigateTo(redirectTo);
     } else {
-      console.log(
-        "Register page: User not authenticated, showing register form"
-      );
     }
   } catch (error) {
     console.error("Error checking auth status:", error);

@@ -528,7 +528,7 @@ const loadFeaturedFromProperties = async (
   limit: number
 ): Promise<RealEstateProperty[]> => {
   try {
-    console.log("🌟 Loading featured properties...");
+    
     const supabase = useSupabaseClient();
 
     const { data: properties, error } = await supabase
@@ -543,18 +543,14 @@ const loadFeaturedFromProperties = async (
       return [];
     }
 
-    console.log(
-      "✅ Featured properties loaded:",
-      properties?.length || 0,
-      properties
-    );
+    
 
     if (!properties || properties.length === 0) {
       return [];
     }
 
     // Properties are already in the correct format
-    console.log("✅ Featured properties ready:", properties.length, properties);
+    
     return properties;
   } catch (error) {
     console.error("❌ Error in loadFeaturedFromProperties:", error);
@@ -567,7 +563,7 @@ const loadRecentFromProperties = async (
   limit: number
 ): Promise<RealEstateProperty[]> => {
   try {
-    console.log("📅 Loading recent properties...");
+    
     const supabase = useSupabaseClient();
 
     const { data: properties, error } = await supabase
@@ -582,18 +578,14 @@ const loadRecentFromProperties = async (
       return [];
     }
 
-    console.log(
-      "✅ Recent properties loaded:",
-      properties?.length || 0,
-      properties
-    );
+    
 
     if (!properties || properties.length === 0) {
       return [];
     }
 
     // Properties are already in the correct format
-    console.log("✅ Recent properties ready:", properties.length, properties);
+    
     return properties;
   } catch (error) {
     console.error("❌ Error in loadRecentFromProperties:", error);

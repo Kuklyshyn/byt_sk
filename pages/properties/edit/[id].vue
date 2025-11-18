@@ -275,12 +275,8 @@ const handleSubmit = async (formData: CreateAdData | UpdateAdData) => {
       cleanedData.building_type = null;
     }
 
-    console.log("Cleaned data for update:", cleanedData);
-
     // Update the advertisement
     await updateAd(adId, cleanedData as UpdateAdData);
-
-    console.log("edit-ad: Ad updated successfully");
 
     // Redirect to my ads page
     await navigateTo("/my-ads");

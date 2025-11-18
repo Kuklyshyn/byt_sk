@@ -251,12 +251,6 @@ export const useRealEstate = () => {
         } else {
           await sleep(delay);
         }
-
-        console.log(
-          `Retrying operation ${context}, attempt ${
-            attempt + 1
-          }/${maxAttempts} after ${delay}ms delay`
-        );
       }
     }
 
@@ -324,8 +318,6 @@ export const useRealEstate = () => {
     const sanitizedId = id.trim();
 
     try {
-      console.log(`Fetching property (simple) with ID: ${sanitizedId}`);
-
       // First, get the property without profile join
       const { data: propertyData, error: propertyError } = await supabase
         .from("properties")
@@ -335,7 +327,6 @@ export const useRealEstate = () => {
         .single();
 
       if (propertyError) {
-        console.error("Property fetch error:", propertyError);
         if (propertyError.code === "PGRST116") {
           return null; // Property not found
         }
@@ -397,19 +388,11 @@ export const useRealEstate = () => {
         try {
           const result = await getPropertySimple(sanitizedId);
           if (result) {
-            console.log("Simple method succeeded");
             return result;
           }
-        } catch (simpleError) {
-          console.log(
-            "Simple method failed, trying complex query:",
-            simpleError
-          );
-        }
+        } catch (simpleError) {}
 
         try {
-          console.log(`Fetching property with JOIN for ID: ${sanitizedId}`);
-
           // Primary query with full profile information
           const { data, error } = await supabase
             .from("properties")
@@ -429,8 +412,6 @@ export const useRealEstate = () => {
             .eq("status", "active") // Only fetch active properties
             .single();
 
-          console.log("Supabase JOIN response:", { data, error });
-
           if (error) {
             console.error("Primary query error:", error);
             // Handle specific Supabase error codes
@@ -445,10 +426,6 @@ export const useRealEstate = () => {
 
             // If we get a 406 error, try without the profile join
             if (error.message?.includes("406") || error.status === 406) {
-              console.log(
-                "Got 406 error, trying simplified query without profile join"
-              );
-
               const { data: simpleData, error: simpleError } = await supabase
                 .from("properties")
                 .select("*")
@@ -462,9 +439,6 @@ export const useRealEstate = () => {
               }
 
               if (simpleData) {
-                console.log(
-                  "Simplified query succeeded, fetching profile separately"
-                );
                 // Try to fetch profile separately
                 let userProfile = null;
                 if (simpleData.user_id) {
@@ -475,9 +449,7 @@ export const useRealEstate = () => {
                       .eq("id", simpleData.user_id)
                       .single();
                     userProfile = profileData;
-                  } catch (profileError) {
-                    console.warn("Profile fetch failed:", profileError);
-                  }
+                  } catch (profileError) {}
                 }
 
                 return {
@@ -508,10 +480,6 @@ export const useRealEstate = () => {
 
           // Try fallback query for partial failures
           try {
-            console.log(
-              `Primary query failed for property ${sanitizedId}, trying fallback query`
-            );
-
             const { data: fallbackData, error: fallbackError } = await supabase
               .from("properties")
               .select("*")
@@ -803,10 +771,6 @@ export const useRealEstate = () => {
 
       // Try fallback query with basic similarity matching
       try {
-        console.log(
-          `Similar properties RPC failed for ${propertyId}, trying fallback query`
-        );
-
         // Get the original property first to match similar ones
         const originalProperty = await supabase
           .from("properties")

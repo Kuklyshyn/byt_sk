@@ -27,8 +27,6 @@ serve(async (req) => {
     const thirtyDaysAgo = new Date();
     thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
-    console.log(`Checking for ads older than: ${thirtyDaysAgo.toISOString()}`);
-
     // Find active ads that are older than 30 days
     const { data: expiredAds, error: selectError } = await supabase
       .from("ads")
@@ -40,8 +38,6 @@ serve(async (req) => {
       console.error("Error selecting expired ads:", selectError);
       throw selectError;
     }
-
-    console.log(`Found ${expiredAds?.length || 0} ads to expire`);
 
     if (!expiredAds || expiredAds.length === 0) {
       return new Response(
@@ -71,16 +67,6 @@ serve(async (req) => {
       console.error("Error updating ads status:", updateError);
       throw updateError;
     }
-
-    // Log the expired ads for monitoring
-    console.log(
-      "Expired ads:",
-      expiredAds.map((ad) => ({
-        id: ad.id,
-        title: ad.title,
-        created_at: ad.created_at,
-      }))
-    );
 
     // Optionally, send notifications to users about expired ads
     // This could be implemented as a separate function or integrated here

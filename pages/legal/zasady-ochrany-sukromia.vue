@@ -191,8 +191,8 @@
               <ol class="list-decimal pl-6 text-blue-800 space-y-2">
                 <li>
                   Pošlite nám žiadosť na e-mail:
-                  <a href="mailto:privacy@topbyt.sk" class="underline"
-                    >privacy@topbyt.sk</a
+                  <a href="mailto:support@topbyt.sk" class="underline"
+                    >support@topbyt.sk</a
                   >
                 </li>
                 <li>Uveďte, ktoré právo chcete uplatniť</li>
@@ -303,7 +303,7 @@
             <ul class="list-disc pl-6 text-gray-700 space-y-2">
               <li>V nastaveniach svojho účtu</li>
               <li>Kliknutím na odkaz v marketingovom e-maile</li>
-              <li>E-mailom na adresu privacy@topbyt.sk</li>
+              <li>E-mailom na adresu support@topbyt.sk</li>
               <li>Prostredníctvom kontaktného formulára</li>
             </ul>
           </section>
@@ -382,22 +382,16 @@
                 <h3 class="font-semibold text-gray-900 mb-2">
                   Správca osobných údajov
                 </h3>
-                <p class="text-gray-700 mb-1">Topbyt s.r.o.</p>
-                <p class="text-gray-700 mb-1">[Adresa spoločnosti]</p>
-                <p class="text-gray-700 mb-1">E-mail: privacy@topbyt.sk</p>
-                <p class="text-gray-700">Telefón: +421 XXX XXX XXX</p>
+
+                <p class="text-gray-700 mb-1">E-mail: support@topbyt.sk</p>
               </div>
 
               <div class="bg-gray-50 p-4 rounded-lg">
                 <h3 class="font-semibold text-gray-900 mb-2">
                   Zodpovedná osoba
                 </h3>
-                <p class="text-gray-700 mb-1">[Meno zodpovednej osoby]</p>
-                <p class="text-gray-700 mb-1">
-                  Pozícia: Zodpovedná osoba za ochranu údajov
-                </p>
-                <p class="text-gray-700 mb-1">E-mail: dpo@topbyt.sk</p>
-                <p class="text-gray-700">Telefón: +421 XXX XXX XXX</p>
+
+                <p class="text-gray-700 mb-1">E-mail: support@topbyt.sk</p>
               </div>
             </div>
           </section>

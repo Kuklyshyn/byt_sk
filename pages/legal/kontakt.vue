@@ -37,12 +37,8 @@
                     Obchodné údaje
                   </h3>
                   <div class="text-gray-700 space-y-1">
-                    <p><strong>Názov:</strong> Topbyt s.r.o.</p>
-                    <p><strong>Sídlo:</strong> [Adresa spoločnosti]</p>
-                    <p><strong>PSČ a mesto:</strong> [PSČ] [Mesto]</p>
-                    <p><strong>IČO:</strong> [IČO spoločnosti]</p>
-                    <p><strong>DIČ:</strong> [DIČ spoločnosti]</p>
-                    <p><strong>IČ DPH:</strong> [IČ DPH spoločnosti]</p>
+                    <p><strong>Mesto:</strong> Bratislava</p>
+                    <p><strong>IČO:</strong> 55 907 890</p>
                   </div>
                 </div>
               </div>
@@ -73,107 +69,11 @@
                     <p>
                       <strong>Všeobecné otázky:</strong>
                       <a
-                        href="mailto:info@topbyt.sk"
+                        href="mailto:support@topbyt.sk"
                         class="text-orange-600 hover:text-orange-700"
-                        >info@topbyt.sk</a
+                        >support@topbyt.sk</a
                       >
                     </p>
-                    <p>
-                      <strong>Technická podpora:</strong>
-                      <a
-                        href="mailto:podpora@topbyt.sk"
-                        class="text-orange-600 hover:text-orange-700"
-                        >podpora@topbyt.sk</a
-                      >
-                    </p>
-                    <p>
-                      <strong>Ochrana údajov:</strong>
-                      <a
-                        href="mailto:privacy@topbyt.sk"
-                        class="text-orange-600 hover:text-orange-700"
-                        >privacy@topbyt.sk</a
-                      >
-                    </p>
-                    <p>
-                      <strong>Právne záležitosti:</strong>
-                      <a
-                        href="mailto:legal@topbyt.sk"
-                        class="text-orange-600 hover:text-orange-700"
-                        >legal@topbyt.sk</a
-                      >
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-start space-x-4">
-                <div
-                  class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center flex-shrink-0"
-                >
-                  <svg
-                    class="w-5 h-5 text-green-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="font-semibold text-gray-900 mb-2">
-                    Telefónny kontakt
-                  </h3>
-                  <div class="text-gray-700 space-y-1">
-                    <p>
-                      <strong>Hlavná linka:</strong>
-                      <a
-                        href="tel:+421XXXXXXXXX"
-                        class="text-orange-600 hover:text-orange-700"
-                        >+421 XXX XXX XXX</a
-                      >
-                    </p>
-                    <p><strong>Pracovné hodiny:</strong> Po-Pia 9:00-17:00</p>
-                    <p><strong>Víkendy:</strong> Zatvorené</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="flex items-start space-x-4">
-                <div
-                  class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center flex-shrink-0"
-                >
-                  <svg
-                    class="w-5 h-5 text-purple-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-                    />
-                    <path
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-                    />
-                  </svg>
-                </div>
-                <div>
-                  <h3 class="font-semibold text-gray-900 mb-2">Adresa</h3>
-                  <div class="text-gray-700">
-                    <p>Topbyt s.r.o.</p>
-                    <p>[Ulica a číslo]</p>
-                    <p>[PSČ] [Mesto]</p>
-                    <p>Slovenská republika</p>
                   </div>
                 </div>
               </div>
@@ -330,7 +230,7 @@
         </div>
 
         <!-- Business Register Info -->
-        <div class="mt-8 bg-white rounded-lg shadow-sm p-8">
+        <div class="mt-8 bg-white rounded-lg shadow-sm p-8 hidden">
           <h2 class="text-2xl font-semibold text-gray-900 mb-4">
             Obchodný register
           </h2>
