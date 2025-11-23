@@ -4,7 +4,7 @@ import { blogPosts } from "~/data/blog-posts";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "http://localhost:3000";
+  const baseUrl = "https://www.topbyt.sk";
 
   // Static routes
   const allRoutes = [

@@ -3,12 +3,12 @@ import { createClient } from "@supabase/supabase-js";
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://topbyt.sk";
+  const baseUrl = "https://www.topbyt.sk";
 
   // Static routes
   const staticRoutes = [
     { url: "/", changefreq: "daily", priority: 1.0 },
-    { url: "/ads", changefreq: "hourly", priority: 0.9 },
+    { url: "/properties", changefreq: "hourly", priority: 0.9 },
     { url: "/legal/ochrana-sukromia", changefreq: "monthly", priority: 0.3 },
     { url: "/legal/pomoc", changefreq: "monthly", priority: 0.4 },
     { url: "/legal/kontakt", changefreq: "monthly", priority: 0.5 },

@@ -26,7 +26,6 @@ export default defineNuxtConfig({
   modules: [
     "@nuxtjs/supabase",
     "@nuxtjs/tailwindcss",
-    "@nuxtjs/sitemap",
     "nuxt-gtag",
   ],
 
@@ -63,14 +62,6 @@ export default defineNuxtConfig({
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production", // Only secure in production
     },
-  },
-
-  // Sitemap configuration
-  site: {
-    url: process.env.BASE_URL || "https://topbyt.sk",
-    name: "Topbyt - Nehnuteľnosti na Slovensku",
-    description:
-      "Nehnuteľnosti na Slovensku. Predaj a prenájom nehnuteľností online. Byty, domy, pozemky zdarma – Topbyt.sk",
   },
 
   // i18n handled by custom plugin
