@@ -1,9 +1,10 @@
 // Property Error Handling Composable
 // Provides centralized error classification, logging, and message generation for property operations
 
+// PropertyErrorType is an enum used as a runtime value, so it must not be a type-only import
+import { PropertyErrorType } from "~/types";
 import type {
   PropertyError,
-  PropertyErrorType,
   ErrorContext,
   ErrorRecoveryAction,
   ErrorRecoveryStrategy,

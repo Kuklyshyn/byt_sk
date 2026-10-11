@@ -33,10 +33,10 @@
 
       <!-- Browse -->
       <NuxtLink
-        to="/ads"
+        to="/properties"
         class="flex flex-col items-center p-2 min-w-0 flex-1"
         :class="[
-          $route.path.startsWith('/ads')
+          $route.path.startsWith('/properties')
             ? 'text-orange-500'
             : 'text-gray-600 hover:text-orange-500',
         ]"
@@ -60,13 +60,13 @@
       <!-- Add Ad (Center Button) -->
       <NuxtLink
         v-if="isAuthenticated"
-        to="/create-ad"
+        to="/create-property"
         class="flex flex-col items-center p-2 min-w-0 flex-1"
       >
         <div
           class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center mb-1 shadow-lg"
           :class="[
-            $route.path === '/create-ad'
+            $route.path === '/create-property'
               ? 'bg-orange-600'
               : 'bg-orange-500 hover:bg-orange-600',
           ]"

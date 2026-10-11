@@ -144,6 +144,7 @@
 // Enhanced user profile page - fixed version
 
 definePageMeta({
+  middleware: "auth",
   ssr: false, // Disable SSR to avoid hydration issues
 });
 

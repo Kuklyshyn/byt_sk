@@ -1,0 +1,18 @@
+# Topbyt.sk - nehnuteľnosti na Slovensku
+# https://www.topbyt.sk
+
+User-agent: *
+Allow: /
+
+# Súkromné a technické časti
+Disallow: /admin/
+Disallow: /api/
+Disallow: /auth/
+Disallow: /profile
+Disallow: /my-ads
+Disallow: /messages
+Disallow: /create-ad
+Disallow: /create-property
+Disallow: /properties/edit/
+
+Sitemap: https://www.topbyt.sk/sitemap.xml

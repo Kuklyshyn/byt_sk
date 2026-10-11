@@ -739,7 +739,19 @@ const loadData = async () => {
 
     // Load available tags with enhanced error handling
     try {
-      availableTags.value = getAllTags();
+      // Only the most used tags as filter chips (the full list is far too long)
+      const counts = new Map<string, number>();
+      for (const post of allPosts.value) {
+        for (const tag of post.tags) {
+          const key = tag.trim().toLowerCase();
+          if (/^\d{4}$/.test(key)) continue; // skip bare years such as "2025"
+          counts.set(key, (counts.get(key) || 0) + 1);
+        }
+      }
+      availableTags.value = [...counts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], "sk"))
+        .slice(0, 10)
+        .map(([tag]) => tag);
     } catch (error) {
       logBlogError(error as Error, "getAllTags");
       availableTags.value = [];
@@ -816,12 +828,9 @@ watch([selectedTag, searchQuery], () => {
   updateSEO();
 });
 
-onMounted(() => {
-  updateSEO();
-});
-
-// Load data
+// Load data, then set SEO during setup so it is part of the server-rendered HTML
 await loadData();
+updateSEO();
 </script>
 
 <style scoped>

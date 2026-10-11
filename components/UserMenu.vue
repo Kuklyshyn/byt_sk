@@ -154,7 +154,7 @@
           </NuxtLink>
 
           <NuxtLink
-            to="/create-ad"
+            to="/create-property"
             class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 transition-colors"
             @click="closeMenu"
           >

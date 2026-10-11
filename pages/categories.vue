@@ -1,93 +1,56 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <div class="container mx-auto px-4 py-8">
+  <div class="bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
       <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-sm p-8">
-        <h1 class="text-3xl font-bold text-gray-900 mb-6">Kategórie</h1>
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          Kategórie nehnuteľností
+        </h1>
+        <p class="text-gray-600 mb-6">
+          Vyberte typ nehnuteľnosti a zobrazte aktuálne ponuky z celého
+          Slovenska.
+        </p>
 
-        <div class="prose prose-lg max-w-none">
-          <ul>
-            <li v-for="category in mainCategories" :key="category.id">
-              <NuxtLink
-                :to="`/category/${category.id}`"
-                class="flex items-center space-x-2 hover:text-orange-500 transition-colors py-2"
-              >
-                {{ getPropertyTypeIcon(category.name) }}
-                {{ category.name }}
-              </NuxtLink>
-            </li>
-          </ul>
-        </div>
+        <ul class="grid sm:grid-cols-2 gap-3">
+          <li v-for="category in categories" :key="category.id">
+            <NuxtLink
+              :to="{ path: '/properties', query: { property_type: category.id } }"
+              class="flex items-center space-x-3 rounded-xl border border-gray-200 px-4 py-4 hover:border-orange-300 hover:text-orange-500 transition-colors"
+            >
+              <span class="text-2xl">{{ category.icon || "🏠" }}</span>
+              <span class="font-medium">{{ category.name }}</span>
+            </NuxtLink>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-// Privacy protection policy page
-definePageMeta({
-  title: "Zásady ochrany súkromia - Topbyt",
-  description:
-    "Detailné informácie o vašich právach týkajúcich sa ochrany osobných údajov podľa GDPR",
-});
+// Static fallback keeps the page useful even if the database is unreachable
+const fallback = [
+  { id: "apartment", name: "Byty", icon: "🏠" },
+  { id: "house", name: "Domy", icon: "🏡" },
+  { id: "land", name: "Pozemky", icon: "🌾" },
+  { id: "commercial", name: "Komerčné nehnuteľnosti", icon: "🏢" },
+  { id: "garage", name: "Garáže", icon: "🚗" },
+];
 
-// Composables
-const { getMainPropertyCategories, getPropertySubcategories } =
-  usePropertyCategories();
-const { slovakPropertyTypes } = useLocalization();
-const lastUpdated = "1. január 2025";
-// Component state
-const mainCategories = ref<Category[]>([]);
-const subcategories = ref<Category[]>([]);
-const selectedCategory = ref<Category | null>(null);
-const selectedSubcategory = ref<Category | null>(null);
+const { getMainPropertyCategories } = usePropertyCategories();
 
-// Property type icons mapping
-const propertyTypeIcons: Record<string, string> = {
-  Byty: "🏠",
-  Domy: "🏡",
-  Pozemky: "🌾",
-  "Komerčné nehnuteľnosti": "🏢",
-  Garáže: "🚗",
-};
-
-// Get property type icon
-const getPropertyTypeIcon = (propertyTypeName: string): string => {
-  return propertyTypeIcons[propertyTypeName] || "🏠";
-};
-
-// Load initial data
-const loadCategories = async () => {
+const { data } = await useAsyncData("categories-page", async () => {
   try {
-    mainCategories.value = await getMainPropertyCategories();
-  } catch (error) {
-    console.error("Error loading categories:", error);
+    const rows = await getMainPropertyCategories();
+    return rows.length ? rows : fallback;
+  } catch {
+    return fallback;
   }
-};
-
-// Load categories on mount
-onMounted(() => {
-  loadCategories();
 });
-const descriptionSEO = computed(() => {
-  return mainCategories.value
-    ? mainCategories.value
-        .map(
-          (category) =>
-            `Kategórie na Topbyt: predaj a kúpa, kúpiť, predať, ${category.name}. Predaj v ${category.name}. Kúpiť v ${category.name}. Predaj v ${category.name}. Kúpiť v ${category.name}.`
-        )
-        .join(", ")
-    : "Kategórie na Topbyt";
-});
+const categories = computed(() => data.value ?? fallback);
 
-watchEffect(() => {
-  useHead({
-    title: "Kategórie - Topbyt",
-    meta: [
-      {
-        name: "description",
-        content: descriptionSEO.value,
-      },
-    ],
-  });
+useSeoMeta({
+  title: "Kategórie nehnuteľností – byty, domy, pozemky | Topbyt",
+  description:
+    "Prehliadajte nehnuteľnosti na Slovensku podľa kategórie: byty, domy, pozemky, komerčné nehnuteľnosti a garáže.",
 });
 </script>

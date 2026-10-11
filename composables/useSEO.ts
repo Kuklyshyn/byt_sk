@@ -1,35 +1,35 @@
-// SEO composable for Tralo marketplace
+// SEO composable for Topbyt marketplace
 // Provides centralized SEO management for all pages
 
 export const useSEO = () => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://tralo.sk";
+  const baseUrl = config.public.siteUrl || "https://www.topbyt.sk";
 
   // Set homepage SEO
   const setHomepageSEO = () => {
     useHead({
       title:
-        "Tralo - Bezplatná inzercia na Slovensku | Predaj a kúpa nehnuteľností online",
+        "Topbyt – Nehnuteľnosti na Slovensku | Predaj a prenájom bytov a domov",
       meta: [
         {
           name: "description",
           content:
-            "Bezplatná inzercia na Slovensku - Tralo.sk. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Tralo.sk. Tisíce inzerátov z celého Slovenska. Jednoducho, rýchlo a bezpečne.",
+            "Topbyt.sk – predaj a prenájom bytov, domov a pozemkov na Slovensku. Inzercia zdarma, hypotekárna kalkulačka a rady pre kupujúcich.",
         },
         {
           name: "keywords",
           content:
-            "nehnuteľnosti na Slovensku, predaj a prenájom nehnuteľností online, byty, domy, pozemky, komerčné nehnuteľnosti, garáže, Tralo.sk, slovenský realitný portál, nehnuteľnosti zdarma",
+            "nehnuteľnosti na Slovensku, predaj a prenájom nehnuteľností online, byty, domy, pozemky, komerčné nehnuteľnosti, garáže, Topbyt.sk, slovenský realitný portál, nehnuteľnosti zdarma",
         },
         {
           property: "og:title",
           content:
-            "Tralo - Bezplatná inzercia na Slovensku | Predaj a kúpa nehnuteľností online",
+            "Topbyt – Nehnuteľnosti na Slovensku | Predaj a prenájom bytov a domov",
         },
         {
           property: "og:description",
           content:
-            "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Tralo.sk. Tisíce inzerátov z celého Slovenska.",
+            "Predaj a prenájom bytov, domov a pozemkov na Slovensku. Inzercia zdarma na Topbyt.sk.",
         },
         {
           property: "og:image",
@@ -45,7 +45,7 @@ export const useSEO = () => {
         },
         {
           property: "og:site_name",
-          content: "Tralo",
+          content: "Topbyt",
         },
         {
           name: "twitter:card",
@@ -54,12 +54,12 @@ export const useSEO = () => {
         {
           name: "twitter:title",
           content:
-            "Tralo - Bezplatná inzercia na Slovensku | Predaj a kúpa nehnuteľností online",
+            "Topbyt – Nehnuteľnosti na Slovensku | Predaj a prenájom bytov a domov",
         },
         {
           name: "twitter:description",
           content:
-            "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Tralo.sk. Tisíce inzerátov z celého Slovenska.",
+            "Predaj a prenájom bytov, domov a pozemkov na Slovensku. Inzercia zdarma na Topbyt.sk.",
         },
         {
           name: "twitter:image",
@@ -77,21 +77,21 @@ export const useSEO = () => {
 
   // Set ads listing SEO
   const setAdsListingSEO = (category?: string, region?: string) => {
-    let title = "Všetky inzeráty - Tralo";
+    let title = "Všetky inzeráty - Topbyt";
     let description =
-      "Prehliadajte všetky inzeráty na Tralo. Nájdite to, čo hľadáte.";
+      "Prehliadajte všetky inzeráty na Topbyt. Nájdite to, čo hľadáte.";
     let url = `${baseUrl}/ads`;
 
     if (category && region) {
-      title = `${category} v ${region} - Inzeráty - Tralo`;
-      description = `Nájdite ${category} v ${region}. Aktuálne inzeráty na Tralo.`;
+      title = `${category} v ${region} - Inzeráty - Topbyt`;
+      description = `Nájdite ${category} v ${region}. Aktuálne inzeráty na Topbyt.`;
       url = `${baseUrl}/ads?category=${category}&region=${region}`;
     } else if (category) {
-      title = `${category} - Inzeráty - Tralo`;
+      title = `${category} - Inzeráty - Topbyt`;
       description = `Všetky inzeráty v kategórii ${category}. Nájdite to, čo hľadáte.`;
       url = `${baseUrl}/ads?category=${category}`;
     } else if (region) {
-      title = `Inzeráty v ${region} - Tralo`;
+      title = `Inzeráty v ${region} - Topbyt`;
       description = `Všetky inzeráty v regióne ${region}. Miestne ponuky a služby.`;
       url = `${baseUrl}/ads?region=${region}`;
     }
@@ -129,11 +129,11 @@ export const useSEO = () => {
   const setAdSEO = (ad: any) => {
     const title = `${ad.title} - ${
       ad.price ? `${ad.price}€` : "Cena dohodou"
-    } - Tralo`;
+    } - Topbyt`;
     const description = ad.description
       ? ad.description.substring(0, 160) +
         (ad.description.length > 160 ? "..." : "")
-      : `${ad.title} - Pozrite si tento inzerát na Tralo.`;
+      : `${ad.title} - Pozrite si tento inzerát na Topbyt.`;
     const url = `${baseUrl}/ads/${ad.id}`;
     const image = ad.images?.[0] || `${baseUrl}/og-image.jpg`;
 
@@ -180,7 +180,7 @@ export const useSEO = () => {
     pageDescription: string,
     slug: string
   ) => {
-    const title = `${pageTitle} - Tralo`;
+    const title = `${pageTitle} - Topbyt`;
     const url = `${baseUrl}/legal/${slug}`;
 
     useHead({
@@ -218,8 +218,8 @@ export const useSEO = () => {
 
   // Set category page SEO
   const setCategorySEO = (category: any) => {
-    const title = `${category.name} - Kategórie - Tralo`;
-    const description = `Všetky inzeráty v kategórii ${category.name}. Nájdite ${category.name} na Tralo.`;
+    const title = `${category.name} - Kategórie - Topbyt`;
+    const description = `Všetky inzeráty v kategórii ${category.name}. Nájdite ${category.name} na Topbyt.`;
     const url = `${baseUrl}/categories/${category.slug}`;
 
     useHead({
@@ -258,11 +258,11 @@ export const useSEO = () => {
   ) => {
     const title = `${ad.title} - ${
       ad.price ? `${ad.price}€` : "Cena dohodou"
-    } - Tralo`;
+    } - Topbyt`;
     const description = ad.description
       ? ad.description.substring(0, 160) +
         (ad.description.length > 160 ? "..." : "")
-      : `${ad.title} - Pozrite si tento inzerát na Tralo.`;
+      : `${ad.title} - Pozrite si tento inzerát na Topbyt.`;
     const url = `${baseUrl}/ads/${ad.id}`;
     const image = ad.images?.[0] || `${baseUrl}/og-image.jpg`;
 
@@ -316,7 +316,7 @@ export const useSEO = () => {
         },
         {
           name: "keywords",
-          content: `${ad.category}, ${ad.location}, ${ad.title}, predaj, kúpa, inzerát, Tralo`,
+          content: `${ad.category}, ${ad.location}, ${ad.title}, predaj, kúpa, inzerát, Topbyt`,
         },
         {
           property: "og:title",
@@ -340,7 +340,7 @@ export const useSEO = () => {
         },
         {
           property: "og:site_name",
-          content: "Tralo",
+          content: "Topbyt",
         },
         {
           property: "product:price:amount",
@@ -393,12 +393,12 @@ export const useSEO = () => {
   // Property listing SEO
   const setPropertyListingSEO = () => {
     useHead({
-      title: "Nehnuteľnosti na Slovensku - Predaj a prenájom | Tralo.sk",
+      title: "Nehnuteľnosti na Slovensku - Predaj a prenájom | Topbyt.sk",
       meta: [
         {
           name: "description",
           content:
-            "Nájdite si ideálnu nehnuteľnosť na Slovensku. Byty, domy, pozemky a komerčné nehnuteľnosti na predaj a prenájom. Bezplatné inzeráty na Tralo.sk.",
+            "Nájdite si ideálnu nehnuteľnosť na Slovensku. Byty, domy, pozemky a komerčné nehnuteľnosti na predaj a prenájom. Bezplatné inzeráty na Topbyt.sk.",
         },
         {
           name: "keywords",
@@ -411,7 +411,7 @@ export const useSEO = () => {
 
   // Property detail SEO
   const setPropertyDetailSEO = (property: any) => {
-    const title = `${property.title} - ${property.price}€ | Tralo.sk`;
+    const title = `${property.title} - ${property.price}€ | Topbyt.sk`;
     const description = `${property.title} v lokalite ${
       property.city || property.location || "neznáma lokalita"
     }. Plocha: ${property.area_total || "N/A"}m². ${(
@@ -436,7 +436,7 @@ export const useSEO = () => {
   // Create property SEO
   const setCreatePropertySEO = () => {
     useHead({
-      title: "Pridať nehnuteľnosť - Bezplatne | Tralo.sk",
+      title: "Pridať nehnuteľnosť - Bezplatne | Topbyt.sk",
       meta: [
         {
           name: "description",

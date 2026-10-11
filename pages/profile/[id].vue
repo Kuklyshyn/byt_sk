@@ -194,7 +194,7 @@
           <NuxtLink
             v-for="ad in userAds"
             :key="ad.id"
-            :to="`/ads/${ad.id}`"
+            :to="`/properties/${ad.id}`"
             class="bg-white border border-gray-200 rounded-lg overflow-hidden hover:shadow-lg transition-shadow"
           >
             <!-- Ad image placeholder -->
@@ -242,7 +242,7 @@
                     d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
                   />
                 </svg>
-                {{ ad.location }}
+                {{ ad.city }}
               </div>
               <div class="text-xs text-gray-400 mt-2">
                 {{ formatDate(ad.created_at) }}
@@ -303,10 +303,10 @@ const loadUserAds = async () => {
     adsLoading.value = true;
 
     const { data, error: adsError } = await supabase
-      .from("ads")
+      .from("properties")
       .select("*")
       .eq("user_id", profileId)
-      .eq("status", "ACTIVE")
+      .eq("status", "active")
       .order("created_at", { ascending: false })
       .limit(12);
 

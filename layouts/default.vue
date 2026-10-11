@@ -64,7 +64,8 @@
 <script setup lang="ts">
 // Default layout with header, footer and authentication modal
 
-const showCookieBanner = ref(true); // Always show for testing
+// Hidden until the client confirms there is no stored consent (no flash for returning visitors)
+const showCookieBanner = ref(false);
 
 // Cookie consent handlers
 

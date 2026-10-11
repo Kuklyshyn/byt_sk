@@ -1,6 +1,8 @@
 // Real Estate management composable
 // Provides CRUD operations for real estate properties with Supabase integration
 
+// PropertyErrorType is an enum used as a runtime value, so it must not be a type-only import
+import { PropertyErrorType } from "~/types";
 import type {
   RealEstateProperty,
   CreatePropertyData,
@@ -12,7 +14,6 @@ import type {
   ValidationResult,
   ValidationError,
   PropertyError,
-  PropertyErrorType,
   ErrorContext,
   DatabaseErrorCode,
   NetworkErrorCode,

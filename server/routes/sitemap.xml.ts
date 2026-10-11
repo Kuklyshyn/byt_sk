@@ -1,88 +1,96 @@
-// Alternative sitemap route
+// Single sitemap for the whole site: static pages, blog posts and active listings.
 import { createClient } from "@supabase/supabase-js";
+import { blogPosts } from "~/data/blog-posts";
+
+interface SitemapEntry {
+  url: string;
+  changefreq: string;
+  priority: number;
+  lastmod?: string;
+}
+
+const escapeXml = (value: string) =>
+  value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
-  const baseUrl = "https://www.topbyt.sk";
+  const baseUrl = config.public.siteUrl;
+  const now = new Date().toISOString();
 
-  // Static routes
-  const staticRoutes = [
+  const entries: SitemapEntry[] = [
     { url: "/", changefreq: "daily", priority: 1.0 },
     { url: "/properties", changefreq: "hourly", priority: 0.9 },
-    { url: "/legal/ochrana-sukromia", changefreq: "monthly", priority: 0.3 },
+    { url: "/hypotecna-kalkulacka", changefreq: "monthly", priority: 0.8 },
+    { url: "/ukrajinci", changefreq: "monthly", priority: 0.8 },
+    { url: "/blog", changefreq: "daily", priority: 0.8 },
+    { url: "/categories", changefreq: "weekly", priority: 0.6 },
+    { url: "/regions", changefreq: "monthly", priority: 0.5 },
+    { url: "/legal/kontakt", changefreq: "monthly", priority: 0.4 },
     { url: "/legal/pomoc", changefreq: "monthly", priority: 0.4 },
-    { url: "/legal/kontakt", changefreq: "monthly", priority: 0.5 },
     { url: "/legal/pravidla", changefreq: "monthly", priority: 0.3 },
-    {
-      url: "/legal/podmienky-pouzivania",
-      changefreq: "monthly",
-      priority: 0.3,
-    },
-    {
-      url: "/legal/zasady-ochrany-sukromia",
-      changefreq: "monthly",
-      priority: 0.3,
-    },
+    { url: "/legal/ochrana-sukromia", changefreq: "monthly", priority: 0.3 },
+    { url: "/legal/podmienky-pouzivania", changefreq: "monthly", priority: 0.3 },
+    { url: "/legal/zasady-ochrany-sukromia", changefreq: "monthly", priority: 0.3 },
     { url: "/legal/cookies", changefreq: "monthly", priority: 0.3 },
   ];
 
-  const dynamicRoutes: any[] = [];
+  for (const post of blogPosts.filter((p) => p.status === "published")) {
+    entries.push({
+      url: `/blog/${post.slug}`,
+      changefreq: "monthly",
+      priority: 0.7,
+      lastmod: post.updatedAt || post.publishedAt,
+    });
+  }
 
+  // Active listings – the sitemap still works with static pages if the database is unreachable
   try {
-    // Create Supabase client
     const supabaseUrl = config.supabaseUrl || config.public.supabaseUrl;
     const supabaseKey = config.supabaseAnonKey || config.public.supabaseAnonKey;
 
     if (supabaseUrl && supabaseKey) {
       const supabase = createClient(supabaseUrl, supabaseKey);
-
-      // Get all ads first to debug
-      const { data: allAds, error: allError } = await supabase
-        .from("ads")
-        .select("id, status, updated_at")
-        .limit(5);
-
-      // Get active ads
-      const { data: ads, error: adsError } = await supabase
-        .from("ads")
+      const { data } = await supabase
+        .from("properties")
         .select("id, updated_at")
-        .eq("status", "ACTIVE");
+        .eq("status", "active")
+        .order("updated_at", { ascending: false })
+        .limit(5000);
 
-      if (ads && ads.length > 0) {
-        ads.forEach((ad: any) => {
-          dynamicRoutes.push({
-            url: `/ads/${ad.id}`,
-            changefreq: "daily",
-            priority: 0.6,
-            lastmod: ad.updated_at,
-          });
+      for (const row of data ?? []) {
+        entries.push({
+          url: `/properties/${row.id}`,
+          changefreq: "weekly",
+          priority: 0.6,
+          lastmod: row.updated_at,
         });
       }
     }
-  } catch (error) {
-    console.error("Sitemap Route: Error:", error);
+  } catch {
+    // keep static entries
   }
 
-  const allRoutes = [...staticRoutes, ...dynamicRoutes];
-
-  // Generate XML
-  const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allRoutes
-  .map(
-    (route) => `  <url>
-    <loc>${baseUrl}${route.url}</loc>
-    <lastmod>${route.lastmod || new Date().toISOString()}</lastmod>
-    <changefreq>${route.changefreq}</changefreq>
-    <priority>${route.priority}</priority>
+  const body = entries
+    .map(
+      (entry) => `  <url>
+    <loc>${escapeXml(baseUrl + entry.url)}</loc>
+    <lastmod>${new Date(entry.lastmod || now).toISOString()}</lastmod>
+    <changefreq>${entry.changefreq}</changefreq>
+    <priority>${entry.priority.toFixed(1)}</priority>
   </url>`
-  )
-  .join("\n")}
+    )
+    .join("\n");
+
+  setHeader(event, "Content-Type", "application/xml; charset=utf-8");
+  setHeader(event, "Cache-Control", "public, max-age=3600, s-maxage=3600");
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${body}
 </urlset>`;
-
-  // Set headers
-  setHeader(event, "Content-Type", "application/xml");
-  setHeader(event, "Cache-Control", "max-age=3600");
-
-  return sitemap;
 });

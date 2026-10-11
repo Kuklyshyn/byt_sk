@@ -3,7 +3,7 @@
 
 export const useStructuredData = () => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://tralo.sk";
+  const baseUrl = config.public.siteUrl || "https://www.topbyt.sk";
 
   // Organization schema for homepage
   const setOrganizationSchema = () => {
@@ -21,13 +21,13 @@ export const useStructuredData = () => {
             logo: `${baseUrl}/logo.png`,
             sameAs: [
               // Add social media links when available
-              // 'https://www.facebook.com/tralo',
-              // 'https://www.instagram.com/tralo'
+              // 'https://www.facebook.com/topbyt',
+              // 'https://www.instagram.com/topbyt'
             ],
             contactPoint: {
               "@type": "ContactPoint",
               contactType: "customer service",
-              email: "info@tralo.sk",
+              email: "support@topbyt.sk",
               availableLanguage: "Slovak",
             },
             address: {
@@ -188,7 +188,7 @@ export const useStructuredData = () => {
               "Bezplatná inzercia na Slovensku. Predaj a kúpa nehnuteľností online. Inzeráty zdarma – Topbyt.sk",
             url: baseUrl,
             telephone: "+421-XXX-XXX-XXX", // Replace with actual phone
-            email: "info@tralo.sk",
+            email: "support@topbyt.sk",
             address: {
               "@type": "PostalAddress",
               addressCountry: "SK",

@@ -1,15 +1,33 @@
 <template>
-  <div class="min-h-screen bg-gray-50">
-    <div class="container mx-auto px-4 py-8">
-      <div class="max-w-4xl mx-auto bg-white rounded-lg shadow-sm p-8">
-        <h1 class="text-3xl font-bold text-gray-900 mb-6">Krajiny</h1>
+  <div class="bg-gray-50 py-8">
+    <div class="container mx-auto px-4">
+      <div class="max-w-5xl mx-auto bg-white rounded-lg shadow-sm p-8">
+        <h1 class="text-3xl font-bold text-gray-900 mb-2">
+          Nehnuteľnosti podľa lokality
+        </h1>
+        <p class="text-gray-600 mb-8">
+          Vyberte mesto alebo mestskú časť a zobrazte aktuálne ponuky.
+        </p>
 
-        <div class="prose prose-lg max-w-none">
-          <ul>
-            <li v-for="(city, index) in slovakCities" :key="index">
+        <div class="columns-1 sm:columns-2 lg:columns-3 gap-8">
+          <div v-for="[city, districts] in groups" :key="city" class="mb-4 break-inside-avoid">
+            <NuxtLink
+              :to="{ path: '/properties', query: { location: city } }"
+              class="font-semibold text-gray-900 hover:text-orange-500"
+            >
               {{ city }}
-            </li>
-          </ul>
+            </NuxtLink>
+            <ul v-if="districts.length" class="mt-1 space-y-0.5">
+              <li v-for="district in districts" :key="district">
+                <NuxtLink
+                  :to="{ path: '/properties', query: { location: district } }"
+                  class="text-sm text-gray-600 hover:text-orange-500"
+                >
+                  {{ district.split(" - ").slice(1).join(" - ") }}
+                </NuxtLink>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
@@ -17,13 +35,7 @@
 </template>
 
 <script setup lang="ts">
-// Privacy protection policy page
-definePageMeta({
-  title: "Krajiny - Topbyt",
-  description: "Krajiny na Topbyt",
-});
-
-// Slovak cities data organized by regions
+// Slovak cities and city districts
 const slovakCities = [
   "Bratislava",
   "Bratislava - Staré Mesto",
@@ -306,22 +318,21 @@ const slovakCities = [
   "Košice - Košické Olšany",
 ];
 
-const descriptionSEO = computed(() => {
-  return slovakCities
-    .map(
-      (city) =>
-        `Krajiny na Topbyt: predaj a kúpa, kúpiť, predať, ${city}. Predaj v ${city}. Kúpiť v ${city}. Predaj v ${city}. Kúpiť v ${city}.`
-    )
-    .join(", ");
+// Group "Bratislava - Petržalka" style entries under their main city
+const groups = computed(() => {
+  const map = new Map<string, string[]>();
+  for (const name of new Set(slovakCities)) {
+    const [main] = name.split(" - ");
+    const list = map.get(main) ?? [];
+    if (name !== main) list.push(name);
+    map.set(main, list);
+  }
+  return [...map.entries()].sort((a, b) => a[0].localeCompare(b[0], "sk"));
 });
 
-useHead({
-  title: "Krajiny - Topbyt",
-  meta: [
-    {
-      name: "description",
-      content: descriptionSEO.value,
-    },
-  ],
+useSeoMeta({
+  title: "Nehnuteľnosti podľa miest a lokalít | Topbyt",
+  description:
+    "Nájdite byty, domy a pozemky podľa mesta – Bratislava, Košice, Trnava, Žilina a ďalšie lokality na Slovensku.",
 });
 </script>

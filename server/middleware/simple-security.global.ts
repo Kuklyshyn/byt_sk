@@ -12,7 +12,8 @@ export default defineEventHandler(async (event) => {
   const origin = getHeader(event, "origin");
   const allowedOrigins = [
     "http://localhost:3000",
-    "https://your-domain.com", // Replace with your actual domain
+    "https://www.topbyt.sk",
+    "https://topbyt.sk",
   ];
 
   if (origin && allowedOrigins.includes(origin)) {

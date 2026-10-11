@@ -8,7 +8,7 @@
           <img
             src="~/assets/images/main-logo-black.svg"
             alt="Topbyt logo"
-            class="w-12 h-12"
+            class="h-9 w-auto"
           />
           <span class="text-xl font-bold text-primary-teal hidden sm:block">
             Topbyt
@@ -48,7 +48,7 @@
         </div>
 
         <!-- Right side actions -->
-        <div class="flex items-center space-x-4">
+        <div class="flex items-center space-x-1 sm:space-x-4">
           <!-- Mobile search button -->
           <button
             type="button"
@@ -73,7 +73,7 @@
           <!-- Add listing button -->
           <NuxtLink
             v-if="isAuthenticated"
-            to="/create-ad"
+            to="/create-property"
             class="hidden sm:flex items-center space-x-2 bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition-colors"
           >
             <svg
@@ -95,7 +95,7 @@
           <!-- Mobile add button -->
           <NuxtLink
             v-if="isAuthenticated"
-            to="/create-ad"
+            to="/create-property"
             class="sm:hidden p-2 bg-orange-500 hover:bg-orange-600 text-white rounded-lg transition-colors"
           >
             <svg
@@ -175,13 +175,13 @@
           <div v-else class="flex items-center space-x-2">
             <NuxtLink
               to="/auth/login"
-              class="text-gray-700 hover:text-orange-500 px-3 py-2 rounded-lg font-medium transition-colors text-sm"
+              class="text-gray-700 hover:text-orange-500 px-2 sm:px-3 py-2 rounded-lg font-medium transition-colors text-sm whitespace-nowrap"
             >
               Prihlásiť sa
             </NuxtLink>
             <NuxtLink
               to="/auth/register"
-              class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg font-medium transition-colors text-sm"
+              class="bg-orange-500 hover:bg-orange-600 text-white px-3 sm:px-4 py-2 rounded-lg font-medium transition-colors text-sm whitespace-nowrap"
             >
               Registrácia
             </NuxtLink>
@@ -209,6 +209,27 @@
           </button>
         </div>
       </div>
+
+      <!-- Main navigation (desktop) -->
+      <nav
+        class="hidden md:flex items-center space-x-6 pb-2 text-sm"
+        aria-label="Hlavná navigácia"
+      >
+        <NuxtLink
+          v-for="item in mainNav"
+          :key="item.to"
+          :to="item.to"
+          :lang="item.lang"
+          class="py-1 font-medium transition-colors border-b-2"
+          :class="
+            isActiveNav(item.to)
+              ? 'text-orange-500 border-orange-500'
+              : 'text-gray-700 border-transparent hover:text-orange-500'
+          "
+        >
+          {{ item.label }}
+        </NuxtLink>
+      </nav>
 
       <!-- Mobile search bar -->
       <div v-if="showMobileSearch" class="md:hidden pb-4">
@@ -249,11 +270,14 @@
       >
         <nav class="space-y-2">
           <NuxtLink
-            to="/"
+            v-for="item in mainNav"
+            :key="item.to"
+            :to="item.to"
+            :lang="item.lang"
             class="block px-4 py-2 text-gray-700 hover:text-orange-500 hover:bg-gray-50 rounded-lg transition-colors"
             @click="showMobileMenu = false"
           >
-            Všetky inzeráty
+            {{ item.label }}
           </NuxtLink>
 
           <template v-if="isAuthenticated">
@@ -272,7 +296,7 @@
               Správy
             </NuxtLink>
             <NuxtLink
-              to="/create-ad"
+              to="/create-property"
               class="block px-4 py-2 text-orange-500 font-medium hover:bg-orange-50 rounded-lg transition-colors"
               @click="showMobileMenu = false"
             >
@@ -430,7 +454,7 @@ const subscribeToMessages = async () => {
 };
 // Computed placeholder with fallback
 const searchPlaceholder = computed(() => {
-  return "Hľadajte inzeráty... (napr. iPhone, auto, byt)";
+  return "Hľadajte nehnuteľnosti… (napr. 3-izbový byt Bratislava)";
 });
 
 // Alternative way to get user
@@ -446,6 +470,17 @@ watch(unreadCount, (newCount) => {
   // Unread count updated
 });
 
+// Main navigation shared by the desktop bar and the mobile menu
+const mainNav: { to: string; label: string; lang?: string }[] = [
+  { to: "/properties", label: "Nehnuteľnosti" },
+  { to: "/hypotecna-kalkulacka", label: "Hypotekárna kalkulačka" },
+  { to: "/blog", label: "Blog" },
+  { to: "/ukrajinci", label: "🇺🇦 Для українців", lang: "uk" },
+];
+
+const isActiveNav = (to: string) =>
+  route.path === to || route.path.startsWith(`${to}/`);
+
 // Component state
 const searchQuery = ref("");
 const showMobileSearch = ref(false);
@@ -455,7 +490,7 @@ const showMobileMenu = ref(false);
 const handleSearch = () => {
   if (searchQuery.value.trim()) {
     router.push({
-      path: "/",
+      path: "/properties",
       query: { q: searchQuery.value.trim() },
     });
     showMobileSearch.value = false;

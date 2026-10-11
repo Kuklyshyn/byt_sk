@@ -5,7 +5,7 @@ import type { BlogPost } from "~/types/blog";
 
 export const useBlogSEO = () => {
   const config = useRuntimeConfig();
-  const baseUrl = config.public.baseUrl || "https://topbyt.sk";
+  const baseUrl = config.public.siteUrl || "https://www.topbyt.sk";
 
   // Set blog listing page SEO
   const setBlogListingSEO = (tag?: string) => {
@@ -22,7 +22,7 @@ export const useBlogSEO = () => {
       "investície",
       "trh",
     ];
-    let image = `${baseUrl}/blog/og-blog.jpg`;
+    let image = `${baseUrl}/blog-og.jpg`;
 
     if (tag) {
       title = `${tag} - Blog Topbyt | Články o nehnuteľnostiach`;
@@ -182,7 +182,7 @@ export const useBlogSEO = () => {
     const title = post.seo.metaTitle || `${post.title} | Topbyt Blog`;
     const description = post.seo.metaDescription || post.excerpt;
     const url = `${baseUrl}/blog/${post.slug}`;
-    const image = post.featuredImage || `${baseUrl}/blog/og-blog.jpg`;
+    const image = post.featuredImage || `${baseUrl}/blog-og.jpg`;
     const keywords = post.seo.keywords || post.tags;
     const wordCount = post.content.split(/\s+/).length;
     const readingTime = Math.ceil(wordCount / 200); // Assuming 200 words per minute
@@ -471,7 +471,7 @@ export const useBlogSEO = () => {
   const generateBlogPostMetaTags = (post: BlogPost) => {
     const title = post.seo.metaTitle || `${post.title} | Topbyt Blog`;
     const description = post.seo.metaDescription || post.excerpt;
-    const image = post.featuredImage || `${baseUrl}/blog/og-blog.jpg`;
+    const image = post.featuredImage || `${baseUrl}/blog-og.jpg`;
     const url = `${baseUrl}/blog/${post.slug}`;
 
     return {

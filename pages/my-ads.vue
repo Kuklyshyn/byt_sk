@@ -34,7 +34,7 @@
             Správy
           </NuxtLink>
           <NuxtLink
-            to="/create-ad"
+            to="/create-property"
             class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-lg font-medium transition-colors flex items-center"
           >
             <svg
@@ -593,7 +593,7 @@
         </p>
         <NuxtLink
           v-if="!searchQuery && !statusFilter"
-          to="/create-ad"
+          to="/create-property"
           class="inline-flex items-center px-6 py-3 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
         >
           <svg

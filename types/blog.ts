@@ -9,6 +9,8 @@ export interface BlogPost {
   updatedAt?: string;
   tags: string[];
   featuredImage?: string;
+  /** Content language, defaults to Slovak */
+  lang?: "sk" | "uk";
   seo: BlogPostSEO;
   status: "published" | "draft";
 }

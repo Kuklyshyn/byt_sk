@@ -22,6 +22,44 @@ export default defineNuxtConfig({
   // Enable SSR
   ssr: true,
 
+  // Default <head> rendered on the server for every page.
+  // Individual pages override title/description/canonical via useSeoMeta/useHead.
+  app: {
+    head: {
+      htmlAttrs: { lang: "sk" },
+      title: "Topbyt – nehnuteľnosti na Slovensku",
+      meta: [
+        { charset: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        {
+          name: "description",
+          content:
+            "Topbyt.sk – predaj a prenájom bytov, domov a pozemkov na Slovensku. Inzercia zdarma, hypotekárna kalkulačka a blog o bývaní.",
+        },
+        { name: "theme-color", content: "#002f34" },
+        { property: "og:site_name", content: "Topbyt" },
+        { property: "og:locale", content: "sk_SK" },
+        { property: "og:type", content: "website" },
+        {
+          property: "og:image",
+          content: "https://www.topbyt.sk/og-image.jpg",
+        },
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+      link: [
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
+        { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
+      ],
+    },
+  },
+
+  // Legacy URLs (the old "ads" model was replaced by "properties")
+  routeRules: {
+    "/ads": { redirect: { to: "/properties", statusCode: 301 } },
+    "/ads/**": { redirect: { to: "/properties", statusCode: 301 } },
+    "/create-ad": { redirect: { to: "/create-property", statusCode: 301 } },
+  },
+
   // Modules
   modules: [
     "@nuxtjs/supabase",
@@ -38,25 +76,10 @@ export default defineNuxtConfig({
   supabase: {
     url: process.env.SUPABASE_URL,
     key: process.env.SUPABASE_ANON_KEY,
-    redirectOptions: {
-      login: "/auth/login",
-      callback: "/auth/callback",
-      exclude: [
-        "/",
-        "/hello",
-        "/test",
-        "/simple",
-        "/basic",
-        "/ads",
-        "/blog",
-        "/blog/**",
-        "/ads/**",
-        "/properties",
-        "/properties/**",
-        "/legal/**",
-        "/auth/**",
-      ],
-    },
+    // Route protection is done per page with the "auth" middleware (middleware/auth.ts).
+    // The module-level redirect sent guests to /login for *every* unlisted URL, including
+    // /robots.txt, new public pages and 404s.
+    redirect: false,
     cookieOptions: {
       maxAge: 60 * 60 * 8, // 8 hours
       sameSite: "lax",
@@ -75,12 +98,14 @@ export default defineNuxtConfig({
     resendApiKey: process.env.RESEND_API_KEY,
     supabaseUrl: process.env.SUPABASE_URL,
     supabaseAnonKey: process.env.SUPABASE_ANON_KEY,
-    baseUrl: process.env.BASE_URL || "https://topbyt.sk",
+    baseUrl: process.env.BASE_URL || "https://www.topbyt.sk",
     // Public keys (exposed to client-side)
     public: {
       supabaseUrl: process.env.SUPABASE_URL,
       supabaseAnonKey: process.env.SUPABASE_ANON_KEY,
-      baseUrl: process.env.BASE_URL || "https://topbyt.sk",
+      baseUrl: process.env.BASE_URL || "https://www.topbyt.sk",
+      // Canonical origin used for SEO tags, sitemap and structured data
+      siteUrl: process.env.SITE_URL || "https://www.topbyt.sk",
     },
   },
 });

@@ -1,4 +1,5 @@
 import type { BlogPost } from "~/types/blog";
+import { extraBlogPosts } from "~/data/blog-posts-extra";
 
 // Enhanced blog post data validation with error recovery
 const validateBlogPostData = (posts: BlogPost[]): BlogPost[] => {
@@ -548,7 +549,7 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
         "Kompletný prehľad zmien v dani z nehnuteľností na Slovensku od roku 2025. Všetky novinky a praktické rady.",
       keywords: ["dane", "nehnuteľnosti", "2025", "slovensko", "legislatíva"],
     },
-    status: "published",
+    status: "draft",
   },
   {
     id: "7",
@@ -556,7 +557,26 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
     title: "Ekologické bývanie: Prečo je zelená budúcnosť nehnuteľností?",
     excerpt:
       "Trvalo udržateľné riešenia v bývaní sú viac než trend - sú nevyhnutnosťou. Pozrite sa na najnovšie technológie.",
-    content: `# Ekologické bývanie: Prečo je zelená budúcnosť nehnuteľností?...`,
+    content: `Energeticky úsporné bývanie prestalo byť módnym slovom. Ceny energií a tlak na kvalitu budov spôsobili, že pri kúpe či rekonštrukcii sa čoraz viac pozerá na prevádzkové náklady, nielen na cenu za meter štvorcový.
+
+## Prečo sa zelené bývanie oplatí
+
+Náklady na vykurovanie a ohrev vody tvoria veľkú časť mesačných výdavkov domácnosti. Dobre zaizolovaný dom s modernou technikou ich dokáže výrazne znížiť, a zároveň sa lepšie predáva alebo prenajíma.
+
+## Na čo sa pozrieť pri kúpe
+
+- **Energetický certifikát** – informuje o energetickej náročnosti budovy a pri predaji alebo prenájme budovy zvyčajne vyžaduje zákon.
+- **Zateplenie a okná** – najväčšie tepelné straty sú cez fasádu, strechu a okná.
+- **Zdroj tepla** – plynový kotol, tepelné čerpadlo, centrálne zásobovanie alebo kotol na biomasu majú rozdielne prevádzkové náklady.
+- **Vetranie** – v dobre utesnenom dome pomáha rekuperácia, ktorá obmedzuje straty tepla.
+
+## Čo môžete zlepšiť aj v existujúcom byte alebo dome
+
+Začnite lacnejšími opatreniami: tesnenie okien, termostatické hlavice, výmena svetiel za LED. Pri väčšej rekonštrukcii zvážte zateplenie, výmenu okien, tepelné čerpadlo alebo fotovoltiku. Pred investíciou si nechajte vypracovať ponuky a overte, či na dané opatrenia aktuálne existuje štátna alebo regionálna podpora.
+
+## Na záver
+
+Zelené bývanie je predovšetkým o nižších účtoch a komforte. Pri výbere nehnuteľnosti si v inzeráte všímajte rok výstavby, energetickú triedu a stav zateplenia. Ponuky nájdete v [katalógu nehnuteľností](/properties).`,
     author: "Topbyt Team",
     publishedAt: "2025-01-25T11:00:00Z",
     tags: ["ekológia", "technológie", "úspory", "bydlenie", "2025"],
@@ -588,7 +608,7 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
         "Analýza regionálnych trhov nehnuteľností na Slovensku v roku 2025. Ktoré regióny rastú najrýchlejšie?",
       keywords: ["regióny", "ceny", "rast", "investície", "slovensko"],
     },
-    status: "published",
+    status: "draft",
   },
   {
     id: "9",
@@ -596,7 +616,31 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
     title: "Ako si môžu mladí ľudia dovoliť vlastné bývanie v roku 2025?",
     excerpt:
       "Náročný trh nehnuteľností neodrádza mladých ľudí od sna o vlastný domov. Pozrite si moderné riešenia.",
-    content: `# Ako si môžu mladí ľudia dovoliť vlastné bývanie v roku 2025?...`,
+    content: `Prvé vlastné bývanie je pre mnohých mladých ľudí veľká výzva. Ceny sú vysoké, úvery náročné a rodinný rozpočet bez rezervy. Dá sa to však zvládnuť, ak postupujete plánovane.
+
+## 1. Zistite, koľko si môžete dovoliť
+
+Začnite od mesačnej splátky, nie od ceny bytu. Splátka by nemala ohroziť rozpočet ani pri vyššom úroku po skončení fixácie. V [hypotekárnej kalkulačke](/hypotecna-kalkulacka) si vyskúšajte rôzne ceny, vlastné zdroje aj úrokové sadzby.
+
+## 2. Našetrite vlastné zdroje
+
+Banky bežne financujú do 80 % hodnoty nehnuteľnosti, preto sa oplatí našetriť aspoň 20 % ceny a k tomu rezervu na poplatky, poistenie a zariadenie. Pravidelné automatické sporenie je často efektívnejšie než jednorazové úsilie.
+
+## 3. Zvážte dvojicu alebo rodinnú pomoc
+
+Kúpa na dvoch žiadateľov zvyšuje bonitu a rozdeľuje záťaž. Pomoc rodiny (darovanie časti vlastných zdrojov, ručenie) môže otvoriť dvere k lepším podmienkam, ale vždy ju ošetrite písomne.
+
+## 4. Prispôsobte očakávania
+
+- Menší byt alebo iná lokalita môžu znamenať výrazne nižšiu splátku.
+- Staršiu nehnuteľnosť s nutnou rekonštrukciou počítajte vrátane nákladov na opravy.
+- Pri prenájme pred kúpou zistite, či je cena splátky porovnateľná s nájmom.
+
+## 5. Overte si podporu pre mladých
+
+Podmienky štátnej podpory a špeciálnych produktov pre mladých sa menia, preto ich vždy overte na stránkach bánk a ministerstiev a porovnajte viacero ponúk.
+
+Keď budete mať jasno, pozrite si aktuálne [byty na predaj](/properties?property_type=apartment).`,
     author: "Topbyt Team",
     publishedAt: "2025-02-05T14:00:00Z",
     tags: ["mladí", "bydlenie", "hypotéky", "programy", "stratégie"],
@@ -616,7 +660,28 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
     title: "Inteligentné domovy: Budúcnosť bývania je už tu",
     excerpt:
       "AI asistenti, automatizácia a IoT zmenili bývanie na Slovensku. Zistite, čo ponúka moderný inteligentný domov.",
-    content: `# Inteligentné domovy: Budúcnosť bývania je už tu...`,
+    content: `Inteligentná domácnosť už nie je len pre technologických nadšencov. Jednoduché zariadenia dokážu ušetriť energiu, zvýšiť bezpečnosť a zlepšiť komfort aj v bežnom byte.
+
+## Čo patrí do smart domu
+
+- **Vykurovanie** – chytré termostaty a hlavice znižujú teplotu, keď nie ste doma.
+- **Osvetlenie** – automatické scény, časovače a senzory pohybu.
+- **Bezpečnosť** – kamery, dverné zvončeky, senzory otvorenia okien a dverí.
+- **Spotreba** – merače elektriny a vody ukážu, kde unikajú peniaze.
+
+## Ako začať
+
+Zvoľte jeden problém, ktorý chcete vyriešiť (napríklad vysoké účty za kúrenie), a začnite jedným zariadením. Najprv sa uistite, že vybraný systém funguje cez štandardné protokoly a nezostane závislý od jedného výrobcu.
+
+## Čo si strážiť
+
+- Zabezpečenie siete a silné heslá, vrátane aktualizácií zariadení.
+- Ochranu súkromia pri kamerách a hlasových asistentoch.
+- Fungovanie základných funkcií aj pri výpadku internetu.
+
+## Vplyv na hodnotu nehnuteľnosti
+
+Príprava rozvodov a kvalitná elektroinštalácia sa pri novostavbe či rekonštrukcii oplatia vždy. Samotné gadgety hodnotu bytu výrazne nezvýšia, ale môžu byť pre kupujúceho pekným bonusom.`,
     author: "Topbyt Team",
     publishedAt: "2025-02-10T16:00:00Z",
     tags: [
@@ -648,7 +713,26 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
     title: "Rekreačné nehnuteľnosti: Zlatá baňa alebo bublina?",
     excerpt:
       "Trh s rekreačnými nehnuteľnosťami na Slovensku zažíva nebývalý boom. Je to dobrá investícia alebo riziko?",
-    content: `# Rekreačné nehnuteľnosti: Zlatá baňa alebo bublina?...`,
+    content: `Chata alebo apartmán v horách či pri vode je pre mnohých splnený sen. Investícia do rekreačnej nehnuteľnosti ale prináša aj povinnosti, ktoré sa pri nákupe ľahko podcenia.
+
+## Pre koho je rekreačná nehnuteľnosť
+
+Ak ju budete využívať sami, rátajte s menšou návratnosťou, ale veľkým úžitkom z pobytu. Ak ju chcete prenajímať, počítajte s obsadenosťou, sezónnosťou a prácou navyše.
+
+## Na čo myslieť pred kúpou
+
+- **Lokalita a sezónnosť** – letná alebo zimná sezóna, dostupnosť cez celý rok.
+- **Právny stav** – overte list vlastníctva, stavebné povolenia a prístupovú cestu.
+- **Prevádzkové náklady** – kúrenie, voda, odvoz odpadu, údržba, daň z nehnuteľností a poistenie.
+- **Obmedzenia** – niektoré obce majú pravidlá pre krátkodobý prenájom a regulácie zástavby.
+
+## Finančný plán
+
+Rátajte s menším príjmom, než sľubujú inzeráty. Pri prenájme odpočítajte provízie platforiem, upratovanie, poistenie a prestoje. Rezervu na opravy si vytvorte hneď na začiatku.
+
+## Záver
+
+Rekreačná nehnuteľnosť dáva zmysel, ak ju kupujete s rozumom a bez tlaku. Splátku si vopred vyskúšajte v [hypotekárnej kalkulačke](/hypotecna-kalkulacka).`,
     author: "Topbyt Team",
     publishedAt: "2025-02-15T12:00:00Z",
     tags: ["rekreačné", "investície", "Tatry", "turizmus", "príjem"],
@@ -671,10 +755,33 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
   {
     id: "12",
     slug: "starostlivost-o-stare-nehnutelnosti",
-    title: "Péče o historické nemovitosti: Jak zachovat hodnotu památek?",
+    title: "Starostlivosť o historické nehnuteľnosti: ako zachovať ich hodnotu",
     excerpt:
       "Staré nehnuteľnosti majú svoje kúzlo, ale aj špecifiká. Ako správne udržiavať a rekonštruovať historické objekty?",
-    content: `# Péče o historické nemovitosti: Jak zachovat hodnotu památek?...`,
+    content: `Staré domy, meštianske byty či pamiatkovo chránené budovy majú nenapodobiteľnú atmosféru. Ich údržba a rekonštrukcia si však vyžadujú viac plánovania než pri bežnej nehnuteľnosti.
+
+## Overte právny stav
+
+Pred kúpou zistite, či je objekt kultúrnou pamiatkou alebo sa nachádza v pamiatkovej zóne. Úpravy fasády, okien či strechy môžu byť viazané na záväzné stanovisko pamiatkového úradu a môžu predlžovať prípravu.
+
+## Technický stav
+
+- **Vlhkosť muriva** – najčastejší problém starých budov. Príčinu treba odstrániť, nielen prekryť.
+- **Strecha a krovy** – kontrola drevokazných škodcov a statiky.
+- **Elektrina, voda, kanalizácia** – rozvody často treba vymeniť celé.
+- **Okná a dvere** – pri pamiatkach sa často vyžaduje reštaurovanie alebo kópia pôvodných prvkov.
+
+## Rozpočet a rezerva
+
+Pri starších objektoch vždy počítajte s rezervou aspoň 20 – 30 % nad odhadované náklady. Nechajte si vypracovať statický posudok a oslovte skúsených remeselníkov.
+
+## Podpora a financovanie
+
+Na obnovu pamiatok existujú dotačné programy a grantové výzvy. Podmienky sa menia, preto ich overte priamo u poskytovateľov (napríklad ministerstvo kultúry a pamiatkový úrad).
+
+## Záver
+
+Historická nehnuteľnosť je investíciou do kvality a charakteru. Ak ju budete udržiavať s rozumom, zachová si hodnotu aj výnimočnosť.`,
     author: "Topbyt Team",
     publishedAt: "2025-02-20T15:00:00Z",
     tags: ["historické", "pamiatky", "rekonštrukcia", "údržba", "dotácie"],
@@ -700,7 +807,29 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
     title: "Komerčné nehnuteľnosti: Kam smeruje trh po kríze?",
     excerpt:
       "Kancelárske priestory, obchodné centrá a skladové haly. Ako sa zmenil trh s komerčnými nehnuteľnosťami?",
-    content: `# Komerčné nehnuteľnosti: Kam smeruje trh po kríze?...`,
+    content: `Komerčné nehnuteľnosti, teda kancelárie, obchodné priestory, sklady či výrobné haly, majú iné pravidlá než bývanie. Rozhodujú kvalita lokality, nájomníci a dlhodobá strategia.
+
+## Hlavné segmenty
+
+- **Kancelárie** – dopyt ovplyvňuje práca z domu a požiadavky na kvalitu priestoru.
+- **Obchodné priestory** – záleží na frekvencii okoloidúcich a mixe nájomníkov.
+- **Sklady a logistika** – rast e-commerce zvyšuje záujem o moderné skladové plochy.
+- **Hotely a ubytovanie** – závislé od turistického ruchu.
+
+## Na čo sa pozrieť pri kúpe
+
+- Zmluvy s nájomníkmi, dĺžka nájmov a indexácia.
+- Technický stav, energetická náročnosť a možnosť úprav.
+- Dostupnosť, parkovanie a napojenie na dopravu.
+- Právny stav pozemku a stavieb, prípadné ťarchy.
+
+## Výnosnosť a riziká
+
+Výnos z prenájmu je potrebné posudzovať po odpočítaní prevádzkových nákladov, daní a rezervy na opravy. Rizikom sú výpadky nájomcov, zmena dopytu a rast nákladov na financovanie.
+
+## Záver
+
+Komerčné nehnuteľnosti vyžadujú hlbšiu analýzu a často aj odbornú pomoc. Pred rozhodnutím porovnajte viac ponúk a nechajte si pripraviť právnu aj technickú previerku.`,
     author: "Topbyt Team",
     publishedAt: "2025-02-25T13:00:00Z",
     tags: ["komerčné", "kancelárie", "sklady", "investície", "trh"],
@@ -738,7 +867,7 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
         "Prehľad hypotekárnych produktov na Slovensku v roku 2025. Nové typy hypoték a aktuálne podmienky.",
       keywords: ["hypotéky", "banky", "financovanie", "úvery", "slovensko"],
     },
-    status: "published",
+    status: "draft",
   },
   {
     id: "15",
@@ -746,7 +875,26 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
     title: "Budúcnosť realitných kancelárií: AI nahradí maklérov?",
     excerpt:
       "Digitálna transformácia mení realitný biznis. Ako sa pripravujú realitné kancelárie na budúcnosť?",
-    content: `# Budúcnosť realitných kancelárií: AI nahradí maklérov?...`,
+    content: `Realitný trh sa digitalizuje. Online inzercia, virtuálne prehliadky a automatizované odhady zmenili spôsob, akým ľudia hľadajú bývanie. Znamená to, že maklér prestáva byť potrebný?
+
+## Čo technológie robia dobre
+
+- **Vyhľadávanie a filtrovanie** – kupujúci si nájdu ponuky bez pomoci sprostredkovateľa.
+- **Virtuálne prehliadky a video** – menej zbytočných výjazdov.
+- **Automatický odhad ceny** – rýchla orientácia na trhu, aj keď nenahradí posudok.
+- **Administratíva** – elektronické podpisy a online dokumenty.
+
+## Čo technológie nenahradia
+
+Vyjednávanie, právne a finančné poradenstvo, overenie stavu nehnuteľnosti a podpora pri riešení problémov počas transakcie. Dobrý maklér prináša istotu a ušetrený čas, najmä pri predaji.
+
+## Ako sa menia služby
+
+Kancelárie sa viac zameriavajú na kvalitné marketingové materiály, dátovú analýzu a individuálny prístup. Rastie aj podiel predajcov, ktorí si inzerát spravia sami a makléra využijú len na vybrané služby.
+
+## Čo to znamená pre vás
+
+Pri predaji sa môžete rozhodnúť medzi vlastným inzerátom a sprostredkovaním. Vlastnú ponuku môžete na Topbyt zverejniť [zadarmo](/create-property). Pri kúpe si vždy overte výpis z listu vlastníctva a nechajte zmluvu skontrolovať odborníkom.`,
     author: "Topbyt Team",
     publishedAt: "2025-03-05T10:00:00Z",
     tags: ["realitné kancelárie", "AI", "technológie", "budúcnosť", "makléri"],
@@ -769,4 +917,7 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
 ];
 
 // Export validated blog posts
-export const blogPosts: BlogPost[] = validateBlogPostData(rawBlogPosts);
+export const blogPosts: BlogPost[] = validateBlogPostData([
+  ...rawBlogPosts,
+  ...extraBlogPosts,
+]);

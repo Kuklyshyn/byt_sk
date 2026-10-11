@@ -270,7 +270,7 @@
 
         <!-- Article Content -->
         <div class="prose prose-lg prose-gray max-w-none mb-12">
-          <div v-html="renderedContent"></div>
+          <div :lang="post.lang || 'sk'" v-html="renderedContent"></div>
         </div>
 
         <!-- Social Sharing -->
@@ -685,6 +685,9 @@ const renderContent = async () => {
         return '<div class="bg-yellow-50 border border-yellow-200 rounded-lg p-6 text-center"><p class="text-yellow-800">Obsah tohto článku nie je k dispozícii.</p><p class="text-yellow-600 text-sm mt-2">Skúste obnoviť stránku alebo sa vráťte neskôr.</p></div>';
       }
 
+      // The page header already renders the title as <h1>; drop the duplicate in the body
+      content = content.replace(/^\s*#\s+.*\n+/, "");
+
       // Enhanced XSS protection
       content = content
         .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
@@ -724,6 +727,17 @@ const renderContent = async () => {
           const safeText = text?.trim() || "";
           return safeText ? `<em class="italic">${safeText}</em>` : "";
         });
+
+        // Links: [text](/path) or [text](https://...)
+        content = content.replace(
+          /\[([^\]]+)\]\(((?:\/|https:\/\/)[^)\s"<>]+)\)/g,
+          (match, text, url) => {
+            const external = url.startsWith("https://");
+            return `<a href="${url}" class="text-orange-600 underline hover:text-orange-700"${
+              external ? ' target="_blank" rel="noopener noreferrer"' : ""
+            }>${text}</a>`;
+          }
+        );
 
         // Enhanced paragraph processing
         const paragraphs = content.split("\n\n").filter((p) => p && p.trim());
@@ -1067,31 +1081,11 @@ watch(
   }
 );
 
-// Set SEO when component is mounted and post is available
-onMounted(() => {
-  if (post.value) {
-    try {
-      const breadcrumbs = [
-        { name: "Domov", url: "/" },
-        { name: "Blog", url: "/blog" },
-        { name: post.value.title, url: `/blog/${post.value.slug}` },
-      ];
-
-      setBlogPostSEO(post.value, breadcrumbs);
-      setBreadcrumbSchema(breadcrumbs);
-    } catch (seoError) {
-      logBlogError(seoError as Error, "setSEOData", {
-        postId: post.value.id,
-      });
-    }
-  }
-});
-
-// Watch for post changes to update SEO
+// Re-apply SEO when navigating between posts on the client
 watch(
   () => post.value,
-  (newPost) => {
-    if (newPost && process.client) {
+  (newPost, oldPost) => {
+    if (newPost && oldPost && import.meta.client) {
       try {
         const breadcrumbs = [
           { name: "Domov", url: "/" },
@@ -1119,6 +1113,24 @@ if (!post.value && !isLoading.value) {
     statusCode: 404,
     statusMessage: "Blog post not found",
   });
+}
+
+// Set SEO + structured data during setup so it is part of the server-rendered HTML
+if (post.value) {
+  try {
+    const breadcrumbs = [
+      { name: "Domov", url: "/" },
+      { name: "Blog", url: "/blog" },
+      { name: post.value.title, url: `/blog/${post.value.slug}` },
+    ];
+
+    setBlogPostSEO(post.value, breadcrumbs);
+    setBreadcrumbSchema(breadcrumbs);
+  } catch (seoError) {
+    logBlogError(seoError as Error, "setSEOData", {
+      postId: post.value.id,
+    });
+  }
 }
 </script>
 
