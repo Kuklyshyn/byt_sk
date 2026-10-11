@@ -1145,10 +1145,11 @@ const loadProperty = async () => {
       return;
     }
 
-    property.value = propertyData[0];
+    // getProperty returns a single record (older code assumed an array)
+    property.value = Array.isArray(propertyData) ? propertyData[0] : propertyData;
 
     // Start loading images if they exist
-    if (propertyData.images && propertyData.images.length > 0) {
+    if (property.value?.images && property.value.images.length > 0) {
       isLoadingImages.value = true;
       // Simulate image loading time (in real app, this would be handled by the image component)
       setTimeout(() => {
@@ -1157,7 +1158,7 @@ const loadProperty = async () => {
     }
 
     // Load similar properties asynchronously (progressive loading)
-    loadSimilarPropertiesAsync(propertyId);
+    await loadSimilarPropertiesAsync(propertyId);
   } catch (error) {
     console.error("Error loading property:", error);
     propertyError.value = handlePropertyError(
@@ -1275,16 +1276,35 @@ const sendMessage = async () => {
   }
 };
 
-// Initialize
-onMounted(() => {
-  loadProperty();
+// Load the listing on the server so crawlers (and users) get the full page in the first response.
+// The payload is reused on the client, so the handler does not run twice.
+const propertyKey = `property-${route.params.id}`;
+const { data: initialData } = await useAsyncData(propertyKey, async () => {
+  await loadProperty();
+  return {
+    property: property.value,
+    error: propertyError.value,
+    suggested: suggestedProperties.value,
+    similar: similarProperties.value,
+  };
 });
 
-// SEO
-watch(property, (newProperty) => {
-  if (newProperty) {
-    const { setPropertyDetailSEO } = useSEO();
-    setPropertyDetailSEO(newProperty);
+property.value = initialData.value?.property ?? null;
+propertyError.value = initialData.value?.error ?? null;
+suggestedProperties.value = initialData.value?.suggested ?? [];
+similarProperties.value = initialData.value?.similar ?? [];
+isLoading.value = false;
+
+if (property.value) {
+  useSEO().setPropertyDetailSEO(property.value);
+} else {
+  // Missing listing: real 404 status for crawlers, the friendly "not found" UI is still shown
+  if (import.meta.server) {
+    setResponseStatus(useRequestEvent()!, 404);
   }
-});
+  useHead({
+    title: "Nehnuteľnosť sa nenašla | Topbyt",
+    meta: [{ name: "robots", content: "noindex" }],
+  });
+}
 </script>

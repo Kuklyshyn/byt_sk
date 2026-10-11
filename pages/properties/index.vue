@@ -235,7 +235,9 @@ const route = useRoute();
 const router = useRouter();
 const { searchProperties, parsePropertySearchUrl, buildPropertySearchUrl } =
   usePropertySearch();
-const { getAds } = useAds();
+// Client taken during setup (before any await) so it also works on the server
+const supabase = useSupabaseClient();
+const config = useRuntimeConfig();
 
 // Component state
 const properties = ref<RealEstateProperty[]>([]);
@@ -302,7 +304,6 @@ const loadRealEstateProperties = async (
 ) => {
   try {
     // Direct Supabase query to properties table
-    const supabase = useSupabaseClient();
     let query = supabase.from("properties").select("*").eq("status", "active");
 
     // Apply filters
@@ -481,15 +482,77 @@ watch(
   { deep: true }
 );
 
-// Initialize
-onMounted(() => {
-  parseUrlParams();
-  loadProperties(true);
+// Initial load happens on the server, so crawlers and users get listings in the first response
+parseUrlParams();
+const { data: initialResult } = await useAsyncData(
+  `properties:${route.fullPath}`,
+  () =>
+    loadRealEstateProperties(
+      {
+        ...filters.value,
+        search: searchQuery.value || undefined,
+        sortBy: sortBy.value.replace("_desc", ""),
+        sortOrder: sortBy.value.endsWith("_desc") ? "desc" : "asc",
+      },
+      1,
+      ITEMS_PER_PAGE
+    )
+);
+properties.value = initialResult.value?.properties ?? [];
+hasMore.value = initialResult.value?.hasMore ?? false;
+totalProperties.value = properties.value.length;
+
+// SEO: landing pages for type / deal / city get their own title and canonical;
+// free-text searches are kept out of the index.
+const typeNames: Record<string, string> = {
+  apartment: "Byty",
+  house: "Domy",
+  land: "Pozemky",
+  commercial: "Komerčné nehnuteľnosti",
+  garage: "Garáže",
+};
+
+const seo = computed(() => {
+  const type = filters.value.property_type?.length === 1
+    ? typeNames[filters.value.property_type[0] as string]
+    : undefined;
+  const deal =
+    filters.value.transaction_type === "rent"
+      ? "na prenájom"
+      : filters.value.transaction_type === "sale"
+      ? "na predaj"
+      : "";
+  const city = (filters.value.city || filters.value.location || "").trim();
+
+  const subject = type || "Nehnuteľnosti";
+  const title = [subject, deal, city ? `v lokalite ${city}` : ""]
+    .filter(Boolean)
+    .join(" ");
+
+  const params = new URLSearchParams();
+  if (type) params.set("property_type", filters.value.property_type![0] as string);
+  if (filters.value.transaction_type)
+    params.set("transaction_type", filters.value.transaction_type as string);
+  if (city) params.set("location", city);
+  const query = params.toString();
+
+  return {
+    title: `${title} | Topbyt`,
+    description: `${title}: aktuálne ponuky bytov, domov a pozemkov na Slovensku. Ceny, fotky a kontakt na predajcu. Inzercia zdarma na Topbyt.sk.`,
+    canonical: `${config.public.siteUrl}/properties${query ? "?" + query : ""}`,
+    indexable: !searchQuery.value.trim() && properties.value.length > 0,
+  };
 });
 
-// SEO
-const { setPropertyListingSEO } = useSEO();
-onMounted(() => {
-  setPropertyListingSEO();
-});
+useHead(() => ({
+  title: seo.value.title,
+  meta: [
+    { name: "description", content: seo.value.description },
+    { name: "robots", content: seo.value.indexable ? "index, follow" : "noindex, follow" },
+    { property: "og:title", content: seo.value.title },
+    { property: "og:description", content: seo.value.description },
+    { property: "og:url", content: seo.value.canonical },
+  ],
+  link: [{ key: "canonical", rel: "canonical", href: seo.value.canonical }],
+}));
 </script>

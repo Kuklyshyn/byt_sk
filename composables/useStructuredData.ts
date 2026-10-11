@@ -58,7 +58,7 @@ export const useStructuredData = () => {
               "@type": "SearchAction",
               target: {
                 "@type": "EntryPoint",
-                urlTemplate: `${baseUrl}/ads?q={search_term_string}`,
+                urlTemplate: `${baseUrl}/properties?q={search_term_string}`,
               },
               "query-input": "required name=search_term_string",
             },

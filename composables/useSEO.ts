@@ -409,26 +409,146 @@ export const useSEO = () => {
     });
   };
 
-  // Property detail SEO
+  // Property detail SEO: unique title/description, canonical, Open Graph and JSON-LD
   const setPropertyDetailSEO = (property: any) => {
-    const title = `${property.title} - ${property.price}€ | Topbyt.sk`;
-    const description = `${property.title} v lokalite ${
-      property.city || property.location || "neznáma lokalita"
-    }. Plocha: ${property.area_total || "N/A"}m². ${(
-      property.description || ""
-    ).substring(0, 150)}...`;
+    const typeNames: Record<string, string> = {
+      apartment: "Byt",
+      house: "Dom",
+      land: "Pozemok",
+      commercial: "Komerčná nehnuteľnosť",
+      garage: "Garáž",
+    };
+    const dealNames: Record<string, string> = {
+      sale: "na predaj",
+      rent: "na prenájom",
+    };
+    const shorten = (value: string, max: number) =>
+      value.length > max ? `${value.slice(0, max - 1).trimEnd()}…` : value;
+
+    const price = Number(property.price) || 0;
+    const priceText = price
+      ? `${new Intl.NumberFormat("sk-SK").format(price)} €${
+          property.transaction_type === "rent" ? "/mes." : ""
+        }`
+      : "";
+    const place = [property.district, property.city].filter(Boolean).join(", ");
+    const type = typeNames[property.property_type] || "Nehnuteľnosť";
+    const deal = dealNames[property.transaction_type] || "";
+
+    const title = shorten(
+      [property.title, priceText].filter(Boolean).join(" | ") + " | Topbyt",
+      70
+    );
+
+    const facts = [
+      `${type} ${deal}`.trim(),
+      place,
+      property.rooms ? `${property.rooms} izby` : "",
+      property.area_total ? `${property.area_total} m²` : "",
+      priceText,
+    ].filter(Boolean);
+    const body = String(property.description || "")
+      .replace(/\s+/g, " ")
+      .trim();
+    const description = shorten(
+      `${facts.join(", ")}.${body ? " " + body : ""}`,
+      158
+    );
+
+    const url = `${baseUrl}/properties/${property.id}`;
+    const images: string[] = (property.images || []).filter(
+      (img: string) => typeof img === "string" && img.startsWith("http")
+    );
+    const image = images[0] || `${baseUrl}/og-image.jpg`;
+    const active = !property.status || property.status === "active";
+
+    const listing: Record<string, any> = {
+      "@context": "https://schema.org",
+      "@type": "RealEstateListing",
+      name: property.title,
+      description: body.slice(0, 500) || description,
+      url,
+      datePosted: property.created_at,
+      dateModified: property.updated_at || property.created_at,
+      image: images.slice(0, 5),
+      about: {
+        "@type": "Place",
+        name: property.title,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: property.address || undefined,
+          addressLocality: property.city || undefined,
+          addressRegion: property.region || undefined,
+          addressCountry: "SK",
+        },
+        ...(property.latitude && property.longitude
+          ? {
+              geo: {
+                "@type": "GeoCoordinates",
+                latitude: property.latitude,
+                longitude: property.longitude,
+              },
+            }
+          : {}),
+        ...(property.area_total
+          ? {
+              floorSize: {
+                "@type": "QuantitativeValue",
+                value: property.area_total,
+                unitCode: "MTK",
+              },
+            }
+          : {}),
+      },
+      ...(price
+        ? {
+            offers: {
+              "@type": "Offer",
+              price,
+              priceCurrency: "EUR",
+              availability: active
+                ? "https://schema.org/InStock"
+                : "https://schema.org/SoldOut",
+              url,
+            },
+          }
+        : {}),
+    };
+
+    const breadcrumbs = {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { name: "Domov", url: baseUrl },
+        { name: "Nehnuteľnosti", url: `${baseUrl}/properties` },
+        { name: property.title, url },
+      ].map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.url,
+      })),
+    };
 
     useHead({
       title,
       meta: [
         { name: "description", content: description },
+        // Sold / expired listings should drop out of the index
+        { name: "robots", content: active ? "index, follow" : "noindex, follow" },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
-        { property: "og:type", content: "article" },
-        {
-          property: "og:image",
-          content: property.images?.[0] || "/default-property.jpg",
-        },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { property: "og:image", content: image },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
+        { name: "twitter:image", content: image },
+      ],
+      link: [{ key: "canonical", rel: "canonical", href: url }],
+      script: [
+        { type: "application/ld+json", innerHTML: JSON.stringify(listing) },
+        { type: "application/ld+json", innerHTML: JSON.stringify(breadcrumbs) },
       ],
     });
   };
