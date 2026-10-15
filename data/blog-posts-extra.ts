@@ -164,4 +164,197 @@ Pozrite sa aj na naše ďalšie rady k [výpočtu splátky](/blog/ako-vypocitat-
     },
     status: "published",
   },
+  {
+    id: "19",
+    slug: "ako-predat-byt-krok-za-krokom",
+    title: "Ako predať byt: postup krok za krokom",
+    excerpt:
+      "Predaj bytu zvládnete aj bez maklérov, ak viete, čo vás čaká. Prehľad od prípravy dokumentov po vklad do katastra.",
+    content: `Predaj nehnuteľnosti je veľké rozhodnutie a pokojne ho zvládnete aj sami. Pomôže, ak poznáte jednotlivé kroky a máte pripravené dokumenty.
+
+## 1. Pripravte dokumenty
+
+Ešte pred zverejnením inzerátu si pripravte:
+- list vlastníctva (LV) a overenie, že na byte neviaznu ťarchy,
+- energetický certifikát,
+- potvrdenie od správcu o výške preddavkov a prípadných nedoplatkoch,
+- základné údaje o byte: plocha, poschodie, rok výstavby, stav.
+
+## 2. Nastavte reálnu cenu
+
+Porovnajte podobné byty v okolí, nie len ceny, ktoré si žiadajú iní predajcovia. Príliš vysoká cena predlžuje predaj a nakoniec býva nižšia než pri správnom nacenení. Orientačnú predstavu o tom, aké splátky kupujúci zvládnu, získate v [hypotekárnej kalkulačke](/hypotecna-kalkulacka).
+
+## 3. Pripravte byt a fotky
+
+Upratanie, drobné opravy a kvalitné fotky pri dennom svetle sú najlacnejšia investícia. Odfoťte všetky miestnosti, kúpeľňu, kuchyňu aj výhľad.
+
+## 4. Zverejnite inzerát
+
+Napíšte presný popis, uveďte lokalitu, plochu a cenu. Inzerát môžete na Topbyt.sk [pridať zadarmo](/create-property).
+
+## 5. Prehliadky a vyjednávanie
+
+Dohodnite termíny, odpovedajte rýchlo a buďte pripravení na otázky o stave bytu. Pri vyjednávaní si vopred určte, pod akú cenu nepôjdete.
+
+## 6. Rezervačná a kúpna zmluva
+
+Zvyčajne sa najprv podpíše rezervačná zmluva s rezervačným poplatkom a potom kúpna zmluva. Zmluvu nechajte pripraviť advokátom alebo notárom. Peniaze je bezpečnejšie odovzdávať cez úschovu.
+
+## 7. Vklad do katastra
+
+Vlastnícke právo prechádza na kupujúceho až vkladom do katastra, nie podpisom zmluvy. Až potom byt odovzdáte, spíšete protokol so stavmi meračov a prepíšete zmluvy o energiách.
+
+Vždy si overte aktuálne poplatky a lehoty u katastra a konzultujte zmluvu s odborníkom.`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-15T08:00:00Z",
+    tags: ["predaj", "byt", "rady", "kataster"],
+    seo: {
+      metaTitle: "Ako predať byt krok za krokom | Topbyt Blog",
+      metaDescription:
+        "Praktický postup predaja bytu: dokumenty, cena, fotky, inzerát, zmluvy a vklad do katastra.",
+      keywords: ["predaj bytu", "ako predať byt", "vklad do katastra", "inzerát"],
+    },
+    status: "published",
+  },
+  {
+    id: "20",
+    slug: "ako-pripravit-dobry-inzerat",
+    title: "Ako pripraviť inzerát, ktorý predá: 7 praktických tipov",
+    excerpt:
+      "Kvalitné fotky, presný popis a reálna cena rozhodujú o tom, či sa vám ozvú záujemcovia. Prinášame tipy, ako vylepšiť váš inzerát.",
+    content: `Inzerát je vaša prvá a často jediná šanca urobiť dojem. Tieto tipy vám pomôžu získať viac kvalitných dopytov.
+
+## 1. Fotky robia 80 % práce
+
+Fotografujte pri dennom svetle, s vyčistenými povrchmi a odkrytými záclonami. Spravte aspoň 8 až 10 záberov: obývačka, kuchyňa, spálňa, kúpeľňa, balkón, vchod a výhľad. Foťte na šírku.
+
+## 2. Zrozumiteľný nadpis
+
+Uveďte typ, dispozíciu a lokalitu, napríklad „3-izbový byt, Bratislava – Ružinov, po rekonštrukcii“. Vyhnite sa veľkým písmenám a vykričníkom.
+
+## 3. Presné údaje
+
+Plocha, poschodie, rok výstavby, stav, vykurovanie, parkovanie. Kto nenájde údaje, zvyčajne neurobí ďalší krok.
+
+## 4. Pravdivý popis
+
+Opíšte výhody (dopravné spojenie, škola, obchody) aj nedostatky. Poctivosť šetrí čas obom stranám.
+
+## 5. Reálna cena
+
+Prehliadnite si podobné ponuky v okolí a nastavte cenu, ktorú viete obhájiť.
+
+## 6. Rýchla odpoveď
+
+Záujemcovia kontaktujú viac ponúk naraz. Kto odpovie do 24 hodín, má náskok.
+
+## 7. Aktualizujte
+
+Ak je byt predaný alebo prenajatý, inzerát odstráňte. Ak sa cena mení, upravte ju.
+
+Svoj inzerát môžete na Topbyt.sk [pridať zadarmo](/create-property). Ak hľadáte inšpiráciu, pozrite si [aktuálne ponuky](/properties).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-14T08:00:00Z",
+    tags: ["inzerát", "rady", "predaj", "prenájom"],
+    seo: {
+      metaTitle: "Ako pripraviť dobrý inzerát nehnuteľnosti | Topbyt Blog",
+      metaDescription:
+        "7 tipov, ako pripraviť inzerát na byt alebo dom: fotky, nadpis, popis, cena a rýchla komunikácia.",
+      keywords: ["inzerát nehnuteľnosti", "ako napísať inzerát", "predaj bytu", "fotky bytu"],
+    },
+    status: "published",
+  },
+  {
+    id: "21",
+    slug: "najomna-zmluva-co-musi-obsahovat",
+    title: "Nájomná zmluva: na čo nezabudnúť pri prenájme bytu",
+    excerpt:
+      "Dobrá nájomná zmluva chráni nájomcu aj prenajímateľa. Prehľad toho, čo by v nej nemalo chýbať.",
+    content: `Pri prenájme bytu je písomná zmluva základ. Pomáha vyhnúť sa sporom o peniaze, opravy aj ukončenie nájmu.
+
+## Čo by mala zmluva obsahovať
+
+- **Zmluvné strany** – mená, adresy a doklady prenajímateľa a nájomcu.
+- **Predmet nájmu** – presná adresa, číslo bytu a popis vybavenia.
+- **Doba nájmu** – určitá alebo neurčitá doba a podmienky ukončenia.
+- **Cena nájmu** – výška, termín a spôsob platby.
+- **Energie a služby** – či sú v cene, alebo sa platia zvlášť, a ako sa vyúčtujú.
+- **Kaucia** – výška a podmienky vrátenia.
+- **Opravy a údržba** – kto platí bežné opravy a kto väčšie.
+- **Odovzdávací protokol** – stav bytu, stavy meračov a vybavenie.
+
+## Tipy pre nájomcov
+
+- Prečítajte si zmluvu dôkladne a nepodpisujte, čomu nerozumiete. Môžete požiadať o preklad.
+- Fotografujte stav bytu pri nasťahovaní.
+- Preverte, či je osoba, ktorá byt prenajíma, skutočným vlastníkom (list vlastníctva).
+
+## Tipy pre prenajímateľov
+
+- Odovzdávací protokol podpíšte pri odovzdaní aj pri vrátení bytu.
+- Kauciu určte primerane a jasne popíšte, kedy sa nevracia.
+- Dohodnite, ako sa zmluva ukončuje a aká je výpovedná lehota.
+
+Ak hľadáte byt na prenájom, pozrite si [ponuky na prenájom](/properties?transaction_type=rent). Pre ľudí z Ukrajiny máme aj [stránku v ukrajinčine](/ukrajinci). Konkrétnu zmluvu vždy nechajte skontrolovať odborníkom.`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-13T08:00:00Z",
+    tags: ["prenájom", "nájomná zmluva", "rady", "kaucia"],
+    seo: {
+      metaTitle: "Nájomná zmluva: čo musí obsahovať | Topbyt Blog",
+      metaDescription:
+        "Čo by nemalo chýbať v nájomnej zmluve na byt: doba, cena, energie, kaucia, opravy a odovzdávací protokol.",
+      keywords: ["nájomná zmluva", "prenájom bytu", "kaucia", "odovzdávací protokol"],
+    },
+    status: "published",
+  },
+  {
+    id: "22",
+    slug: "orenda-zhytla-v-slovachchyni-dogovir",
+    title: "Оренда житла в Словаччині: що має бути в договорі",
+    excerpt:
+      "Що перевірити перед підписанням договору оренди в Словаччині: ціна, комунальні платежі, депозит, акт передачі.",
+    lang: "uk",
+    content: `Письмовий договір оренди (nájomná zmluva) захищає і орендаря, і власника. Ось що в ньому має бути.
+
+## Що вказати в договорі
+
+- **Сторони** – імена, адреси та дані документів власника й орендаря.
+- **Об'єкт оренди** – точна адреса, номер квартири та опис меблів і техніки.
+- **Строк оренди** – визначений чи невизначений, умови припинення.
+- **Вартість** – сума, дата та спосіб оплати.
+- **Комунальні платежі** (energie) – входять у платіж чи сплачуються окремо, як розраховуються.
+- **Депозит** (kaucia) – сума й умови повернення.
+- **Ремонт і утримання** – хто платить за дрібні й великі ремонти.
+- **Акт передачі** – стан квартири, показники лічильників, перелік майна.
+
+## Поради орендарям
+
+- Уважно читайте договір і не підписуйте те, чого не розумієте. Попросіть переклад або допомогу перекладача.
+- Сфотографуйте стан квартири під час заселення.
+- Перевірте, що особа, яка здає житло, справді є власником (виписка з кадастру LV).
+- Не переказуйте гроші, доки не побачили квартиру.
+
+## Поради власникам
+
+- Підпишіть акт передачі і під час заселення, і під час виселення.
+- Чітко опишіть, у яких випадках депозит не повертається.
+- Домовтеся про порядок припинення договору та строк попередження.
+
+Квартири в оренду дивіться в [оголошеннях](/properties?transaction_type=rent). Більше інформації про оренду, купівлю й іпотеку — на сторінці [для українців](/ukrajinci). Конкретний договір краще показати юристу.`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-12T08:00:00Z",
+    tags: ["українцям", "оренда", "договір", "словаччина"],
+    seo: {
+      metaTitle: "Оренда житла в Словаччині: договір | Topbyt Blog",
+      metaDescription:
+        "Що має бути в договорі оренди житла в Словаччині: сторони, строк, ціна, комунальні платежі, депозит, акт передачі.",
+      keywords: [
+        "оренда житла Словаччина",
+        "договір оренди Словаччина",
+        "депозит оренда",
+        "українцям Словаччина",
+      ],
+    },
+    status: "published",
+  },
 ];
