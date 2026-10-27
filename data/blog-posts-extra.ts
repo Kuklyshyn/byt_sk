@@ -557,4 +557,146 @@ Ak hľadáte byt na prenájom, pozrite si [ponuky na prenájom](/properties?tran
     },
     status: "published",
   },
+  {
+    id: "27",
+    slug: "prepis-bytu-ako-prebieha-prevod-vlastnictva",
+    title: "Prepis bytu: ako prebieha prevod vlastníctva krok za krokom",
+    excerpt:
+      "Prepis bytu na nového majiteľa sa robí vkladom do katastra. Prehľad krokov, dokumentov a lehôt, ktoré by ste mali poznať.",
+    content: `Pod pojmom „prepis bytu“ sa myslí prevod vlastníctva na nového majiteľa. Na Slovensku vlastnícke právo vzniká až **vkladom do katastra nehnuteľností**, nie podpisom zmluvy. Takto celý proces zvyčajne prebieha.
+
+## 1. Dohoda a rezervácia
+
+Kupujúci a predávajúci sa dohodnú na cene a podmienkach. Často sa podpíše rezervačná zmluva a zloží rezervačný poplatok, ktorý sa neskôr započíta do kúpnej ceny.
+
+## 2. Overenie stavu nehnuteľnosti
+
+Pred podpisom si skontrolujte **list vlastníctva (LV)**: kto je vlastník a či na byte neviaznu ťarchy (záložné právo, exekúcia, predkupné právo). LV si môžete pozrieť na katasterportal.sk.
+
+## 3. Kúpna zmluva
+
+Kúpnu zmluvu pripravuje advokát, notár alebo realitná kancelária. Podpisy je vhodné úradne osvedčiť. Zmluva musí obsahovať presnú identifikáciu bytu, cenu a podmienky odovzdania.
+
+## 4. Úschova peňazí
+
+Kúpnu cenu je bezpečnejšie uložiť do advokátskej alebo notárskej úschovy. Predávajúci peniaze dostane až po povolení vkladu.
+
+## 5. Návrh na vklad do katastra
+
+Podáva sa návrh na vklad na príslušný okresný úrad, katastrálny odbor. Za návrh sa platí správny poplatok. Aktuálnu výšku vždy overte na stránke katastra. Správa katastra o návrhu rozhoduje v zákonnej lehote, spravidla do 30 dní, pri zmluve s overením advokátom alebo notárom aj skôr.
+
+## 6. Povolenie vkladu a odovzdanie bytu
+
+Vlastníkom sa kupujúci stáva dňom povolenia vkladu. Potom sa byt odovzdá, spíše sa preberací protokol so stavmi meračov a prepíšu sa zmluvy o energiách a službách.
+
+## Na čo nezabudnúť
+
+- Pri hypotéke vstupuje do procesu aj banka a zakladá záložné právo.
+- Správcovi bytového domu oznámte zmenu vlastníka.
+- Daňové povinnosti (napríklad daň z nehnuteľností) sa riešia po zmene vlastníka.
+
+Uvedené kroky sú informatívne. Konkrétny prípad vždy konzultujte s advokátom alebo notárom. Ako predať byt si prečítajte aj v článku [Ako predať byt krok za krokom](/blog/ako-predat-byt-krok-za-krokom).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-27T09:00:00Z",
+    tags: ["prepis bytu", "kataster", "kúpa", "predaj"],
+    seo: {
+      metaTitle: "Prepis bytu: prevod vlastníctva krok za krokom | Topbyt Blog",
+      metaDescription:
+        "Ako prebieha prepis bytu na nového majiteľa: kúpna zmluva, úschova, vklad do katastra a odovzdanie bytu.",
+      keywords: ["prepis bytu", "prevod vlastníctva", "vklad do katastra", "kúpna zmluva"],
+    },
+    status: "published",
+  },
+  {
+    id: "28",
+    slug: "byt-na-splatky-ako-kupit-byt-na-splatky",
+    title: "Byt na splátky: aké sú možnosti, ako kúpiť byt bez hotovosti naraz",
+    excerpt:
+      "Byt na splátky je možné kúpiť cez hypotéku, splátkový kalendár developera alebo dohodu s predávajúcim. Porovnanie možností a rizík.",
+    content: `Väčšina ľudí nemá na byt dostatok hotovosti naraz. Preto hľadajú „byt na splátky“. Prinášame prehľad bežných možností a na čo si dať pozor.
+
+## 1. Hypotekárny úver
+
+Najbežnejšia cesta. Banka financuje zvyčajne do 80 % hodnoty nehnuteľnosti a vy splácate úver mesačne. Splátku si môžete vyskúšať v [hypotekárnej kalkulačke](/hypotecna-kalkulacka). Potrebujete vlastné zdroje, stabilný príjem a prijateľnú bonitu.
+
+## 2. Platby developerovi podľa postupu výstavby
+
+Pri novostavbách developeri často dohodnú splátkový kalendár: časť ceny sa platí pri podpise zmluvy a ďalšie splátky podľa postupu výstavby. Skontrolujte, ako je zabezpečená vaša záloha, aké sú sankcie pri meškaní a čo sa stane, ak sa stavba oneskorí.
+
+## 3. Splátky priamo predávajúcemu
+
+Niektorí majitelia ponúkajú predaj na splátky. Je to rizikové pre obe strany, preto musí byť dohoda písomná. Zmluva by mala určiť splátkový kalendár, zabezpečenie (napríklad záložné právo na byte) a to, kedy sa vlastníctvo prevádza. Vždy ju nechajte pripraviť advokátom.
+
+## 4. Kombinácia: vlastné zdroje a hypotéka
+
+Mnohí kupujúci kombinujú úspory, príspevok od rodiny a hypotéku. Čím viac vlastných zdrojov, tým lepšie podmienky.
+
+## Na čo si dať pozor
+
+- Preverte list vlastníctva (LV) a ťarchy.
+- Nepodpisujte zmluvu, ktorej nerozumiete.
+- Počítajte aj s ďalšími nákladmi: poplatok za vklad do katastra, poistenie, odhad, prípadná provízia.
+- Platby riešte cez advokátsku alebo notársku úschovu.
+
+Postup prevodu vysvetľuje článok [Prepis bytu krok za krokom](/blog/prepis-bytu-ako-prebieha-prevod-vlastnictva). Ponuky bytov nájdete na [Topbyt.sk](/properties?property_type=apartment).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-27T10:00:00Z",
+    tags: ["byt na splátky", "hypotéka", "kúpa", "financovanie"],
+    seo: {
+      metaTitle: "Byt na splátky: možnosti financovania | Topbyt Blog",
+      metaDescription:
+        "Ako kúpiť byt na splátky: hypotéka, splátkový kalendár developera alebo dohoda s predávajúcim. Možnosti a riziká.",
+      keywords: ["byt na splátky", "kúpa bytu na splátky", "hypotéka", "financovanie bytu"],
+    },
+    status: "published",
+  },
+  {
+    id: "29",
+    slug: "ipoteka-v-slovakii-usloviya-i-oformlenie",
+    title: "Ипотека в Словакии: условия и оформление для иностранцев",
+    excerpt:
+      "Что нужно для получения ипотеки в Словакии: требования банков, первый взнос, документы и порядок оформления.",
+    lang: "ru",
+    content: `Ипотека в Словакии (hypotéka) доступна и иностранцам, но единых правил нет: каждый банк оценивает заявителя по своим критериям.
+
+## Основные условия
+
+- **Недвижимость в Словакии.** Ипотека всегда обеспечена жильём на территории Словакии.
+- **Статус пребывания.** Банки по-разному относятся к временной защите, временному и постоянному виду на жительство. Уточняйте в каждом банке отдельно.
+- **Стабильный доход.** Обычно требуют трудовой договор и стаж на текущем месте. Требования различаются.
+- **Первый взнос.** Банки обычно финансируют до 80 % стоимости жилья (LTV), то есть нужно минимум 20 % собственных средств и запас на расходы.
+- **Кредитная история.** Иногда запрашивают справку из страны, где вы работали раньше.
+
+## Порядок оформления
+
+1. Определите бюджет и рассчитайте платёж в [калькуляторе ипотеки](/ukrajinci#calculator).
+2. Обратитесь в 2–3 банка и уточните условия для вашего статуса.
+3. Подготовьте документы: паспорт, документ о статусе, трудовой договор, справку о доходе, выписки со счёта за 3–6 месяцев.
+4. Выберите жильё и подпишите предварительный договор (rezervačná zmluva).
+5. Банк оценивает недвижимость (odhad) и принимает решение.
+6. Подписываются кредитный договор и договор купли-продажи, а право собственности возникает после вклада в кадастр.
+
+## Фиксация ставки
+
+Ставка обычно фиксируется на срок от 1 до 10 лет. После окончания фиксации банк предлагает новую ставку.
+
+## Важно
+
+Это общая информация, а не гарантия одобрения: решение всегда принимает банк. Перед подписанием проконсультируйтесь с юристом или ипотечным советником. Больше о покупке и аренде жилья — на странице [для украинцев](/ukrajinci).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-27T11:00:00Z",
+    tags: ["ипотека", "словакия", "иностранцам", "банки"],
+    seo: {
+      metaTitle: "Ипотека в Словакии: условия и оформление | Topbyt Blog",
+      metaDescription:
+        "Условия ипотеки в Словакии для иностранцев: требования банков, первый взнос, документы и порядок оформления.",
+      keywords: [
+        "ипотека в Словакии",
+        "ипотека Словакия условия",
+        "оформление ипотеки в Словакии",
+        "ипотека для иностранцев Словакия",
+      ],
+    },
+    status: "published",
+  },
 ];

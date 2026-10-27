@@ -10,7 +10,7 @@ export interface BlogPost {
   tags: string[];
   featuredImage?: string;
   /** Content language, defaults to Slovak */
-  lang?: "sk" | "uk";
+  lang?: "sk" | "uk" | "ru";
   seo: BlogPostSEO;
   status: "published" | "draft";
 }
