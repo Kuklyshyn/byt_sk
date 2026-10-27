@@ -404,10 +404,6 @@ export const useBlogSEO = () => {
           rel: "canonical",
           href: url,
         },
-        {
-          rel: "amphtml",
-          href: `${url}/amp`,
-        },
       ],
       script: [
         {
