@@ -258,7 +258,7 @@
 definePageMeta({
   title: "Pravidlá platformy - Topbyt",
   description:
-    "Pravidlá používania platformy Topbyt, povolené a zakázané aktivity",
+    "Pravidlá používania platformy Topbyt: povolené a zakázané aktivity, pravidlá inzercie, bezpečnosť a postup pri porušení pravidiel.",
 });
 
 const lastUpdated = "1. január 2025";

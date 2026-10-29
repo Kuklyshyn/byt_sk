@@ -437,7 +437,7 @@ export const useSEO = () => {
 
     const title = shorten(
       [property.title, priceText].filter(Boolean).join(" | ") + " | Topbyt",
-      70
+      62
     );
 
     const facts = [

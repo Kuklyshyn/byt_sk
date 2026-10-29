@@ -545,7 +545,7 @@ Ak hľadáte byt na prenájom, pozrite si [ponuky na prenájom](/properties?tran
     publishedAt: "2026-10-24T08:00:00Z",
     tags: ["українцям", "оренда", "шахрайство", "словаччина"],
     seo: {
-      metaTitle: "Оренда квартири в Словаччині: як знайти й не нарватися на шахраїв | Topbyt Blog",
+      metaTitle: "Оренда квартири в Словаччині: пошук і шахраї | Topbyt",
       metaDescription:
         "Де шукати квартиру в оренду в Словаччині, як оцінити ціну, що перевірити перед підписанням і які ознаки шахрайства.",
       keywords: [
@@ -696,6 +696,253 @@ Postup prevodu vysvetľuje článok [Prepis bytu krok za krokom](/blog/prepis-by
         "оформление ипотеки в Словакии",
         "ипотека для иностранцев Словакия",
       ],
+    },
+    status: "published",
+  },
+  {
+    id: "30",
+    slug: "skilky-koshtuye-orenda-kvartyry-slovachchyna",
+    title: "Скільки коштує оренда квартири в Словаччині: з чого складається платіж",
+    excerpt:
+      "Оренда, комунальні платежі, депозит і комісія агентства: що входить у вартість оренди й як порахувати реальні витрати.",
+    lang: "uk",
+    content: `Оголошення про оренду показує лише одну суму, але реальні витрати складаються з кількох частин. Ось що враховувати.
+
+## З чого складається платіж
+
+- **Оренда** (nájom) — основна щомісячна сума за користування житлом.
+- **Комунальні платежі** (energie, zálohy) — електрика, газ, опалення, вода. Іноді входять в оренду, іноді сплачуються окремо як авансові платежі з подальшим перерахунком.
+- **Плата за утримання будинку** (fond opráv, správa), яку іноді включають у платіж.
+- **Інтернет і телебачення** — зазвичай окремо.
+
+## Одноразові витрати
+
+- **Депозит** (kaucia) — зазвичай один-два місячні платежі. Його повертають після виїзду, якщо немає претензій до стану житла.
+- **Комісія агентства**, якщо квартиру знаходили через нього. Уточніть розмір ще до огляду.
+- **Переїзд і облаштування**, якщо квартира без меблів.
+
+## Як порахувати реальні витрати
+
+Запишіть усі щомісячні платежі й додайте одноразові витрати, поділивши їх на строк оренди. Наприклад:
+
+1. Місячна оренда.
+2. Комунальні платежі (запитайте у власника суми за попередні місяці).
+3. Інтернет і інші послуги.
+4. Одноразові витрати, поділені на кількість місяців оренди.
+
+Сума всіх пунктів і є ваша реальна щомісячна вартість. Порівнюйте варіанти саме за нею, а не лише за «ціною оренди».
+
+## Поради
+
+- Попросіть показати рахунки за енергії за останні місяці.
+- Домовтеся письмово про розмір, порядок повернення депозиту й перерахунку комунальних платежів, дивіться [що має бути в договорі](/blog/orenda-zhytla-v-slovachchyni-dogovir).
+- Перед підписанням перевірте власника: [виписка з кадастру](/blog/yak-perevirity-vlasnyka-kvartyry-slovachchyna).
+
+Квартири в оренду дивіться в [оголошеннях](/properties?transaction_type=rent), а більше корисного для українців на сторінці [нерухомість у Словаччині](/ukrajinci).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-29T08:00:00Z",
+    tags: ["українцям", "оренда", "витрати", "словаччина"],
+    seo: {
+      metaTitle: "Скільки коштує оренда квартири в Словаччині | Topbyt",
+      metaDescription:
+        "З чого складається вартість оренди квартири в Словаччині: оренда, енергії, депозит, комісія агентства. Як порахувати реальні витрати.",
+      keywords: ["оренда квартири Словаччина ціна", "комунальні платежі Словаччина", "депозит оренда Словаччина"],
+    },
+    status: "published",
+  },
+  {
+    id: "31",
+    slug: "podatok-na-neruhomist-slovachchyna",
+    title: "Податок на нерухомість у Словаччині: що має знати власник",
+    excerpt:
+      "Хто платить податок на нерухомість (daň z nehnuteľností), кому подається декларація і де дізнатися ставки у вашій громаді.",
+    lang: "uk",
+    content: `Після купівлі житла у Словаччині власник щороку сплачує **податок на нерухомість** (daň z nehnuteľností). Це місцевий податок, тож порядок і ставки залежать від громади.
+
+## Хто платить
+
+Платником є власник нерухомості (а в окремих випадках її користувач). Податок стосується квартир, будинків, гаражів і земельних ділянок.
+
+## Кому платити й хто встановлює ставки
+
+Податок адмініструє **місто або громада** (obec), на території якої розташована нерухомість. Саме вона затверджує ставки для різних типів нерухомості в своєму положенні (VZN). Тому вартість у двох містах може сильно відрізнятися.
+
+## Податкова декларація
+
+Після набуття нерухомості власник, як правило, подає декларацію до місцевого органу. Орієнтовний термін для подання декларації зазвичай припадає на **січень наступного року**, але точні дати перевіряйте на сайті своєї громади. Далі громада надсилає рішення (rozhodnutie) із сумою й строком оплати.
+
+## Як дізнатися суму
+
+1. Знайдіть сайт вашої громади й розділ «Daň z nehnuteľností» або «Miestne dane».
+2. Подивіться чинне положення про ставки для вашого типу нерухомості та площі.
+3. За потреби зверніться до відділу податків громади: вони підкажуть, яку декларацію подавати.
+
+## Корисно знати
+
+- Податок на нерухомість не те саме, що податок із доходів від оренди чи продажу. Ці податки регулюються окремо.
+- При купівлі нерухомості у Словаччині податок на перехід права власності не стягується, але є збір за вклад до кадастру.
+- Умови та ставки змінюються, тому перевіряйте їх щороку.
+
+Інформація загальна й не є податковою консультацією. Для вашої ситуації звертайтесь до громади або податкового консультанта. Більше про купівлю житла: [гід для українців](/ukrajinci) і [перевірка власника через LV](/blog/yak-perevirity-vlasnyka-kvartyry-slovachchyna).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-29T09:00:00Z",
+    tags: ["українцям", "податки", "власність", "словаччина"],
+    seo: {
+      metaTitle: "Податок на нерухомість у Словаччині | Topbyt",
+      metaDescription:
+        "Хто платить податок на нерухомість у Словаччині, кому подається декларація та як дізнатися ставки у вашій громаді.",
+      keywords: ["податок на нерухомість Словаччина", "daň z nehnuteľností", "декларація податок квартира Словаччина"],
+    },
+    status: "published",
+  },
+  {
+    id: "32",
+    slug: "chek-lyst-ohlyadu-kvartyry-pered-kupivleyu",
+    title: "Чек-лист огляду квартири перед купівлею або орендою",
+    excerpt:
+      "Що перевірити під час огляду житла: стан стін і вікон, комунікації, шум, документи. Практичний чек-лист на 20 пунктів.",
+    lang: "uk",
+    content: `Під час огляду легко захопитися загальним враженням і пропустити важливі деталі. Використовуйте цей чек-лист, щоб нічого не забути.
+
+## Загальний стан
+
+- Стіни й стеля: плями, тріщини, ознаки вологи чи цвілі.
+- Підлога: чи рівна, чи немає прогинів, чи не скрипить.
+- Двері й вікна: чи щільно зачиняються, чи немає протягів, у якому стані рами.
+
+## Комунікації
+
+- **Вода:** увімкніть кран, перевірте напір, колір води й температуру.
+- **Каналізація:** змийте унітаз, перевірте стоки, чи немає запаху.
+- **Електрика:** розетки, вимикачі, щиток; чи не вибиває автомат.
+- **Опалення:** радіатори чи підлога, тип котла, а також регуляція тепла.
+
+## Зовні квартири
+
+- Під'їзд, ліфт, стан сходів і спільних зон.
+- Парковка й транспортна доступність.
+- Шум: вдень і ввечері, сусіди, вулиця, ресторани поруч.
+- Інфраструктура: магазини, школа, лікарня, зупинки.
+
+## Документи (особливо при купівлі)
+
+1. **Виписка з кадастру (LV)** і перевірка обтяжень, [як це зробити](/blog/yak-perevirity-vlasnyka-kvartyry-slovachchyna).
+2. **Енергетичний сертифікат** будівлі.
+3. Довідка від управителя будинку про щомісячні внески та можливі борги.
+4. Для оренди: [договір оренди](/blog/orenda-zhytla-v-slovachchyni-dogovir) і акт передачі.
+
+## Додатково
+
+- Сфотографуйте квартиру й недоліки.
+- Задайте власнику питання: чому продає чи здає, які витрати щомісяця, чи були аварії.
+- Не підписуйте нічого під тиском. Дайте собі час на роздуми.
+
+Квартири для купівлі й оренди дивіться в [оголошеннях](/properties). Для українців у Словаччині підготували окрему [сторінку з гідом і словником](/ukrajinci).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-29T10:00:00Z",
+    tags: ["українцям", "огляд", "чек-лист", "купівля"],
+    seo: {
+      metaTitle: "Чек-лист огляду квартири перед купівлею | Topbyt",
+      metaDescription:
+        "Що перевірити під час огляду квартири: стан стін і вікон, комунікації, шум, документи. Практичний чек-лист для купівлі та оренди.",
+      keywords: ["огляд квартири чек-лист", "що перевірити при купівлі квартири", "огляд житла Словаччина"],
+    },
+    status: "published",
+  },
+  {
+    id: "33",
+    slug: "dan-z-nehnutelnosti-kto-plati-a-kedy",
+    title: "Daň z nehnuteľností: kto platí, komu a kedy",
+    excerpt:
+      "Daň z nehnuteľností je miestna daň. Vysvetľujeme, kto ju platí, kto určuje sadzby a ako zistiť, koľko zaplatíte.",
+    content: `Každý vlastník bytu, domu, garáže alebo pozemku na Slovensku platí ročne daň z nehnuteľností. Ide o **miestnu daň**, takže pravidlá sa líšia podľa obce.
+
+## Kto platí
+
+Daňovníkom je vlastník nehnuteľnosti, v niektorých prípadoch jej užívateľ alebo nájomca pozemku. Daň sa týka bytov, domov, garáží, pozemkov a niektorých stavieb.
+
+## Komu sa platí a kto určuje sadzby
+
+Správcom dane je **obec alebo mesto**, na území ktorého sa nehnuteľnosť nachádza. Sadzby a ďalšie podmienky určuje obec vo všeobecne záväznom nariadení (VZN). Preto môže byť daň za rovnaký byt v dvoch mestách rozdielna.
+
+## Daňové priznanie
+
+Po nadobudnutí nehnuteľnosti vlastník spravidla podáva priznanie obci. Termín podania je zvyčajne v januári nasledujúceho roka, presné lehoty vždy overte na stránke svojej obce. Obec potom vydá rozhodnutie s výškou dane a termínom splatnosti.
+
+## Ako zistiť, koľko zaplatíte
+
+1. Na webe obce nájdite sekciu „Daň z nehnuteľností“ alebo „Miestne dane“.
+2. Pozrite si platné VZN so sadzbami pre váš typ nehnuteľnosti.
+3. V prípade pochybností sa obráťte na oddelenie daní obce.
+
+## Čo s ostatnými daňami
+
+- Daň z nehnuteľností nie je to isté ako daň z príjmu z predaja alebo prenájmu. Tie sa riešia samostatne.
+- Pri kúpe nehnuteľnosti sa neplatí daň z prevodu, ale platí sa správny poplatok za vklad do katastra.
+
+Informácie sú všeobecné a nenahrádzajú daňové poradenstvo. Ak nehnuteľnosť kupujete, pozrite si aj článok [Prepis bytu krok za krokom](/blog/prepis-bytu-ako-prebieha-prevod-vlastnictva) a [hypotekárnu kalkulačku](/hypotecna-kalkulacka).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-29T11:00:00Z",
+    tags: ["dane", "nehnuteľnosti", "vlastníctvo", "obec"],
+    seo: {
+      metaTitle: "Daň z nehnuteľností: kto platí a kedy | Topbyt Blog",
+      metaDescription:
+        "Kto platí daň z nehnuteľností, komu sa platí a ako zistiť sadzby vo vašej obci. Prehľad pre vlastníkov bytov a domov.",
+      keywords: ["daň z nehnuteľností", "daňové priznanie nehnuteľnosť", "miestne dane", "VZN sadzby"],
+    },
+    status: "published",
+  },
+  {
+    id: "34",
+    slug: "prehliadka-bytu-kontrolny-zoznam",
+    title: "Prehliadka bytu: kontrolný zoznam, na čo sa pozrieť pred kúpou",
+    excerpt:
+      "Čo skontrolovať pri prehliadke bytu: stav stien a okien, rozvody, hluk a dokumenty. Praktický kontrolný zoznam pre kupujúcich.",
+    content: `Pri prehliadke sa ľahko necháte uniesť celkovým dojmom. Tento zoznam vám pomôže nič nezabudnúť.
+
+## Celkový stav
+
+- Steny a strop: škvrny, praskliny, známky vlhkosti alebo plesní.
+- Podlaha: rovnosť, preliačiny, vŕzganie.
+- Okná a dvere: tesnosť, prievan, stav rámov.
+
+## Rozvody
+
+- **Voda:** otvorte kohútik, skontrolujte tlak, farbu a teplotu vody.
+- **Odpad:** spláchnite WC, skontrolujte odtoky a zápach.
+- **Elektrina:** zásuvky, vypínače, rozvádzač, výpadky ističov.
+- **Kúrenie:** radiátory alebo podlahové vykurovanie, typ kotla a regulácia.
+
+## Okolie
+
+- Vchod, výťah, schodisko a spoločné priestory.
+- Parkovanie a dostupnosť dopravy.
+- Hluk cez deň aj večer: susedia, ulica, reštaurácie v okolí.
+- Občianska vybavenosť: obchody, škola, lekár.
+
+## Dokumenty
+
+1. **List vlastníctva (LV)** a kontrola ťarchy.
+2. **Energetický certifikát** budovy.
+3. Potvrdenie od správcu o preddavkoch a prípadných nedoplatkoch.
+4. Zmluvy a rezervácia: nenechajte sa tlačiť do rýchleho podpisu.
+
+## Ďalšie tipy
+
+- Odfoťte byt a nedostatky.
+- Opýtajte sa predávajúceho, prečo predáva, aké sú mesačné náklady a či boli havárie.
+- Dohodnite si druhú prehliadku, ideálne v inú dennú dobu.
+- Ak ste na pochybách, prizvite odborníka na technický stav.
+
+Plánujete financovanie? Vyskúšajte [hypotekárnu kalkulačku](/hypotecna-kalkulacka). Ponuky bytov nájdete v [katalógu](/properties?property_type=apartment) a postup predaja v článku [Ako predať byt](/blog/ako-predat-byt-krok-za-krokom).`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-29T12:00:00Z",
+    tags: ["kúpa", "prehliadka", "rady", "byt"],
+    seo: {
+      metaTitle: "Prehliadka bytu: kontrolný zoznam | Topbyt Blog",
+      metaDescription:
+        "Na čo sa pozrieť pri prehliadke bytu pred kúpou: stav, rozvody, okolie a dokumenty. Praktický kontrolný zoznam pre kupujúcich.",
+      keywords: ["prehliadka bytu", "kontrolný zoznam kúpa bytu", "čo kontrolovať pri kúpe bytu"],
     },
     status: "published",
   },

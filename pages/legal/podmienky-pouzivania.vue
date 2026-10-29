@@ -362,7 +362,7 @@
 // Terms of service page
 definePageMeta({
   title: "Podmienky používania - Topbyt",
-  description: "Všeobecné obchodné podmienky pre používanie platformy Topbyt",
+  description: "Všeobecné obchodné podmienky používania platformy Topbyt: práva a povinnosti používateľov, pravidlá inzercie, zodpovednosť a ochrana údajov.",
 });
 
 const lastUpdated = "1. január 2025";
