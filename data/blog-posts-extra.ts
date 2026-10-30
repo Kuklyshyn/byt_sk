@@ -946,4 +946,109 @@ Plánujete financovanie? Vyskúšajte [hypotekárnu kalkulačku](/hypotecna-kalk
     },
     status: "published",
   },
+  {
+    id: "35",
+    slug: "bezpeka-saitu-uroky-zlamu-binance",
+    title: "Безпека сайтів: уроки зламу Binance та що робити власникам онлайн-сервісів",
+    excerpt:
+      "29–30 жовтня 2026 року біржа Binance повідомила про масштабний злам. Розбираємо, що відомо, і які прості кроки захищають сайт та користувачів.",
+    lang: "uk",
+    content: `Станом на 30 жовтня 2026 року світові видання повідомляють про найбільшу крадіжку у світі криптовалют: платформа Binance заявила про інцидент безпеки, який вплинув приблизно на **6,3 млрд доларів** активів. Розслідування триває, тому дані нижче попередні й можуть змінитися.
+
+## Що відомо на цей момент
+
+- За повідомленнями [CNBC](https://www.cnbc.com/2026/10/29/circle-tether-freeze-funds-impacted-by-potential-binance-security-issue.html) і [The Hacker News](https://thehackernews.com/2026/10/binance-suffers-security-breach.html), Binance оцінює вплив у близько 6,3 млрд доларів, а приблизно 3 млрд уже заморожено в блокчейні.
+- Біржа тимчасово призупинила ввід і виведення коштів і пообіцяла покрити збитки.
+- За початковими висновками Binance, зловмисник міг отримати доступ через скомпрометований ноутбук DevOps-інженера та надсилати несанкціоновані запити на виведення коштів. Докази витоку приватних ключів не знайшли.
+- Пізніше керівництво біржі заявило, що атака виявилась складнішою, ніж використання прав одного інженера, і пообіцяло детальний звіт.
+- Емітенти стейблкоїнів Tether і Circle повідомили про заморожування частини пов'язаних коштів.
+
+Хто саме стоїть за атакою, офіційно не підтверджено. Чекаємо на остаточний звіт розслідування.
+
+## Чому це стосується кожного сайту
+
+Binance має величезні бюджети на безпеку, і все одно одна ланка стала точкою входу. Найчастіше зламують не «непробивний код», а **людей і пристрої**: ноутбук адміністратора, пароль, доступ підрядника. Для малих сайтів і сервісів уроки ті самі.
+
+## 7 практичних кроків безпеки
+
+1. **Захистіть пристрої, з яких керуєте сайтом.** Оновлення системи, шифрування диска, антивірус, блокування екрана. Не працюйте з адмінкою на чужих чи спільних комп'ютерах.
+2. **Двофакторна автентифікація всюди.** У пошті, хостингу, домені, базі даних, репозиторії коду. За можливості використовуйте ключі безпеки або застосунок-автентифікатор, а не SMS.
+3. **Мінімальні права доступу.** Кожен обліковий запис має мати лише ті права, які потрібні для роботи. Один скомпрометований доступ не повинен давати змогу виконувати критичні дії самостійно.
+4. **Розділяйте критичні операції.** Для дій із високим ризиком (видалення даних, виплати, зміна доступів) вимагайте підтвердження другої людини або другого каналу.
+5. **Ключі й паролі зберігайте безпечно.** Менеджер паролів, окремі ключі для окремих сервісів, ніколи не зберігайте секрети в коді чи листуванні. Якщо є підозра на витік, змініть їх негайно.
+6. **Моніторинг і план дій.** Сповіщення про нові входи й незвичну активність, резервні копії, і заздалегідь визначені дії на випадок інциденту: хто що робить, кого повідомити.
+7. **Чесна комунікація.** Binance швидко призупинила операції й повідомила користувачам. Для будь-якого сервісу це правильний підхід: коротко, прямо й без прихованих деталей.
+
+## Що можуть зробити користувачі
+
+- Використовуйте **унікальні паролі** й увімкніть двофакторну автентифікацію в пошті та ключових акаунтах.
+- Остерігайтеся **фішингу**: після гучних інцидентів шахраї розсилають фальшиві «листи від служби підтримки». Не переходьте за підозрілими посиланнями.
+- Перевіряйте адресу сайту перед введенням даних.
+
+Якщо ви продаєте чи орендуєте нерухомість онлайн, діють ті самі правила: не передавайте гроші наперед, не діліться кодами підтвердження й перевіряйте власника через [виписку з кадастру](/blog/yak-perevirity-vlasnyka-kvartyry-slovachchyna). Більше про безпечну оренду: [як знайти квартиру й не нарватися на шахраїв](/blog/yak-znayty-kvartyru-v-orendu-slovachchyna).
+
+Стаття не є фінансовою консультацією. Дані про інцидент попередні, станом на 30.10.2026.`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-30T09:00:00Z",
+    tags: ["безпека", "кібербезпека", "binance", "українцям"],
+    seo: {
+      metaTitle: "Безпека сайтів: уроки зламу Binance | Topbyt",
+      metaDescription:
+        "Що відомо про злам Binance 29–30 жовтня 2026 та 7 практичних кроків безпеки для власників сайтів і користувачів.",
+      keywords: ["безпека сайту", "злам Binance", "кібербезпека", "двофакторна автентифікація"],
+    },
+    status: "published",
+  },
+  {
+    id: "36",
+    slug: "bezpecnost-webu-poucenia-z-hacku-binance",
+    title: "Bezpečnosť webu: poučenia z hacku Binance a 7 krokov pre prevádzkovateľov",
+    excerpt:
+      "Burza Binance 29. – 30. októbra 2026 oznámila rozsiahly bezpečnostný incident. Čo je zatiaľ známe a ako chrániť web a používateľov.",
+    content: `K 30. októbru 2026 svetové médiá informujú o najväčšej krádeži v histórii kryptomien: Binance oznámila bezpečnostný incident s dopadom približne **6,3 miliardy dolárov**. Vyšetrovanie pokračuje, preto sú údaje nižšie predbežné a môžu sa zmeniť.
+
+## Čo je zatiaľ známe
+
+- Podľa [CNBC](https://www.cnbc.com/2026/10/29/circle-tether-freeze-funds-impacted-by-potential-binance-security-issue.html) a [The Hacker News](https://thehackernews.com/2026/10/binance-suffers-security-breach.html) Binance odhaduje dopad na približne 6,3 mld. USD, z čoho je zhruba 3 mld. USD zmrazených.
+- Burza dočasne pozastavila vklady a výbery a sľúbila pokryť straty.
+- Podľa prvých zistení Binance mohol útočník získať prístup cez napadnutý notebook DevOps inžiniera a odosielať neoprávnené výbery. Dôkaz o úniku privátnych kľúčov sa nenašiel.
+- Neskôr vedenie uviedlo, že útok bol zložitejší než zneužitie oprávnení jedného inžiniera, a sľúbilo podrobnú správu.
+- Emitenti stablecoinov Tether a Circle oznámili zmrazenie časti súvisiacich prostriedkov.
+
+Kto za útokom stojí, nie je oficiálne potvrdené.
+
+## Prečo sa to týka každého webu
+
+Binance má obrovské rozpočty na bezpečnosť a napriek tomu sa vstupným bodom stal jeden článok reťazca. Najčastejšie sa neprelamuje „nepreniknuteľný kód“, ale **ľudia a zariadenia**: notebook správcu, heslo, prístup dodávateľa. Pre menšie weby platia rovnaké poučenia.
+
+## 7 praktických krokov
+
+1. **Zabezpečte zariadenia, z ktorých web spravujete.** Aktualizácie, šifrovanie disku, antivírus, zamykanie obrazovky.
+2. **Dvojfaktorové overenie všade.** V e-maile, hostingu, doméne, databáze aj repozitári. Ideálne bezpečnostné kľúče alebo autentifikačná aplikácia namiesto SMS.
+3. **Minimálne oprávnenia.** Každý účet má mať iba práva, ktoré potrebuje.
+4. **Oddeľte kritické operácie.** Pri rizikových krokoch (mazanie dát, platby, zmena prístupov) vyžadujte potvrdenie druhej osoby.
+5. **Bezpečne uchovávajte kľúče a heslá.** Správca hesiel, samostatné kľúče pre každú službu, žiadne tajomstvá v kóde. Pri podozrení ich ihneď zmeňte.
+6. **Monitoring a plán reakcie.** Upozornenia na nové prihlásenia, zálohy a vopred určený postup pri incidente.
+7. **Otvorená komunikácia.** Rýchle a priame informovanie používateľov je správny prístup.
+
+## Čo môžu urobiť používatelia
+
+- Používajte **unikátne heslá** a zapnite dvojfaktorové overenie.
+- Dávajte pozor na **phishing**: po veľkých incidentoch podvodníci rozosielajú falošné správy „podpory“.
+- Pred zadaním údajov kontrolujte adresu stránky.
+
+Ak predávate alebo prenajímate nehnuteľnosť online, platia rovnaké pravidlá: neposielajte peniaze vopred a vlastníka si overte cez list vlastníctva. Ako na to, vysvetľuje článok [Prehliadka bytu: kontrolný zoznam](/blog/prehliadka-bytu-kontrolny-zoznam).
+
+Článok nie je finančným poradenstvom. Údaje o incidente sú predbežné, k 30. 10. 2026.`,
+    author: "Topbyt Team",
+    publishedAt: "2026-10-30T10:00:00Z",
+    tags: ["bezpečnosť", "kybernetická bezpečnosť", "binance", "web"],
+    seo: {
+      metaTitle: "Bezpečnosť webu: poučenia z hacku Binance | Topbyt Blog",
+      metaDescription:
+        "Čo je známe o hacku Binance z 29. – 30. 10. 2026 a 7 praktických krokov bezpečnosti pre prevádzkovateľov webov a používateľov.",
+      keywords: ["bezpečnosť webu", "hack Binance", "kybernetická bezpečnosť", "dvojfaktorové overenie"],
+    },
+    status: "published",
+  },
 ];
