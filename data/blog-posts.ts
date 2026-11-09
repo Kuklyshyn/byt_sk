@@ -361,7 +361,7 @@ Trh nehnuteľností sa neustále vyvíja. Kľúčom k úspechu je sledovanie tre
         "prognózy",
       ],
     },
-    status: "published",
+    status: "draft",
   },
   {
     id: "4",
@@ -529,7 +529,7 @@ Rok 2025 prináša na slovenský realitný trh zaujímavé príležitosti, ale a
         "hypotéky",
       ],
     },
-    status: "published",
+    status: "draft",
   },
   {
     id: "6",
@@ -579,14 +579,14 @@ Začnite lacnejšími opatreniami: tesnenie okien, termostatické hlavice, výme
 Zelené bývanie je predovšetkým o nižších účtoch a komforte. Pri výbere nehnuteľnosti si v inzeráte všímajte rok výstavby, energetickú triedu a stav zateplenia. Ponuky nájdete v [katalógu nehnuteľností](/properties).`,
     author: "Topbyt Team",
     publishedAt: "2025-01-25T11:00:00Z",
-    tags: ["ekológia", "technológie", "úspory", "bydlenie", "2025"],
+    tags: ["ekológia", "technológie", "úspory", "bydlenie"],
     featuredImage:
       "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Ekologické bývanie 2025 | Topbyt Blog",
+      metaTitle: "Ekologické bývanie | Topbyt Blog",
       metaDescription:
-        "Všetko o ekologickom bývaní na Slovensku v roku 2025. Technológie, úspory a budúce trendy.",
-      keywords: ["ekológia", "bydlenie", "technológie", "úspory", "2025"],
+        "Všetko o ekologickom bývaní na Slovensku. Technológie, úspory a budúce trendy.",
+      keywords: ["ekológia", "bydlenie", "technológie", "úspory"],
     },
     status: "published",
   },
@@ -613,7 +613,7 @@ Zelené bývanie je predovšetkým o nižších účtoch a komforte. Pri výbere
   {
     id: "9",
     slug: "mladi-ludia-na-trhu-nehnutelnosti",
-    title: "Ako si môžu mladí ľudia dovoliť vlastné bývanie v roku 2025?",
+    title: "Ako si môžu mladí ľudia dovoliť vlastné bývanie?",
     excerpt:
       "Náročný trh nehnuteľností neodrádza mladých ľudí od sna o vlastný domov. Pozrite si moderné riešenia.",
     content: `Prvé vlastné bývanie je pre mnohých mladých ľudí veľká výzva. Ceny sú vysoké, úvery náročné a rodinný rozpočet bez rezervy. Dá sa to však zvládnuť, ak postupujete plánovane.
@@ -647,9 +647,9 @@ Keď budete mať jasno, pozrite si aktuálne [byty na predaj](/properties?proper
     featuredImage:
       "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Bydlenie pre mladých 2025 | Topbyt Blog",
+      metaTitle: "Bydlenie pre mladých | Topbyt Blog",
       metaDescription:
-        "Ako si môžu mladí ľudia dovoliť vlastné bývanie na Slovensku v roku 2025? Programy a stratégie.",
+        "Ako si môžu mladí ľudia dovoliť vlastné bývanie na Slovensku? Programy a stratégie.",
       keywords: ["mladí", "bydlenie", "hypotéky", "programy", "slovensko"],
     },
     status: "published",
@@ -694,9 +694,9 @@ Príprava rozvodov a kvalitná elektroinštalácia sa pri novostavbe či rekonš
     featuredImage:
       "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Inteligentné domovy 2025 | Topbyt Blog",
+      metaTitle: "Inteligentné domovy | Topbyt Blog",
       metaDescription:
-        "Všetko o inteligentných domovoch na Slovensku v roku 2025. Technológie, ceny a výhody.",
+        "Všetko o inteligentných domovoch na Slovensku. Technológie, ceny a výhody.",
       keywords: [
         "inteligentný dom",
         "technológie",
@@ -739,9 +739,9 @@ Rekreačná nehnuteľnosť dáva zmysel, ak ju kupujete s rozumom a bez tlaku. S
     featuredImage:
       "https://images.unsplash.com/photo-1464822759849-e0e1000f42eb?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Rekreačné nehnuteľnosti 2025 | Topbyt Blog",
+      metaTitle: "Rekreačné nehnuteľnosti | Topbyt Blog",
       metaDescription:
-        "Analýza trhu s rekreačnými nehnuteľnosťami na Slovensku v roku 2025. Investičný potenciál a riziká.",
+        "Analýza trhu s rekreačnými nehnuteľnosťami na Slovensku. Investičný potenciál a riziká.",
       keywords: [
         "rekreačné",
         "nehnuteľnosti",
@@ -788,9 +788,9 @@ Historická nehnuteľnosť je investíciou do kvality a charakteru. Ak ju budete
     featuredImage:
       "https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Starostlivosť o historické nehnuteľnosti 2025 | Topbyt Blog",
+      metaTitle: "Starostlivosť o historické nehnuteľnosti | Topbyt Blog",
       metaDescription:
-        "Ako správne udržiavať a rekonštruovať historické nehnuteľnosti na Slovensku v roku 2025. Pravidlá a dotácie.",
+        "Ako správne udržiavať a rekonštruovať historické nehnuteľnosti na Slovensku. Pravidlá a dotácie.",
       keywords: [
         "historické",
         "nehnuteľnosti",
@@ -836,9 +836,9 @@ Komerčné nehnuteľnosti vyžadujú hlbšiu analýzu a často aj odbornú pomoc
     featuredImage:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Komerčné nehnuteľnosti 2025 | Topbyt Blog",
+      metaTitle: "Komerčné nehnuteľnosti | Topbyt Blog",
       metaDescription:
-        "Analýza trhu s komerčnými nehnuteľnosťami na Slovensku v roku 2025. Trendy a investičné príležitosti.",
+        "Analýza trhu s komerčnými nehnuteľnosťami na Slovensku. Trendy a investičné príležitosti.",
       keywords: [
         "komerčné",
         "nehnuteľnosti",
@@ -901,9 +901,9 @@ Pri predaji sa môžete rozhodnúť medzi vlastným inzerátom a sprostredkovan�
     featuredImage:
       "https://images.unsplash.com/photo-1533750349088-cd871a92f312?ixlib=rb-4.0.3&w=900&q=85",
     seo: {
-      metaTitle: "Budúcnosť realitných kancelárií 2025 | Topbyt Blog",
+      metaTitle: "Budúcnosť realitných kancelárií | Topbyt Blog",
       metaDescription:
-        "Ako digitálna transformácia mení realitný biznis na Slovensku v roku 2025. Vplyv AI a nových technológií.",
+        "Ako digitálna transformácia mení realitný biznis na Slovensku. Vplyv AI a nových technológií.",
       keywords: [
         "realitné kancelárie",
         "AI",

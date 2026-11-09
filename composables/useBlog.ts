@@ -183,23 +183,24 @@ export const useBlog = () => {
     currentPost: BlogPost,
     limit: number = 3
   ): BlogPost[] => {
-    return blogPosts
-      .filter(
-        (post) =>
-          post.id !== currentPost.id &&
-          post.status === "published" &&
-          post.tags.some((tag) => currentPost.tags.includes(tag))
+    const langOf = (post: BlogPost) => post.lang || "sk";
+    const published = blogPosts.filter(
+      (post) =>
+        post.id !== currentPost.id &&
+        post.status === "published" &&
+        langOf(post) === langOf(currentPost)
+    );
+    const score = (post: BlogPost) =>
+      post.tags.filter((tag) => currentPost.tags.includes(tag)).length;
+
+    // Same-language articles ranked by shared tags, then newest first.
+    // Always filled up to `limit` so every article links to several others.
+    return published
+      .sort(
+        (a, b) =>
+          score(b) - score(a) ||
+          new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
       )
-      .sort((a, b) => {
-        // Sort by number of matching tags
-        const aMatches = a.tags.filter((tag) =>
-          currentPost.tags.includes(tag)
-        ).length;
-        const bMatches = b.tags.filter((tag) =>
-          currentPost.tags.includes(tag)
-        ).length;
-        return bMatches - aMatches;
-      })
       .slice(0, limit);
   };
 

@@ -341,72 +341,46 @@
         <!-- Pagination -->
         <div v-if="totalPages > 1" class="flex justify-center mt-12">
           <nav class="flex items-center space-x-2">
-            <!-- Previous Button -->
-            <button
-              @click="goToPage(currentPage - 1)"
-              :disabled="currentPage === 1"
-              :class="[
-                'px-3 py-2 rounded-lg font-medium transition-colors',
-                currentPage === 1
-                  ? 'text-gray-400 cursor-not-allowed'
-                  : 'text-gray-700 hover:bg-gray-100',
-              ]"
+            <!-- Previous page: a real link so crawlers can follow it -->
+            <NuxtLink
+              v-if="currentPage > 1"
+              :to="pageLink(currentPage - 1)"
+              rel="prev"
+              aria-label="Predchádzajúca strana"
+              class="px-3 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+              @click.prevent="goToPage(currentPage - 1)"
             >
-              <svg
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M15 19l-7-7 7-7"
-                />
-              </svg>
-            </button>
+              ‹
+            </NuxtLink>
 
-            <!-- Page Numbers -->
-            <button
+            <!-- Page numbers -->
+            <NuxtLink
               v-for="page in visiblePages"
               :key="page"
-              @click="goToPage(page)"
+              :to="pageLink(page)"
+              :aria-current="page === currentPage ? 'page' : undefined"
               :class="[
                 'px-4 py-2 rounded-lg font-medium transition-colors',
                 page === currentPage
                   ? 'bg-orange-500 text-white'
                   : 'text-gray-700 hover:bg-gray-100',
               ]"
+              @click.prevent="goToPage(page)"
             >
               {{ page }}
-            </button>
+            </NuxtLink>
 
-            <!-- Next Button -->
-            <button
-              @click="goToPage(currentPage + 1)"
-              :disabled="currentPage === totalPages"
-              :class="[
-                'px-3 py-2 rounded-lg font-medium transition-colors',
-                currentPage === totalPages
-                  ? 'text-gray-400 cursor-not-allowed'
-                  : 'text-gray-700 hover:bg-gray-100',
-              ]"
+            <!-- Next page -->
+            <NuxtLink
+              v-if="currentPage < totalPages"
+              :to="pageLink(currentPage + 1)"
+              rel="next"
+              aria-label="Nasledujúca strana"
+              class="px-3 py-2 rounded-lg font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+              @click.prevent="goToPage(currentPage + 1)"
             >
-              <svg
-                class="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M9 5l7 7-7 7"
-                />
-              </svg>
-            </button>
+              ›
+            </NuxtLink>
           </nav>
         </div>
       </div>
@@ -450,7 +424,7 @@ const selectedTag = ref((route.query.tag as string) || "");
 const currentPage = ref(parseInt((route.query.page as string) || "1"));
 
 // Constants
-const POSTS_PER_PAGE = 9;
+const POSTS_PER_PAGE = 12;
 
 // Data
 const allPosts = ref<BlogPost[]>([]);
@@ -660,6 +634,15 @@ const visiblePages = computed(() => {
 const handleSearch = () => {
   currentPage.value = 1;
   updateURL();
+};
+
+// href for pagination links (plain URLs so Google can crawl every page of the archive)
+const pageLink = (page: number) => {
+  const query: Record<string, string> = {};
+  if (searchQuery.value.trim()) query.q = searchQuery.value.trim();
+  if (selectedTag.value) query.tag = selectedTag.value;
+  if (page > 1) query.page = String(page);
+  return { path: "/blog", query };
 };
 
 const goToPage = (page: number) => {

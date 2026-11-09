@@ -931,7 +931,7 @@ const loadPost = async () => {
 
       // Get related posts with enhanced error handling
       relatedPosts.value = await withErrorBoundary(
-        () => getRelatedPosts(post.value!, 3),
+        () => getRelatedPosts(post.value!, 6),
         [],
         "getRelatedPosts"
       );
