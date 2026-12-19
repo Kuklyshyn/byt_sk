@@ -174,7 +174,7 @@
               Cookies
             </NuxtLink>
             <button
-              @click="showCookieSettings"
+              @click="openPrivacySettings"
               class="text-gray-300 hover:text-white transition-colors text-left"
             >
               Nastavenia cookies
@@ -201,11 +201,5 @@ const handleSignOut = async () => {
   } catch (error) {
     console.error("Error signing out:", error);
   }
-};
-
-// Show cookie settings
-const showCookieSettings = () => {
-  // Emit event to show cookie settings
-  window.dispatchEvent(new CustomEvent("show-cookie-settings"));
 };
 </script>

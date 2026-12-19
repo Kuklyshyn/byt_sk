@@ -78,6 +78,27 @@ export default defineNuxtConfig({
   // Google Analytics configuration
   gtag: {
     id: "G-KQGNN7GLLK",
+    // Consent mode. In the EEA, UK and Switzerland Analytics and ads storage stay denied until the
+    // visitor answers the Google AdSense privacy message, which sends the consent update.
+    // Elsewhere no message is shown and tags run as before.
+    initCommands: [
+      [
+        "consent",
+        "default",
+        {
+          ad_storage: "denied",
+          ad_user_data: "denied",
+          ad_personalization: "denied",
+          analytics_storage: "denied",
+          wait_for_update: 500,
+          region: [
+            "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE",
+            "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL",
+            "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH",
+          ],
+        },
+      ],
+    ],
   },
 
   // Supabase configuration

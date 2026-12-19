@@ -103,20 +103,6 @@
                     </svg>
                     Analytické cookies
                   </h3>
-                  <div class="flex items-center">
-                    <input
-                      id="analytics-cookies"
-                      v-model="cookiePreferences.analytics"
-                      type="checkbox"
-                      class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
-                      @change="updateCookiePreferences"
-                    />
-                    <label
-                      for="analytics-cookies"
-                      class="ml-2 text-sm text-gray-700"
-                      >Povoliť</label
-                    >
-                  </div>
                 </div>
                 <p class="text-gray-700 mb-3">
                   Pomáhajú nám pochopiť, ako návštevníci používajú našu stránku,
@@ -155,20 +141,6 @@
                     </svg>
                     Preferenčné cookies
                   </h3>
-                  <div class="flex items-center">
-                    <input
-                      id="preferences-cookies"
-                      v-model="cookiePreferences.preferences"
-                      type="checkbox"
-                      class="w-4 h-4 text-purple-600 bg-gray-100 border-gray-300 rounded focus:ring-purple-500"
-                      @change="updateCookiePreferences"
-                    />
-                    <label
-                      for="preferences-cookies"
-                      class="ml-2 text-sm text-gray-700"
-                      >Povoliť</label
-                    >
-                  </div>
                 </div>
                 <p class="text-gray-700 mb-3">
                   Umožňujú stránke zapamätať si informácie, ktoré menia jej
@@ -207,20 +179,6 @@
                     </svg>
                     Marketingové cookies
                   </h3>
-                  <div class="flex items-center">
-                    <input
-                      id="marketing-cookies"
-                      v-model="cookiePreferences.marketing"
-                      type="checkbox"
-                      class="w-4 h-4 text-orange-600 bg-gray-100 border-gray-300 rounded focus:ring-orange-500"
-                      @change="updateCookiePreferences"
-                    />
-                    <label
-                      for="marketing-cookies"
-                      class="ml-2 text-sm text-gray-700"
-                      >Povoliť</label
-                    >
-                  </div>
                 </div>
                 <p class="text-gray-700 mb-3">
                   Používajú sa na sledovanie návštevníkov naprieč webovými
@@ -254,12 +212,14 @@
                 Vaše možnosti:
               </h3>
               <p class="text-yellow-700 mb-3">
-                Môžete kedykoľvek zmeniť svoje preferencie cookies alebo ich
-                úplne zakázať. Upozorňujeme však, že zakázanie niektorých
-                cookies môže ovplyvniť funkčnosť stránky.
+                Súhlas s analytickými a reklamnými cookies spravujeme cez okno
+                súhlasu služby Google, ktoré sa zobrazí pri prvej návšteve.
+                Svoju voľbu môžete kedykoľvek zmeniť tlačidlom nižšie alebo
+                odkazom „Nastavenia cookies“ v pätičke stránky. Nevyhnutné
+                cookies vypnúť nemožno.
               </p>
               <button
-                @click="showCookieSettings = true"
+                @click="openPrivacySettings"
                 class="bg-yellow-600 text-white px-4 py-2 rounded-lg hover:bg-yellow-700 transition-colors"
               >
                 Spravovať cookies
@@ -477,128 +437,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Cookie Settings Modal -->
-    <div
-      v-if="showCookieSettings"
-      class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
-    >
-      <div
-        class="bg-white rounded-lg max-w-2xl w-full max-h-[90vh] overflow-y-auto"
-      >
-        <div class="p-6">
-          <div class="flex items-center justify-between mb-4">
-            <h3 class="text-xl font-semibold text-gray-900">
-              Nastavenia cookies
-            </h3>
-            <button
-              @click="showCookieSettings = false"
-              class="text-gray-400 hover:text-gray-600"
-            >
-              <svg
-                class="w-6 h-6"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  d="M6 18L18 6M6 6l12 12"
-                />
-              </svg>
-            </button>
-          </div>
-
-          <div class="space-y-4">
-            <div
-              class="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
-            >
-              <div>
-                <h4 class="font-medium text-gray-900">Nevyhnutné cookies</h4>
-                <p class="text-gray-600 text-sm">
-                  Potrebné pre základné fungovanie stránky
-                </p>
-              </div>
-              <span
-                class="bg-green-100 text-green-800 text-xs font-medium px-2.5 py-0.5 rounded"
-                >Vždy aktívne</span
-              >
-            </div>
-
-            <div
-              class="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
-            >
-              <div>
-                <h4 class="font-medium text-gray-900">Analytické cookies</h4>
-                <p class="text-gray-600 text-sm">
-                  Pomáhajú nám zlepšovať stránku
-                </p>
-              </div>
-              <input
-                v-model="cookiePreferences.analytics"
-                type="checkbox"
-                class="w-4 h-4 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500"
-              />
-            </div>
-
-            <div
-              class="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
-            >
-              <div>
-                <h4 class="font-medium text-gray-900">Preferenčné cookies</h4>
-                <p class="text-gray-600 text-sm">
-                  Zapamätávajú si vaše preferencie
-                </p>
-              </div>
-              <input
-                v-model="cookiePreferences.preferences"
-                type="checkbox"
-                class="w-4 h-4 text-purple-600 bg-gray-100 border-gray-300 rounded focus:ring-purple-500"
-              />
-            </div>
-
-            <div
-              class="flex items-center justify-between p-4 border border-gray-200 rounded-lg"
-            >
-              <div>
-                <h4 class="font-medium text-gray-900">Marketingové cookies</h4>
-                <p class="text-gray-600 text-sm">
-                  Používané pre cielenú reklamu
-                </p>
-              </div>
-              <input
-                v-model="cookiePreferences.marketing"
-                type="checkbox"
-                class="w-4 h-4 text-orange-600 bg-gray-100 border-gray-300 rounded focus:ring-orange-500"
-              />
-            </div>
-          </div>
-
-          <div class="flex justify-end space-x-3 mt-6">
-            <button
-              @click="rejectAllCookies"
-              class="px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
-            >
-              Odmietnuť všetko
-            </button>
-            <button
-              @click="acceptAllCookies"
-              class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-            >
-              Prijať všetko
-            </button>
-            <button
-              @click="saveCookiePreferences"
-              class="px-4 py-2 bg-orange-500 text-white rounded-lg hover:bg-orange-600 transition-colors"
-            >
-              Uložiť nastavenia
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
   </div>
 </template>
 
@@ -610,62 +448,5 @@ definePageMeta({
     "Informácie o používaní cookies na platforme Topbyt a správa vašich preferencií",
 });
 
-const lastUpdated = "1. január 2025";
-const showCookieSettings = ref(false);
-
-// Cookie preferences
-const cookiePreferences = ref({
-  essential: true, // Always true, cannot be disabled
-  analytics: false,
-  preferences: false,
-  marketing: false,
-});
-
-// Load saved preferences
-onMounted(() => {
-  const saved = localStorage.getItem("cookie-preferences");
-  if (saved) {
-    const preferences = JSON.parse(saved);
-    cookiePreferences.value = { ...cookiePreferences.value, ...preferences };
-  }
-});
-
-// Update cookie preferences
-const updateCookiePreferences = () => {
-  localStorage.setItem(
-    "cookie-preferences",
-    JSON.stringify(cookiePreferences.value)
-  );
-  // Here you would typically update actual cookie settings
-};
-
-// Accept all cookies
-const acceptAllCookies = () => {
-  cookiePreferences.value = {
-    essential: true,
-    analytics: true,
-    preferences: true,
-    marketing: true,
-  };
-  updateCookiePreferences();
-  showCookieSettings.value = false;
-};
-
-// Reject all optional cookies
-const rejectAllCookies = () => {
-  cookiePreferences.value = {
-    essential: true,
-    analytics: false,
-    preferences: false,
-    marketing: false,
-  };
-  updateCookiePreferences();
-  showCookieSettings.value = false;
-};
-
-// Save current preferences
-const saveCookiePreferences = () => {
-  updateCookiePreferences();
-  showCookieSettings.value = false;
-};
+const lastUpdated = "19. december 2026";
 </script>
