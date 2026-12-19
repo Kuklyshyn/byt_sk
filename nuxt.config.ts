@@ -50,6 +50,14 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/x-icon", href: "/favicon.ico" },
         { rel: "icon", type: "image/svg+xml", href: "/logo.svg" },
       ],
+      // Google AdSense. public/ads.txt must name the same publisher ID.
+      script: [
+        {
+          src: "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8276734101437667",
+          async: true,
+          crossorigin: "anonymous",
+        },
+      ],
     },
   },
 

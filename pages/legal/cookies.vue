@@ -232,6 +232,7 @@
                   </h4>
                   <ul class="list-disc pl-5 text-gray-700 text-sm space-y-1">
                     <li>Facebook Pixel - cielená reklama</li>
+                    <li>Google AdSense - zobrazovanie reklám</li>
                     <li>Google Ads - remarketing</li>
                     <li>Sledovanie konverzií</li>
                     <li>Personalizované reklamy</li>
@@ -321,6 +322,25 @@
                 </div>
                 <a
                   href="https://policies.google.com/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-blue-600 hover:text-blue-700 text-sm underline"
+                >
+                  Zásady súkromia
+                </a>
+              </div>
+
+              <div
+                class="flex items-center justify-between p-3 border border-gray-200 rounded-lg"
+              >
+                <div>
+                  <h4 class="font-medium text-gray-900">Google AdSense</h4>
+                  <p class="text-gray-600 text-sm">
+                    Zobrazovanie a meranie reklám
+                  </p>
+                </div>
+                <a
+                  href="https://policies.google.com/technologies/partner-sites?hl=sk"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="text-blue-600 hover:text-blue-700 text-sm underline"
