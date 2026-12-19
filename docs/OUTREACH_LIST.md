@@ -64,3 +64,16 @@
 
 ## Рекомендований темп
 Не більше 10 листів на день з однієї скриньки, щоб Gmail не позначив її як спам. Через 7–10 днів надіслати нагадування (текст №6 з OUTREACH.md) тим, хто не відповів, і не писати тим, хто відмовився.
+
+## Підсумок на 19.10.2026
+- Надіслано перших листів: 37 (з них 14 відскочили, у 11 випадках домену не існує, бо адреси з каталогу виявилися хибними).
+- Доставлено: 23. Відповідь: 1 (ACCEPT).
+- Нагадування 19.10 надіслано (8): axisreal, bestreality, grandreal, royalreality, kosicereal, realityholding, reality@red.sk, + перший лист на info@realitydesign.sk.
+- Не відправлено (відхилено системою): нагадування для kontakt@activereality.sk, перший лист для info@realcentrum.sk.
+- Ще належать нагадування (лист 12.10): info@miareality.sk, info@realitydolcan.sk, info@garantreal.sk.
+
+### Домени, яких не існує (на ці адреси не писати)
+rk-reality.sk, rs-reality.sk, fokreal.sk, realityvpohode.sk, realityzrubec.sk, humanprosperity.sk, 1realdom.sk, simplepro.sk, plevaasyn.sk, kpreality.sk, eranreality.sk, realitylive.sk, tnreal.sk
+
+### Відскоки з іншою причиною
+info@designreal.sk, investyl@investyl.sk, flexreal@post.sk
